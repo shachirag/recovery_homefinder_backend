@@ -434,6 +434,13 @@ definitions:
       number:
         type: string
     type: object
+  recoveryHome.LikeUnlikeRecoveryHomeResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   recoveryHome.Location:
     properties:
       coordinates:
@@ -460,6 +467,42 @@ definitions:
       totalPages:
         type: integer
     type: object
+  recoveryHome.RecoveryHomeRes:
+    properties:
+      data:
+        $ref: '#/definitions/recoveryHome.RecoveryHomeResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  recoveryHome.RecoveryHomeResDto:
+    properties:
+      additionalDetails:
+        type: string
+      bedsAvailable:
+        type: integer
+      description:
+        type: string
+      enrollmentFees:
+        type: number
+      guestHouseName:
+        type: string
+      id:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      isLike:
+        type: boolean
+      locationAddress:
+        $ref: '#/definitions/recoveryHome.Location'
+      pricePerBedWeekly:
+        type: number
+      totalBeds:
+        type: integer
+    type: object
   recoveryHome.RecoveryHomesResDto:
     properties:
       data:
@@ -483,6 +526,8 @@ definitions:
         items:
           type: string
         type: array
+      isLike:
+        type: boolean
       locationAddress:
         $ref: '#/definitions/recoveryHome.Location'
       pricePerBedWeekly:
@@ -1086,6 +1131,30 @@ paths:
       summary: Get customers With Pagination
       tags:
       - customers in admin pannel
+  /admin/get-recovery-home/{id}:
+    get:
+      description: Get recovery home by ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: recovery home ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHomes.GetRecoveryHomeRes'
+      summary: Get recovery home by ID
+      tags:
+      - recovery homes in admin pannel
   /admin/get-recovery-homes:
     get:
       consumes:
@@ -1541,6 +1610,64 @@ paths:
       summary: Fetch customer By ID
       tags:
       - customer authorization
+  /customer/like-unlike-recovery-home/{id}:
+    put:
+      consumes:
+      - application/json
+      description: like or unlike recovery home
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: recovery home ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: IsLike value (true or false)
+        in: query
+        name: isLike
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHome.LikeUnlikeRecoveryHomeResDto'
+      summary: like or unlike recovery home
+      tags:
+      - recovery homes in customer pannel
+  /customer/liked-recovery-homes:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: 'Page no. to fetch the liked recovery homes (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - description: 'Limit of liked recovery homes to fetch (default: 15)'
+        in: query
+        name: perPage
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHome.RecoveryHomesResDto'
+      summary: Get liked recovery homes With Pagination
+      tags:
+      - recovery homes in customer pannel
   /customer/login:
     post:
       consumes:
@@ -1563,6 +1690,30 @@ paths:
       summary: Login customer
       tags:
       - customer authorization
+  /customer/recovery-home/{id}:
+    get:
+      description: Get recovery home by ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: recovery home ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHome.RecoveryHomeRes'
+      summary: Get recovery home by ID
+      tags:
+      - recovery homes in customer pannel
   /customer/recovery-homes:
     get:
       consumes:
@@ -1741,28 +1892,4 @@ paths:
       summary: Verify customer OTP
       tags:
       - customer authorization
-  /get-recovery-home/{id}:
-    get:
-      description: Get recovery home by ID
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: recovery home ID
-        in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/recoveryHomes.GetRecoveryHomeRes'
-      summary: Get recovery home by ID
-      tags:
-      - recovery homes in admin pannel
 swagger: "2.0"

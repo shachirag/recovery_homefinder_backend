@@ -21,8 +21,8 @@ import (
 // @Success 200 {object} recoveryHomes.DeletedRecoveryHomeResDto
 // @Router /admin/delete-recovery-home/{id} [put]
 func DeletedRecoveryHome(c *fiber.Ctx) error {
-	additionalItemID := c.Params("id")
-	objId, err := primitive.ObjectIDFromHex(additionalItemID)
+	recoveryHomeID := c.Params("id")
+	objId, err := primitive.ObjectIDFromHex(recoveryHomeID)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(recoveryHomes.DeletedRecoveryHomeResDto{
 			Status:  false,
@@ -42,7 +42,7 @@ func DeletedRecoveryHome(c *fiber.Ctx) error {
 
 	recoveryHomesColl := database.GetCollection("recoveryHomes")
 
-	// Create a filter to find the location by ID
+	// Create a filter to find the recovery home by ID
 	filter := bson.M{"_id": objId}
 
 	// Create an update to set the isDeleted field

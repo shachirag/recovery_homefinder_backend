@@ -31,7 +31,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	admin.Put("/change-password/:id", jwt, adminAuthentication.ChangeAdminPassword)
 
 	// recovery Homes
-	admin.Post("/add-recovery-home",  recoveryHomesHandlers.AddRecoveryHomes)
+	admin.Post("/add-recovery-home", jwt, recoveryHomesHandlers.AddRecoveryHomes)
 	admin.Put("/delete-recovery-home/:id", jwt, recoveryHomesHandlers.DeletedRecoveryHome)
 	admin.Get("/get-recovery-homes", jwt, recoveryHomesHandlers.GetRecoveryHomes)
 	admin.Get("/get-recovery-home/:id", jwt, recoveryHomesHandlers.GetRecoveryHomeByID)

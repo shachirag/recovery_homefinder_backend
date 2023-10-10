@@ -37,7 +37,7 @@ var ctx = context.Background()
 // @Produce json
 // @Success 200 {object} recoveryHome.RecoveryHomesResDto
 // @Router /customer/recovery-homes [get]
-func RecoveryHomes(c *fiber.Ctx) error {
+func GetAllRecoveryHomes(c *fiber.Ctx) error {
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	perPage, _ := strconv.Atoi(c.Query("perPage", "15"))
 	priceRangePerWeek := c.Query("priceRangePerWeek", "")

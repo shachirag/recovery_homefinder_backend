@@ -100,6 +100,7 @@ func AddRecoveryHomes(c *fiber.Ctx) error {
 		TypeOfStructure:             data.TypeOfStructure,
 		Description:                 data.Description,
 		IsDeleted:                   false,
+		IsLike:                      false,
 		Images:                      make([]string, 0),
 		CreatedAt:                   time.Now().UTC(),
 		UpdatedAt:                   time.Now().UTC(),

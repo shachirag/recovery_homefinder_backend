@@ -1,1 +1,71 @@
 package recoveryhomeHandlers
+
+import (
+	"recovery_homefinder_backend/database"
+	recoveryHome "recovery_homefinder_backend/dto/customer/recoveryHome"
+	"recovery_homefinder_backend/entity"
+
+	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
+
+// @Summary Get recovery home by ID
+// @Tags recovery homes in customer pannel
+// @Description Get recovery home by ID
+//
+//	@Param Authorization header	string true	"Authentication header"
+//
+// @Param id path string true "recovery home ID"
+// @Produce json
+// @Success 200 {object} recoveryHome.RecoveryHomeRes
+// @Router /customer/recovery-home/{id} [get]
+func GetRecoverHomeByID(c *fiber.Ctx) error {
+	var (
+		recoveryHomesColl = database.GetCollection("recoveryHomes")
+	)
+
+	// Get the "id" parameter from the path
+	idParam := c.Params("id")
+	recoveryHomeID, err := primitive.ObjectIDFromHex(idParam)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomeRes{
+			Status:  false,
+			Message: "Invalid recovery home ID",
+		})
+	}
+
+	// Prepare filter condition based on recoveryHomeID
+	filter := bson.M{"_id": recoveryHomeID}
+
+	// Fetch recovery home data based on the filter
+	var recoverHome entity.RecoveryHomesEntity
+	err = recoveryHomesColl.FindOne(ctx, filter).Decode(&recoverHome)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomeRes{
+			Status:  false,
+			Message: "Failed to fetch recover home data: " + err.Error(),
+		})
+	}
+
+	// Prepare the response
+	recoveryHomeRes := recoveryHome.RecoveryHomeRes{
+		Status:  true,
+		Message: "recovery home data fetched successfully",
+		RecoveryHome: recoveryHome.RecoveryHomeResDto{
+			Id:                recoverHome.Id,
+			GuestHouseName:    recoverHome.GuestHouseName,
+			Location:          recoveryHome.Location(recoverHome.Location),
+			PricePerBedWeekly: recoverHome.PricePerBedWeekly,
+			EnrollmentFees:    recoverHome.EnrollmentFees,
+			TotalBeds:         recoverHome.TotalBeds,
+			BedsAvailable:     recoverHome.BedsAvailable,
+			AdditionalDetails: recoverHome.AdditionalDetails,
+			Description:       recoverHome.Description,
+			Images:            recoverHome.Images,
+			IsLike:            recoverHome.IsLike,
+		},
+	}
+
+	return c.Status(fiber.StatusOK).JSON(recoveryHomeRes)
+}

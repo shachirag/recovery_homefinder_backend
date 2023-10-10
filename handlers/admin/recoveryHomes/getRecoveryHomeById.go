@@ -19,7 +19,7 @@ import (
 // @Param id path string true "recovery home ID"
 // @Produce json
 // @Success 200 {object} recoveryHomes.GetRecoveryHomeRes
-// @Router /get-recovery-home/{id} [get]
+// @Router /admin/get-recovery-home/{id} [get]
 func GetRecoveryHomeByID(c *fiber.Ctx) error {
 	var (
 		recoveryHomesColl = database.GetCollection("recoveryHomes")
@@ -49,7 +49,7 @@ func GetRecoveryHomeByID(c *fiber.Ctx) error {
 	}
 
 	// Prepare the response
-	subadminRes := recoveryHomes.GetRecoveryHomeRes{
+	recoveryHomeRes := recoveryHomes.GetRecoveryHomeRes{
 		Status:  true,
 		Message: "recovery home data fetched successfully",
 		RecoveryHome: recoveryHomes.GetRecoveryHomeResDto{
@@ -74,5 +74,5 @@ func GetRecoveryHomeByID(c *fiber.Ctx) error {
 		},
 	}
 
-	return c.Status(fiber.StatusOK).JSON(subadminRes)
+	return c.Status(fiber.StatusOK).JSON(recoveryHomeRes)
 }

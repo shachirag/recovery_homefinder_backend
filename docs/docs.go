@@ -510,6 +510,42 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/get-recovery-home/{id}": {
+            "get": {
+                "description": "Get recovery home by ID",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in admin pannel"
+                ],
+                "summary": "Get recovery home by ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "recovery home ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHomes.GetRecoveryHomeRes"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/get-recovery-homes": {
             "get": {
                 "consumes": [
@@ -1207,6 +1243,94 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/like-unlike-recovery-home/{id}": {
+            "put": {
+                "description": "like or unlike recovery home",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in customer pannel"
+                ],
+                "summary": "like or unlike recovery home",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "recovery home ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "IsLike value (true or false)",
+                        "name": "isLike",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHome.LikeUnlikeRecoveryHomeResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/liked-recovery-homes": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in customer pannel"
+                ],
+                "summary": "Get liked recovery homes With Pagination",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the liked recovery homes (default: 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of liked recovery homes to fetch (default: 15)",
+                        "name": "perPage",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHome.RecoveryHomesResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/login": {
             "post": {
                 "description": "Login customer",
@@ -1236,6 +1360,42 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.LoginCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/recovery-home/{id}": {
+            "get": {
+                "description": "Get recovery home by ID",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in customer pannel"
+                ],
+                "summary": "Get recovery home by ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "recovery home ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHome.RecoveryHomeRes"
                         }
                     }
                 }
@@ -1503,42 +1663,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.VerifyOtpResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/get-recovery-home/{id}": {
-            "get": {
-                "description": "Get recovery home by ID",
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "recovery homes in admin pannel"
-                ],
-                "summary": "Get recovery home by ID",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "recovery home ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/recoveryHomes.GetRecoveryHomeRes"
                         }
                     }
                 }
@@ -2218,6 +2342,17 @@ const docTemplate = `{
                 }
             }
         },
+        "recoveryHome.LikeUnlikeRecoveryHomeResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "recoveryHome.Location": {
             "type": "object",
             "properties": {
@@ -2258,6 +2393,61 @@ const docTemplate = `{
                 }
             }
         },
+        "recoveryHome.RecoveryHomeRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/recoveryHome.RecoveryHomeResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "recoveryHome.RecoveryHomeResDto": {
+            "type": "object",
+            "properties": {
+                "additionalDetails": {
+                    "type": "string"
+                },
+                "bedsAvailable": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "enrollmentFees": {
+                    "type": "number"
+                },
+                "guestHouseName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "images": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "isLike": {
+                    "type": "boolean"
+                },
+                "locationAddress": {
+                    "$ref": "#/definitions/recoveryHome.Location"
+                },
+                "pricePerBedWeekly": {
+                    "type": "number"
+                },
+                "totalBeds": {
+                    "type": "integer"
+                }
+            }
+        },
         "recoveryHome.RecoveryHomesResDto": {
             "type": "object",
             "properties": {
@@ -2292,6 +2482,9 @@ const docTemplate = `{
                     "items": {
                         "type": "string"
                     }
+                },
+                "isLike": {
+                    "type": "boolean"
                 },
                 "locationAddress": {
                     "$ref": "#/definitions/recoveryHome.Location"

@@ -24,9 +24,10 @@ type (
 		GuestHouseName    string             `json:"guestHouseName" bson:"guestHouseName"`
 		Location          Location           `json:"locationAddress" bson:"location"`
 		Images            []string           `json:"images" bson:"images"`
-		PricePerBedWeekly float64             `json:"pricePerBedWeekly" bson:"pricePerBedWeekly"`
+		PricePerBedWeekly float64            `json:"pricePerBedWeekly" bson:"pricePerBedWeekly"`
 		BedsAvailable     int32              `json:"bedsAvailable" bson:"bedsAvailable"`
 		FirstImage        string             `json:"firstImage,omitempty" bson:"-"`
+		IsLike            bool               `json:"isLike" bson:"isLike"`
 	}
 	Location struct {
 		Coordinates []float64 `json:"coordinates" bson:"coordinates"`
