@@ -1,0 +1,1974 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Recovery Homefinder Backend (in GoLang)",
+        "title": "Recovery Homefinder",
+        "contact": {
+            "name": "Chirag Sharma"
+        },
+        "license": {
+            "name": "MIT"
+        },
+        "version": "0.0.1"
+    },
+    "host": "localhost:5052",
+    "basePath": "/",
+    "paths": {
+        "/admin/add-contact-info": {
+            "post": {
+                "description": "add contact info",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "contactInfo in admin pannel"
+                ],
+                "summary": "add contact info",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "add contact info",
+                        "name": "contactInfo",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/contactInfos.AddContactInfoReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/contactInfos.AddContactInfoResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/add-recovery-home": {
+            "post": {
+                "description": "Add Recovery Homes",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in admin pannel"
+                ],
+                "summary": "Add Recovery Homes",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "adaComplaint",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "additionalDetails",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "address",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "name": "bedsAvailable",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "createdById",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "description",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "number",
+                        "name": "enrollmentFees",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "gender",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "guestHouseName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "latitude",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "level",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "longitude",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "medicationAssistedTreatment",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "narrAccreditedOrCertified",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "paymentType",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "number",
+                        "name": "pricePerWeekly",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "name": "totalBeds",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "transportOptions",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "typeOfStructure",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHomes.RecoveryHomesResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/add-suabdmin": {
+            "post": {
+                "description": "add subadmin",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "subadmin in admin pannel"
+                ],
+                "summary": "add subadmin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "dialCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "email",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "name",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "password",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "phoneNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "subadmin profile image",
+                        "name": "subadminImage",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/subadmins.AddSubadminResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/change-password/{id}": {
+            "put": {
+                "description": "change Admin Password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Change Admin Password",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Admin ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Change password of admin",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.ChangeAdminPasswordReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.ChangeAdminPasswordResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/delete-recovery-home/{id}": {
+            "put": {
+                "description": "delete recovery home",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in admin pannel"
+                ],
+                "summary": "delete recovery home",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "recovery home ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "IsDeleted value (true or false)",
+                        "name": "isDeleted",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHomes.DeletedRecoveryHomeResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/get-admin-data/{id}": {
+            "get": {
+                "description": "Fetch Admin By ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Fetch Admin By ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Admin ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.GetAdminResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/get-contact-info/{id}": {
+            "get": {
+                "description": "Fetch contactInfo By ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "contactInfo in admin pannel"
+                ],
+                "summary": "Fetch contactInfo By ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "contactInfo ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/contactInfos.GetContactInfosResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/get-customer/{id}": {
+            "get": {
+                "description": "Fetch Customer By ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customers in admin pannel"
+                ],
+                "summary": "Fetch Customer By ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customers.GetCustomersResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/get-customers": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customers in admin pannel"
+                ],
+                "summary": "Get customers With Pagination",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the customers (default: 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of customers to fetch (default: 15)",
+                        "name": "perPage",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search customers by name",
+                        "name": "name",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customers.GetCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/get-recovery-homes": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in admin pannel"
+                ],
+                "summary": "Get recovery homes With Pagination",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the recovery homes (default: 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of recovery homes to fetch (default: 15)",
+                        "name": "perPage",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search categories by guestHouseName",
+                        "name": "guestHouseName",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHomes.GetRecoveryHomesResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/get-subadmin-recovery-homes": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in admin pannel"
+                ],
+                "summary": "Get recovery homes With Pagination",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by subadminId",
+                        "name": "subadminId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the recovery homes (default: 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of recovery homes to fetch (default: 15)",
+                        "name": "perPage",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/subadmins.GetSubadminRecoveryHomesResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/get-subadmin/{id}": {
+            "get": {
+                "description": "Fetch subadmin By ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "subadmin in admin pannel"
+                ],
+                "summary": "Fetch subadmin By ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "subadmin ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/subadmins.GetSubadminsResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/get-subadmins": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "subadmin in admin pannel"
+                ],
+                "summary": "Get subadmins With Pagination",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the recovery homes (default: 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of subadmins to fetch (default: 15)",
+                        "name": "perPage",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search subadmins by name",
+                        "name": "name",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/subadmins.GetSubadminResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/login": {
+            "post": {
+                "description": "Login Admin",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Login Admin",
+                "parameters": [
+                    {
+                        "description": "login admin",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginAdminReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginAdminResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/total-counts": {
+            "get": {
+                "description": "Count the number of documents in various collections",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "dashboard in admin pannel"
+                ],
+                "summary": "Count All",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dashboard.GetAllCounts"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/update-admin-data/{id}": {
+            "put": {
+                "description": "Update Admin",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin"
+                ],
+                "summary": "Update Admin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Admin ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "email",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "firstName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "lastName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "password",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "admin profile image",
+                        "name": "newAdminImage",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.UpdateAdminResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/update-contact-info/{id}": {
+            "put": {
+                "description": "Update contact info in admin panel",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "contactInfo in admin pannel"
+                ],
+                "summary": "Update contact info in admin panel",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "contact info ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update details of contact info",
+                        "name": "contactInfo",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/contactInfos.UpdateContactInfoReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/contactInfos.UpdateContactInfoResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/update-recovery-home/{id}": {
+            "put": {
+                "description": "Update recovery home",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in admin pannel"
+                ],
+                "summary": "Update recovery home",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "recovery home ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "adaComplaint",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "additionalDetails",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "address",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "name": "bedsAvailable",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "description",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "number",
+                        "name": "enrollmentFees",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "gender",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "guestHouseName",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "latitude",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "level",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "longitude",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "medicationAssistedTreatment",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "narrAccreditedOrCertified",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "paymentType",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "number",
+                        "name": "pricePerWeekly",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "name": "totalBeds",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "transportOptions",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "typeOfStructure",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "recovery home images",
+                        "name": "images",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHomes.UpdateRecoveryHomesResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/update-subadmin-status/{id}": {
+            "put": {
+                "description": "Update subadmin Blocked Status (true or false)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "subadmin in admin pannel"
+                ],
+                "summary": "Update subadmin Blocked Status",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "subadmin ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Blocked status (true or false)",
+                        "name": "isBlocked",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/subadmins.UpdateSubadminStatusResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/update-user-status/{id}": {
+            "put": {
+                "description": "Update User Blocked Status (true or false)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customers in admin pannel"
+                ],
+                "summary": "Update User Blocked Status",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "boolean",
+                        "description": "Blocked status (true or false)",
+                        "name": "isBlocked",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customers.UpdateUserStatusResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/get-recovery-home/{id}": {
+            "get": {
+                "description": "Get recovery home by ID",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in admin pannel"
+                ],
+                "summary": "Get recovery home by ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "recovery home ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHomes.GetRecoveryHomeRes"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "adminAuth.AdminRes": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.AdminResDto": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.ChangeAdminPasswordReqDto": {
+            "type": "object",
+            "properties": {
+                "confirmPassword": {
+                    "type": "string"
+                },
+                "currentPassword": {
+                    "type": "string"
+                },
+                "newPassword": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.ChangeAdminPasswordResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "adminAuth.GetAdminResDto": {
+            "type": "object",
+            "properties": {
+                "admin": {
+                    "$ref": "#/definitions/adminAuth.AdminRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "adminAuth.LoginAdminReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.LoginAdminResDto": {
+            "type": "object",
+            "properties": {
+                "admin": {
+                    "$ref": "#/definitions/adminAuth.AdminResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.UpdateAdminResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "contactInfos.AddContactInfoReqDto": {
+            "type": "object",
+            "properties": {
+                "dialCode": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "contactInfos.AddContactInfoResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "contactInfos.ContactInfoRes": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/contactInfos.PhoneNumber"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "contactInfos.GetContactInfosResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/contactInfos.ContactInfoRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "contactInfos.PhoneNumber": {
+            "type": "object",
+            "properties": {
+                "dialCode": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "contactInfos.UpdateContactInfoReqDto": {
+            "type": "object",
+            "properties": {
+                "dialCode": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "contactInfos.UpdateContactInfoResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "customers.CustomerRes": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "isBlocked": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/customers.PhoneNumber"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "customers.GetCustomerResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/customers.GetCustomersPaginationResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "customers.GetCustomersPaginationResDto": {
+            "type": "object",
+            "properties": {
+                "currentPage": {
+                    "type": "integer"
+                },
+                "customers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/customers.GetCustomersResponse"
+                    }
+                },
+                "perPage": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                }
+            }
+        },
+        "customers.GetCustomersResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/customers.CustomerRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "customers.GetCustomersResponse": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "isBlocked": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/customers.PhoneNumber"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "customers.PhoneNumber": {
+            "type": "object",
+            "properties": {
+                "dialCode": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "customers.UpdateUserStatusResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "dashboard.CustomerData": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/dashboard.PhoneNumber"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "dashboard.GetAllCounts": {
+            "type": "object",
+            "properties": {
+                "customerCount": {
+                    "type": "integer"
+                },
+                "latestCustomers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dashboard.CustomerData"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "recoverHomeCount": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "dashboard.PhoneNumber": {
+            "type": "object",
+            "properties": {
+                "dialCode": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "recoveryHomes.DeletedRecoveryHomeResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "recoveryHomes.GetRecoveryHomePaginationResDto": {
+            "type": "object",
+            "properties": {
+                "currentPage": {
+                    "type": "integer"
+                },
+                "perPage": {
+                    "type": "integer"
+                },
+                "recoveryHomes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/recoveryHomes.GetRecoveryHomesResponse"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                }
+            }
+        },
+        "recoveryHomes.GetRecoveryHomeRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/recoveryHomes.GetRecoveryHomeResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "recoveryHomes.GetRecoveryHomeResDto": {
+            "type": "object",
+            "properties": {
+                "adaComplaint": {
+                    "type": "string"
+                },
+                "additionalDetails": {
+                    "type": "string"
+                },
+                "bedsAvailable": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "enrollmentFees": {
+                    "type": "number"
+                },
+                "gender": {
+                    "type": "string"
+                },
+                "guestHouseName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "images": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "level": {
+                    "type": "string"
+                },
+                "locationAddress": {
+                    "$ref": "#/definitions/recoveryHomes.Location"
+                },
+                "medicationAssistedTreatment": {
+                    "type": "string"
+                },
+                "narrAccreditedOrCertified": {
+                    "type": "string"
+                },
+                "paymentType": {
+                    "type": "string"
+                },
+                "pricePerWeekly": {
+                    "type": "number"
+                },
+                "totalBeds": {
+                    "type": "integer"
+                },
+                "transportOptions": {
+                    "type": "string"
+                },
+                "typeOfStructure": {
+                    "type": "string"
+                }
+            }
+        },
+        "recoveryHomes.GetRecoveryHomesResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/recoveryHomes.GetRecoveryHomePaginationResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "recoveryHomes.GetRecoveryHomesResponse": {
+            "type": "object",
+            "properties": {
+                "bedsAvailable": {
+                    "type": "integer"
+                },
+                "firstImage": {
+                    "type": "string"
+                },
+                "guestHouseName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "images": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "locationAddress": {
+                    "$ref": "#/definitions/recoveryHomes.Location"
+                },
+                "totalBeds": {
+                    "type": "integer"
+                }
+            }
+        },
+        "recoveryHomes.Location": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "text": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "recoveryHomes.RecoveryHomesResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "recoveryHomes.UpdateRecoveryHomesResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "subadmins.AddSubadminResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "subadmins.GetSubadminPaginationResDto": {
+            "type": "object",
+            "properties": {
+                "currentPage": {
+                    "type": "integer"
+                },
+                "perPage": {
+                    "type": "integer"
+                },
+                "subadmins": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/subadmins.GetSubadminResponse"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                }
+            }
+        },
+        "subadmins.GetSubadminRecoveryHomePaginationResDto": {
+            "type": "object",
+            "properties": {
+                "currentPage": {
+                    "type": "integer"
+                },
+                "perPage": {
+                    "type": "integer"
+                },
+                "recoveryHomes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/subadmins.GetSubadminRecoveryHomesResponse"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                }
+            }
+        },
+        "subadmins.GetSubadminRecoveryHomesResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/subadmins.GetSubadminRecoveryHomePaginationResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "subadmins.GetSubadminRecoveryHomesResponse": {
+            "type": "object",
+            "properties": {
+                "bedsAvailable": {
+                    "type": "integer"
+                },
+                "firstImage": {
+                    "type": "string"
+                },
+                "guestHouseName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "images": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "locationAddress": {
+                    "$ref": "#/definitions/subadmins.Location"
+                },
+                "totalBeds": {
+                    "type": "integer"
+                }
+            }
+        },
+        "subadmins.GetSubadminResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/subadmins.GetSubadminPaginationResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "subadmins.GetSubadminResponse": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "isBlocked": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/subadmins.PhoneNumber"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "subadmins.GetSubadminsResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/subadmins.SubadminRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "subadmins.Location": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "text": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "subadmins.PhoneNumber": {
+            "type": "object",
+            "properties": {
+                "dialCode": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "subadmins.SubadminRes": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "isBlocked": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/subadmins.PhoneNumber"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "subadmins.UpdateSubadminStatusResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        }
+    }
+}

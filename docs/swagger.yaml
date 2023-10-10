@@ -1,0 +1,1281 @@
+basePath: /
+definitions:
+  adminAuth.AdminRes:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  adminAuth.AdminResDto:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  adminAuth.ChangeAdminPasswordReqDto:
+    properties:
+      confirmPassword:
+        type: string
+      currentPassword:
+        type: string
+      newPassword:
+        type: string
+    type: object
+  adminAuth.ChangeAdminPasswordResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  adminAuth.GetAdminResDto:
+    properties:
+      admin:
+        $ref: '#/definitions/adminAuth.AdminRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  adminAuth.LoginAdminReqDto:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  adminAuth.LoginAdminResDto:
+    properties:
+      admin:
+        $ref: '#/definitions/adminAuth.AdminResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+      token:
+        type: string
+    type: object
+  adminAuth.UpdateAdminResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  contactInfos.AddContactInfoReqDto:
+    properties:
+      dialCode:
+        type: string
+      email:
+        type: string
+      name:
+        type: string
+      phoneNumber:
+        type: string
+    type: object
+  contactInfos.AddContactInfoResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  contactInfos.ContactInfoRes:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/contactInfos.PhoneNumber'
+      updatedAt:
+        type: string
+    type: object
+  contactInfos.GetContactInfosResDto:
+    properties:
+      data:
+        $ref: '#/definitions/contactInfos.ContactInfoRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  contactInfos.PhoneNumber:
+    properties:
+      dialCode:
+        type: string
+      number:
+        type: string
+    type: object
+  contactInfos.UpdateContactInfoReqDto:
+    properties:
+      dialCode:
+        type: string
+      email:
+        type: string
+      name:
+        type: string
+      phoneNumber:
+        type: string
+    type: object
+  contactInfos.UpdateContactInfoResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  customers.CustomerRes:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      isBlocked:
+        type: boolean
+      name:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/customers.PhoneNumber'
+      updatedAt:
+        type: string
+    type: object
+  customers.GetCustomerResDto:
+    properties:
+      data:
+        $ref: '#/definitions/customers.GetCustomersPaginationResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  customers.GetCustomersPaginationResDto:
+    properties:
+      currentPage:
+        type: integer
+      customers:
+        items:
+          $ref: '#/definitions/customers.GetCustomersResponse'
+        type: array
+      perPage:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  customers.GetCustomersResDto:
+    properties:
+      data:
+        $ref: '#/definitions/customers.CustomerRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  customers.GetCustomersResponse:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      isBlocked:
+        type: boolean
+      name:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/customers.PhoneNumber'
+      updatedAt:
+        type: string
+    type: object
+  customers.PhoneNumber:
+    properties:
+      dialCode:
+        type: string
+      number:
+        type: string
+    type: object
+  customers.UpdateUserStatusResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  dashboard.CustomerData:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/dashboard.PhoneNumber'
+      updatedAt:
+        type: string
+    type: object
+  dashboard.GetAllCounts:
+    properties:
+      customerCount:
+        type: integer
+      latestCustomers:
+        items:
+          $ref: '#/definitions/dashboard.CustomerData'
+        type: array
+      message:
+        type: string
+      recoverHomeCount:
+        type: integer
+      status:
+        type: boolean
+    type: object
+  dashboard.PhoneNumber:
+    properties:
+      dialCode:
+        type: string
+      number:
+        type: string
+    type: object
+  recoveryHomes.DeletedRecoveryHomeResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  recoveryHomes.GetRecoveryHomePaginationResDto:
+    properties:
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      recoveryHomes:
+        items:
+          $ref: '#/definitions/recoveryHomes.GetRecoveryHomesResponse'
+        type: array
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  recoveryHomes.GetRecoveryHomeRes:
+    properties:
+      data:
+        $ref: '#/definitions/recoveryHomes.GetRecoveryHomeResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  recoveryHomes.GetRecoveryHomeResDto:
+    properties:
+      adaComplaint:
+        type: string
+      additionalDetails:
+        type: string
+      bedsAvailable:
+        type: integer
+      description:
+        type: string
+      enrollmentFees:
+        type: number
+      gender:
+        type: string
+      guestHouseName:
+        type: string
+      id:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      level:
+        type: string
+      locationAddress:
+        $ref: '#/definitions/recoveryHomes.Location'
+      medicationAssistedTreatment:
+        type: string
+      narrAccreditedOrCertified:
+        type: string
+      paymentType:
+        type: string
+      pricePerWeekly:
+        type: number
+      totalBeds:
+        type: integer
+      transportOptions:
+        type: string
+      typeOfStructure:
+        type: string
+    type: object
+  recoveryHomes.GetRecoveryHomesResDto:
+    properties:
+      data:
+        $ref: '#/definitions/recoveryHomes.GetRecoveryHomePaginationResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  recoveryHomes.GetRecoveryHomesResponse:
+    properties:
+      bedsAvailable:
+        type: integer
+      firstImage:
+        type: string
+      guestHouseName:
+        type: string
+      id:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      locationAddress:
+        $ref: '#/definitions/recoveryHomes.Location'
+      totalBeds:
+        type: integer
+    type: object
+  recoveryHomes.Location:
+    properties:
+      coordinates:
+        items:
+          type: number
+        type: array
+      text:
+        type: string
+      type:
+        type: string
+    type: object
+  recoveryHomes.RecoveryHomesResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  recoveryHomes.UpdateRecoveryHomesResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadmins.AddSubadminResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadmins.GetSubadminPaginationResDto:
+    properties:
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      subadmins:
+        items:
+          $ref: '#/definitions/subadmins.GetSubadminResponse'
+        type: array
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  subadmins.GetSubadminRecoveryHomePaginationResDto:
+    properties:
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      recoveryHomes:
+        items:
+          $ref: '#/definitions/subadmins.GetSubadminRecoveryHomesResponse'
+        type: array
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  subadmins.GetSubadminRecoveryHomesResDto:
+    properties:
+      data:
+        $ref: '#/definitions/subadmins.GetSubadminRecoveryHomePaginationResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadmins.GetSubadminRecoveryHomesResponse:
+    properties:
+      bedsAvailable:
+        type: integer
+      firstImage:
+        type: string
+      guestHouseName:
+        type: string
+      id:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      locationAddress:
+        $ref: '#/definitions/subadmins.Location'
+      totalBeds:
+        type: integer
+    type: object
+  subadmins.GetSubadminResDto:
+    properties:
+      data:
+        $ref: '#/definitions/subadmins.GetSubadminPaginationResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadmins.GetSubadminResponse:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      isBlocked:
+        type: boolean
+      name:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/subadmins.PhoneNumber'
+      updatedAt:
+        type: string
+    type: object
+  subadmins.GetSubadminsResDto:
+    properties:
+      data:
+        $ref: '#/definitions/subadmins.SubadminRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadmins.Location:
+    properties:
+      coordinates:
+        items:
+          type: number
+        type: array
+      text:
+        type: string
+      type:
+        type: string
+    type: object
+  subadmins.PhoneNumber:
+    properties:
+      dialCode:
+        type: string
+      number:
+        type: string
+    type: object
+  subadmins.SubadminRes:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      isBlocked:
+        type: boolean
+      name:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/subadmins.PhoneNumber'
+      updatedAt:
+        type: string
+    type: object
+  subadmins.UpdateSubadminStatusResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+host: localhost:5052
+info:
+  contact:
+    name: Chirag Sharma
+  description: Recovery Homefinder Backend (in GoLang)
+  license:
+    name: MIT
+  title: Recovery Homefinder
+  version: 0.0.1
+paths:
+  /admin/add-contact-info:
+    post:
+      consumes:
+      - multipart/form-data
+      description: add contact info
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: add contact info
+        in: body
+        name: contactInfo
+        required: true
+        schema:
+          $ref: '#/definitions/contactInfos.AddContactInfoReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/contactInfos.AddContactInfoResDto'
+      summary: add contact info
+      tags:
+      - contactInfo in admin pannel
+  /admin/add-recovery-home:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Add Recovery Homes
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - in: formData
+        name: adaComplaint
+        type: string
+      - in: formData
+        name: additionalDetails
+        type: string
+      - in: formData
+        name: address
+        type: string
+      - in: formData
+        name: bedsAvailable
+        type: integer
+      - in: formData
+        name: createdById
+        type: string
+      - in: formData
+        name: description
+        type: string
+      - in: formData
+        name: enrollmentFees
+        type: number
+      - in: formData
+        name: gender
+        type: string
+      - in: formData
+        name: guestHouseName
+        type: string
+      - in: formData
+        name: latitude
+        type: string
+      - in: formData
+        name: level
+        type: string
+      - in: formData
+        name: longitude
+        type: string
+      - in: formData
+        name: medicationAssistedTreatment
+        type: string
+      - in: formData
+        name: narrAccreditedOrCertified
+        type: string
+      - in: formData
+        name: paymentType
+        type: string
+      - in: formData
+        name: pricePerWeekly
+        type: number
+      - in: formData
+        name: totalBeds
+        type: integer
+      - in: formData
+        name: transportOptions
+        type: string
+      - in: formData
+        name: typeOfStructure
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHomes.RecoveryHomesResDto'
+      summary: Add Recovery Homes
+      tags:
+      - recovery homes in admin pannel
+  /admin/add-suabdmin:
+    post:
+      consumes:
+      - multipart/form-data
+      description: add subadmin
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - in: formData
+        name: dialCode
+        type: string
+      - in: formData
+        name: email
+        type: string
+      - in: formData
+        name: name
+        type: string
+      - in: formData
+        name: password
+        type: string
+      - in: formData
+        name: phoneNumber
+        type: string
+      - description: subadmin profile image
+        in: formData
+        name: subadminImage
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadmins.AddSubadminResDto'
+      summary: add subadmin
+      tags:
+      - subadmin in admin pannel
+  /admin/change-password/{id}:
+    put:
+      consumes:
+      - application/json
+      description: change Admin Password
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Admin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Change password of admin
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.ChangeAdminPasswordReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.ChangeAdminPasswordResDto'
+      summary: Change Admin Password
+      tags:
+      - admin authorization
+  /admin/delete-recovery-home/{id}:
+    put:
+      consumes:
+      - application/json
+      description: delete recovery home
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: recovery home ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: IsDeleted value (true or false)
+        in: query
+        name: isDeleted
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHomes.DeletedRecoveryHomeResDto'
+      summary: delete recovery home
+      tags:
+      - recovery homes in admin pannel
+  /admin/get-admin-data/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch Admin By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Admin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.GetAdminResDto'
+      summary: Fetch Admin By ID
+      tags:
+      - admin authorization
+  /admin/get-contact-info/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch contactInfo By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: contactInfo ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/contactInfos.GetContactInfosResDto'
+      summary: Fetch contactInfo By ID
+      tags:
+      - contactInfo in admin pannel
+  /admin/get-customer/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch Customer By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Customer ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customers.GetCustomersResDto'
+      summary: Fetch Customer By ID
+      tags:
+      - customers in admin pannel
+  /admin/get-customers:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: 'Page no. to fetch the customers (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - description: 'Limit of customers to fetch (default: 15)'
+        in: query
+        name: perPage
+        type: integer
+      - description: Search customers by name
+        in: query
+        name: name
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customers.GetCustomerResDto'
+      summary: Get customers With Pagination
+      tags:
+      - customers in admin pannel
+  /admin/get-recovery-homes:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: 'Page no. to fetch the recovery homes (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - description: 'Limit of recovery homes to fetch (default: 15)'
+        in: query
+        name: perPage
+        type: integer
+      - description: Search categories by guestHouseName
+        in: query
+        name: guestHouseName
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHomes.GetRecoveryHomesResDto'
+      summary: Get recovery homes With Pagination
+      tags:
+      - recovery homes in admin pannel
+  /admin/get-subadmin-recovery-homes:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Search recovery homes by subadminId
+        in: query
+        name: subadminId
+        required: true
+        type: string
+      - description: 'Page no. to fetch the recovery homes (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - description: 'Limit of recovery homes to fetch (default: 15)'
+        in: query
+        name: perPage
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadmins.GetSubadminRecoveryHomesResDto'
+      summary: Get recovery homes With Pagination
+      tags:
+      - recovery homes in admin pannel
+  /admin/get-subadmin/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch subadmin By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: subadmin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadmins.GetSubadminsResDto'
+      summary: Fetch subadmin By ID
+      tags:
+      - subadmin in admin pannel
+  /admin/get-subadmins:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: 'Page no. to fetch the recovery homes (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - description: 'Limit of subadmins to fetch (default: 15)'
+        in: query
+        name: perPage
+        type: integer
+      - description: Search subadmins by name
+        in: query
+        name: name
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadmins.GetSubadminResDto'
+      summary: Get subadmins With Pagination
+      tags:
+      - subadmin in admin pannel
+  /admin/login:
+    post:
+      consumes:
+      - application/json
+      description: Login Admin
+      parameters:
+      - description: login admin
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.LoginAdminReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.LoginAdminResDto'
+      summary: Login Admin
+      tags:
+      - admin authorization
+  /admin/total-counts:
+    get:
+      consumes:
+      - application/json
+      description: Count the number of documents in various collections
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dashboard.GetAllCounts'
+      summary: Count All
+      tags:
+      - dashboard in admin pannel
+  /admin/update-admin-data/{id}:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update Admin
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Admin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - in: formData
+        name: email
+        type: string
+      - in: formData
+        name: firstName
+        type: string
+      - in: formData
+        name: lastName
+        type: string
+      - in: formData
+        name: password
+        type: string
+      - description: admin profile image
+        in: formData
+        name: newAdminImage
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.UpdateAdminResDto'
+      summary: Update Admin
+      tags:
+      - admin
+  /admin/update-contact-info/{id}:
+    put:
+      consumes:
+      - application/json
+      description: Update contact info in admin panel
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: contact info ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details of contact info
+        in: body
+        name: contactInfo
+        required: true
+        schema:
+          $ref: '#/definitions/contactInfos.UpdateContactInfoReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/contactInfos.UpdateContactInfoResDto'
+      summary: Update contact info in admin panel
+      tags:
+      - contactInfo in admin pannel
+  /admin/update-recovery-home/{id}:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update recovery home
+      parameters:
+      - description: recovery home ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - in: formData
+        name: adaComplaint
+        type: string
+      - in: formData
+        name: additionalDetails
+        type: string
+      - in: formData
+        name: address
+        type: string
+      - in: formData
+        name: bedsAvailable
+        type: integer
+      - in: formData
+        name: description
+        type: string
+      - in: formData
+        name: enrollmentFees
+        type: number
+      - in: formData
+        name: gender
+        type: string
+      - in: formData
+        name: guestHouseName
+        type: string
+      - in: formData
+        name: latitude
+        type: string
+      - in: formData
+        name: level
+        type: string
+      - in: formData
+        name: longitude
+        type: string
+      - in: formData
+        name: medicationAssistedTreatment
+        type: string
+      - in: formData
+        name: narrAccreditedOrCertified
+        type: string
+      - in: formData
+        name: paymentType
+        type: string
+      - in: formData
+        name: pricePerWeekly
+        type: number
+      - in: formData
+        name: totalBeds
+        type: integer
+      - in: formData
+        name: transportOptions
+        type: string
+      - in: formData
+        name: typeOfStructure
+        type: string
+      - description: recovery home images
+        in: formData
+        name: images
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHomes.UpdateRecoveryHomesResDto'
+      summary: Update recovery home
+      tags:
+      - recovery homes in admin pannel
+  /admin/update-subadmin-status/{id}:
+    put:
+      consumes:
+      - application/json
+      description: Update subadmin Blocked Status (true or false)
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: subadmin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Blocked status (true or false)
+        in: query
+        name: isBlocked
+        required: true
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadmins.UpdateSubadminStatusResDto'
+      summary: Update subadmin Blocked Status
+      tags:
+      - subadmin in admin pannel
+  /admin/update-user-status/{id}:
+    put:
+      consumes:
+      - application/json
+      description: Update User Blocked Status (true or false)
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: customer ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Blocked status (true or false)
+        in: query
+        name: isBlocked
+        required: true
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customers.UpdateUserStatusResDto'
+      summary: Update User Blocked Status
+      tags:
+      - customers in admin pannel
+  /get-recovery-home/{id}:
+    get:
+      description: Get recovery home by ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: recovery home ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHomes.GetRecoveryHomeRes'
+      summary: Get recovery home by ID
+      tags:
+      - recovery homes in admin pannel
+swagger: "2.0"
