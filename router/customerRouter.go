@@ -1,0 +1,36 @@
+package router
+
+import (
+	"os"
+	"recovery_homefinder_backend/handlers"
+	customerAuthentication "recovery_homefinder_backend/handlers/customer/customerAuth"
+	recoveryhomeHandlers "recovery_homefinder_backend/handlers/customer/recoveryHomes"
+	"recovery_homefinder_backend/middlewares"
+
+	"github.com/gofiber/fiber/v2"
+)
+
+func CustomerSetupsRoutes(app *fiber.App) {
+
+	/* ---------- HEALTH ---------- */
+	app.Get("/health", handlers.HealthCheck)
+
+	/* ---------- Protected Routes ----- */
+	secret := os.Getenv("JWT_SECRET_KEY")
+	jwt := middlewares.NewAuthMiddleware(secret)
+
+	// customer authentication
+	customer := app.Group("/customer")
+	customer.Post("/login", customerAuthentication.LoginCustomer)
+	customer.Post("/forgot-password", customerAuthentication.ForgotPassword)
+	customer.Post("/verify-otp", customerAuthentication.VerifyOtp)
+	customer.Put("/reset-password", customerAuthentication.ResetPasswordAfterOtp)
+	customer.Post("/signup", customerAuthentication.SignupCustomer)
+	customer.Put("/update-customer-data/:id", jwt, customerAuthentication.UpdateCustomer)
+	customer.Put("/change-password/:id", jwt, customerAuthentication.ChangeCustomerPassword)
+	customer.Get("/get-customer-data/:id", jwt, customerAuthentication.FetchCustomerById)
+
+	// recovery homes
+	customer.Get("/recovery-homes", jwt, recoveryhomeHandlers.RecoveryHomes)
+	customer.Get("/recovery-home/:id", jwt, recoveryhomeHandlers.RecoveryHomes)
+}

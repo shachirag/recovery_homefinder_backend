@@ -159,7 +159,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "number",
-                        "name": "pricePerWeekly",
+                        "name": "pricePerBedWeekly",
                         "in": "formData"
                     },
                     {
@@ -544,7 +544,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "Search categories by guestHouseName",
+                        "description": "Search recovery homes by guestHouseName",
                         "name": "guestHouseName",
                         "in": "query"
                     }
@@ -773,7 +773,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "admin"
+                    "admin authorization"
                 ],
                 "summary": "Update Admin",
                 "parameters": [
@@ -798,17 +798,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "name": "firstName",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "lastName",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "password",
+                        "name": "name",
                         "in": "formData"
                     },
                     {
@@ -969,7 +959,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "number",
-                        "name": "pricePerWeekly",
+                        "name": "pricePerBedWeekly",
                         "in": "formData"
                     },
                     {
@@ -1091,6 +1081,428 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customers.UpdateUserStatusResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/change-password/{id}": {
+            "put": {
+                "description": "change customer Password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Change customer Password",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Change password of customer",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.ChangeCustomerPasswordReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.ChangeCustomerPasswordResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/forgot-password": {
+            "post": {
+                "description": "Forgot Password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Forgot Password",
+                "parameters": [
+                    {
+                        "description": "forgot password for Customer",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.CustomerForgotPasswordReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.CustomerForgotPasswordResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/get-customer-data/{id}": {
+            "get": {
+                "description": "Fetch customer By ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Fetch customer By ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.GetCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/login": {
+            "post": {
+                "description": "Login customer",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Login customer",
+                "parameters": [
+                    {
+                        "description": "login customer",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.LoginCustomerReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.LoginCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/recovery-homes": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in customer pannel"
+                ],
+                "summary": "Get recovery homes With Pagination",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page no. to fetch the recovery homes (default: 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Limit of recovery homes to fetch (default: 15)",
+                        "name": "perPage",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by priceRangePerWeek seperated by comma (,)",
+                        "name": "priceRangePerWeek",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by level seperated by comma (,)",
+                        "name": "level",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by medicationAssistedTreatment",
+                        "name": "medicationAssistedTreatment",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by narrAccreditedOrCertified",
+                        "name": "narrAccreditedOrCertified",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by gender seperated by comma (,)",
+                        "name": "gender",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by paymentType seperated by comma (,)",
+                        "name": "paymentType",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by typeOfStructure seperated by comma (,)",
+                        "name": "typeOfStructure",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by transportOptions seperated by comma (,)",
+                        "name": "transportOptions",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by adaComplaint",
+                        "name": "adaComplaint",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by additionalDetails seperated by comma (,)",
+                        "name": "additionalDetails",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHome.RecoveryHomesResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/reset-password": {
+            "put": {
+                "description": "Reset customer password after OTP verification using the new password and confirm password",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Reset customer Password after OTP Verification",
+                "parameters": [
+                    {
+                        "description": "Reset customer password after OTP verification",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.ResetPasswordAfterOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.ResetPasswordAfterOtpResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/signup": {
+            "post": {
+                "description": "SignupCustomer",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Signup customer",
+                "parameters": [
+                    {
+                        "description": "Details of the customer to store in DB",
+                        "name": "signup",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.AddCustomerReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.AddCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/update-customer-data/{id}": {
+            "put": {
+                "description": "Update customer",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Update customer",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "dialCode",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "email",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "name",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "phoneNumber",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "customer profile image",
+                        "name": "newCustomerImage",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.UpdateCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/verify-otp": {
+            "post": {
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Verify customer OTP",
+                "parameters": [
+                    {
+                        "description": "Verify 6 digit OTP",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.VerifyOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.VerifyOtpResDto"
                         }
                     }
                 }
@@ -1365,6 +1777,253 @@ const docTemplate = `{
                 }
             }
         },
+        "customerAuth.AddCustomerReqDto": {
+            "type": "object",
+            "properties": {
+                "dialCode": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.AddCustomerResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/customerAuth.CustomerResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.ChangeCustomerPasswordReqDto": {
+            "type": "object",
+            "properties": {
+                "confirmPassword": {
+                    "type": "string"
+                },
+                "currentPassword": {
+                    "type": "string"
+                },
+                "newPassword": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.ChangeCustomerPasswordResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "customerAuth.CustomerData": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/customerAuth.PhoneNumber"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.CustomerForgotPasswordReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.CustomerForgotPasswordResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "customerAuth.CustomerResDto": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/customerAuth.PhoneNumber"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.GetCustomerResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/customerAuth.CustomerData"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "customerAuth.LoginCustomerReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.LoginCustomerResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/customerAuth.CustomerResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.PhoneNumber": {
+            "type": "object",
+            "properties": {
+                "dialCode": {
+                    "type": "string"
+                },
+                "number": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.ResetPasswordAfterOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "confirmPassword": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.ResetPasswordAfterOtpResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "customerAuth.UpdateCustomerResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "customerAuth.VerifyOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "otp": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.VerifyOtpResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "customers.CustomerRes": {
             "type": "object",
             "properties": {
@@ -1559,6 +2218,89 @@ const docTemplate = `{
                 }
             }
         },
+        "recoveryHome.Location": {
+            "type": "object",
+            "properties": {
+                "coordinates": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "text": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "recoveryHome.RecoveryHomePaginationResDto": {
+            "type": "object",
+            "properties": {
+                "currentPage": {
+                    "type": "integer"
+                },
+                "perPage": {
+                    "type": "integer"
+                },
+                "recoveryHomes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/recoveryHome.RecoveryHomesResponse"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "totalPages": {
+                    "type": "integer"
+                }
+            }
+        },
+        "recoveryHome.RecoveryHomesResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/recoveryHome.RecoveryHomePaginationResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "recoveryHome.RecoveryHomesResponse": {
+            "type": "object",
+            "properties": {
+                "bedsAvailable": {
+                    "type": "integer"
+                },
+                "firstImage": {
+                    "type": "string"
+                },
+                "guestHouseName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "images": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "locationAddress": {
+                    "$ref": "#/definitions/recoveryHome.Location"
+                },
+                "pricePerBedWeekly": {
+                    "type": "number"
+                }
+            }
+        },
         "recoveryHomes.DeletedRecoveryHomeResDto": {
             "type": "object",
             "properties": {
@@ -1655,7 +2397,7 @@ const docTemplate = `{
                 "paymentType": {
                     "type": "string"
                 },
-                "pricePerWeekly": {
+                "pricePerBedWeekly": {
                     "type": "number"
                 },
                 "totalBeds": {

@@ -110,7 +110,7 @@ func UpdateRecoveryHome(c *fiber.Ctx) error {
 			Type:        "Point",
 			Text:        data.Address,
 		},
-		"pricePerWeekly":              data.PricePerWeekly,
+		"pricePerBedWeekly":           data.PricePerBedWeekly,
 		"enrollmentFees":              data.EnrollmentFees,
 		"totalBeds":                   data.TotalBeds,
 		"bedsAvailable":               data.BedsAvailable,

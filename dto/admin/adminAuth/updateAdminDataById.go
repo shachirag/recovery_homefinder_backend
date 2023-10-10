@@ -1,10 +1,8 @@
 package adminAuth
 
 type UpdateAdminReqDto struct {
-	FirstName string `json:"firstName" form:"firstName" bson:"firstName"`
-	LastName  string `json:"lastName" form:"lastName" bson:"lastName"`
-	Email     string `json:"email" form:"email" bson:"email"`
-	Password  string `json:"password" form:"password" bson:"password"`
+	Name  string `json:"name" form:"name" bson:"name"`
+	Email string `json:"email" form:"email" bson:"email"`
 }
 
 type UpdateAdminResDto struct {

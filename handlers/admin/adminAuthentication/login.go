@@ -105,10 +105,12 @@ func LoginAdmin(c *fiber.Ctx) error {
 		Status:  true,
 		Message: "Successfully logged in.",
 		Admin: adminAuth.AdminResDto{
-			Id:    admin.Id,
-			Name:  admin.Name,
-			Email: admin.Email,
-			Image: admin.Image,
+			Id:        admin.Id,
+			Name:      admin.Name,
+			Email:     admin.Email,
+			Image:     admin.Image,
+			CreatedAt: admin.CreatedAt,
+			UpdatedAt: admin.UpdatedAt,
 		},
 		Token: _token,
 	})

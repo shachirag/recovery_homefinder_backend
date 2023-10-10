@@ -3,7 +3,7 @@ package subadminHandlers
 import (
 	"math"
 	"recovery_homefinder_backend/database"
-	"recovery_homefinder_backend/dto/admin/subadmin"
+	subadmins "recovery_homefinder_backend/dto/admin/subadmin"
 	"strconv"
 
 	"github.com/gofiber/fiber/v2"
@@ -30,9 +30,7 @@ func GetSubadmins(c *fiber.Ctx) error {
 	name := c.Query("name", "")
 
 	subadminColl := database.GetCollection("subadmin")
-	filter := bson.M{
-		// "isDeleted": false,
-	}
+	filter := bson.M{}
 
 	if name != "" {
 		filter["name"] = bson.M{"$regex": name, "$options": "i"}

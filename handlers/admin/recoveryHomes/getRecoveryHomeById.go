@@ -13,7 +13,9 @@ import (
 // @Summary Get recovery home by ID
 // @Tags recovery homes in admin pannel
 // @Description Get recovery home by ID
+//
 //	@Param Authorization header	string true	"Authentication header"
+//
 // @Param id path string true "recovery home ID"
 // @Produce json
 // @Success 200 {object} recoveryHomes.GetRecoveryHomeRes
@@ -54,7 +56,7 @@ func GetRecoveryHomeByID(c *fiber.Ctx) error {
 			Id:                          recoveryHome.Id,
 			GuestHouseName:              recoveryHome.GuestHouseName,
 			Location:                    recoveryHomes.Location(recoveryHome.Location),
-			PricePerWeekly:              recoveryHome.PricePerWeekly,
+			PricePerBedWeekly:           recoveryHome.PricePerBedWeekly,
 			EnrollmentFees:              recoveryHome.EnrollmentFees,
 			TotalBeds:                   recoveryHome.TotalBeds,
 			BedsAvailable:               recoveryHome.BedsAvailable,

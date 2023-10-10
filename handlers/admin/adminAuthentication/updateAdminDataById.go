@@ -14,7 +14,7 @@ import (
 
 // @Summary Update Admin
 // @Description Update Admin
-// @Tags admin
+// @Tags admin authorization
 // @Accept multipart/form-data
 //
 //	@Param Authorization header	string true	"Authentication header"
@@ -104,9 +104,8 @@ func UpdateAdmin(c *fiber.Ctx) error {
 	// Update the admin document with new data
 	update := bson.M{
 		"$set": bson.M{
-			"firstName": data.FirstName,
-			"lastName":  data.LastName,
-			"email":     data.Email,
+			"name":  data.Name,
+			"email": data.Email,
 			// "image":     imageURL,
 			"updatedAt": time.Now().UTC(),
 		},

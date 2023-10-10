@@ -46,8 +46,11 @@ func SetupAndRunApp() error {
 		Format: "[${ip}]:${port} ${status} - ${method} ${path} ${latency}\n",
 	}))
 
-	// set up the routes
-	router.SetupsRoutes(app)
+	// set up the admin routes
+	router.AdminSetupsRoutes(app)
+
+	// set up the customer routes
+	router.CustomerSetupsRoutes(app)
 
 	// Setup Swagger
 	config.AddSwaggerRoutes(app)

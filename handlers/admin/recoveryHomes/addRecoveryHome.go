@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"recovery_homefinder_backend/database"
-	"recovery_homefinder_backend/dto/admin/recoveryHome"
+	recoveryHomes "recovery_homefinder_backend/dto/admin/recoveryHome"
 	"recovery_homefinder_backend/entity"
 
 	"github.com/gofiber/fiber/v2"
@@ -19,7 +19,9 @@ var ctx = context.Background()
 // @Tags recovery homes in admin pannel
 // @Description Add Recovery Homes
 // @Accept multipart/form-data
+//
 //	@Param Authorization header	string true	"Authentication header"
+//
 // @Param recoveryHomes formData recoveryHomes.RecoveryHomesReqDto true "add details of recovery Homes"
 // @Produce json
 // @Success 200 {object} recoveryHomes.RecoveryHomesResDto
@@ -83,7 +85,7 @@ func AddRecoveryHomes(c *fiber.Ctx) error {
 			Text:        data.Address,
 			Type:        "Point",
 		},
-		PricePerWeekly:              data.PricePerWeekly,
+		PricePerBedWeekly:           data.PricePerBedWeekly,
 		EnrollmentFees:              data.EnrollmentFees,
 		TotalBeds:                   data.TotalBeds,
 		BedsAvailable:               data.BedsAvailable,

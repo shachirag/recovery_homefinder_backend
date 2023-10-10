@@ -20,7 +20,7 @@ import (
 //
 // @Param page query int false "Page no. to fetch the recovery homes (default: 1)"
 // @Param perPage query int false "Limit of recovery homes to fetch (default: 15)"
-// @Param guestHouseName query string false "Search categories by guestHouseName"
+// @Param guestHouseName query string false "Search recovery homes by guestHouseName"
 // @Produce json
 // @Success 200 {object} recoveryHomes.GetRecoveryHomesResDto
 // @Router /admin/get-recovery-homes [get]

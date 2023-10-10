@@ -18,7 +18,7 @@ var ctx = context.Background()
 // @Tags dashboard in admin pannel
 // @Accept application/json
 //
-//	@Param Authorization header	string true	"Authentication header"
+// @Param Authorization header	string true	"Authentication header"
 //
 // @Produce json
 // @Success 200 {object} dashboard.GetAllCounts

@@ -5,7 +5,7 @@ type UpdateRecoveryHomesReqDto struct {
 	Latitude                    string  `json:"latitude" form:"latitude" bson:"latitude"`
 	Longitude                   string  `json:"longitude" form:"longitude" bson:"longitude"`
 	Address                     string  `json:"address" form:"address" bson:"address"`
-	PricePerWeekly              float64 `json:"pricePerWeekly" form:"pricePerWeekly" bson:"pricePerWeekly"`
+	PricePerBedWeekly           float64 `json:"pricePerBedWeekly" form:"pricePerBedWeekly" bson:"pricePerBedWeekly"`
 	EnrollmentFees              float64 `json:"enrollmentFees" form:"enrollmentFees" bson:"enrollmentFees"`
 	TotalBeds                   int32   `json:"totalBeds" form:"totalBeds" bson:"totalBeds"`
 	BedsAvailable               int32   `json:"bedsAvailable" form:"bedsAvailable" bson:"bedsAvailable"`
