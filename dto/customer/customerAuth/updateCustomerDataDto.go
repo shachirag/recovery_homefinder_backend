@@ -5,6 +5,7 @@ type UpdateCustomerReqDto struct {
 	Email       string `json:"email" form:"email" bson:"email"`
 	DialCode    string `json:"dialCode" form:"dialCode" bson:"dialCode"`
 	PhoneNumber string `json:"phoneNumber" form:"phoneNumber" bson:"phoneNumber"`
+	Image       string `json:"image" image:"" bson:"image"`
 }
 
 type UpdateCustomerResDto struct {

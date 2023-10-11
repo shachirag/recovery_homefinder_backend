@@ -2,12 +2,14 @@ package recoveryHomesHandlers
 
 import (
 	"context"
+	"fmt"
 	"strconv"
 	"time"
 
 	"recovery_homefinder_backend/database"
 	recoveryHomes "recovery_homefinder_backend/dto/admin/recoveryHome"
 	"recovery_homefinder_backend/entity"
+	"recovery_homefinder_backend/utils"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -23,6 +25,7 @@ var ctx = context.Background()
 //	@Param Authorization header	string true	"Authentication header"
 //
 // @Param recoveryHomes formData recoveryHomes.RecoveryHomesReqDto true "add details of recovery Homes"
+// @Param images formData file false "recovery home images"
 // @Produce json
 // @Success 200 {object} recoveryHomes.RecoveryHomesResDto
 // @Router /admin/add-recovery-home [post]
@@ -42,23 +45,23 @@ func AddRecoveryHomes(c *fiber.Ctx) error {
 		})
 	}
 
-	// // Access the MultipartForm directly from the fiber.Ctx
-	// form, err := c.MultipartForm()
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(recoveryHomes.RecoveryHomesResDto{
-	// 		Status:  false,
-	// 		Message: "Failed to get multipart form: " + err.Error(),
-	// 	})
-	// }
+	// Access the MultipartForm directly from the fiber.Ctx
+	form, err := c.MultipartForm()
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHomes.RecoveryHomesResDto{
+			Status:  false,
+			Message: "Failed to get multipart form: " + err.Error(),
+		})
+	}
 
-	// // Get the file header for the "images" field from the form
-	// formFiles := form.File["images"]
-	// if len(formFiles) == 0 {
-	// 	return c.Status(fiber.StatusBadRequest).JSON(recoveryHomes.RecoveryHomesResDto{
-	// 		Status:  false,
-	// 		Message: "No images uploaded",
-	// 	})
-	// }
+	// Get the file header for the "images" field from the form
+	formFiles := form.File["images"]
+	if len(formFiles) == 0 {
+		return c.Status(fiber.StatusBadRequest).JSON(recoveryHomes.RecoveryHomesResDto{
+			Status:  false,
+			Message: "No images uploaded",
+		})
+	}
 
 	longitude, err := strconv.ParseFloat(data.Longitude, 64)
 	if err != nil {
@@ -110,32 +113,32 @@ func AddRecoveryHomes(c *fiber.Ctx) error {
 		},
 	}
 
-	// // Upload each image to S3 and get the S3 URLs
-	// for _, formFile := range formFiles {
-	// 	file, err := formFile.Open()
-	// 	if err != nil {
-	// 		return c.Status(fiber.StatusBadRequest).JSON(recoveryHomes.RecoveryHomesResDto{
-	// 			Status:  false,
-	// 			Message: "failed to upload image to S3: " + err.Error(),
-	// 		})
-	// 	}
+	// Upload each image to S3 and get the S3 URLs
+	for _, formFile := range formFiles {
+		file, err := formFile.Open()
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(recoveryHomes.RecoveryHomesResDto{
+				Status:  false,
+				Message: "failed to upload image to S3: " + err.Error(),
+			})
+		}
 
-	// 	// Generate a unique filename for each image
-	// 	id := primitive.NewObjectID()
-	// 	fileName := fmt.Sprintf("recovery_homes/%v-pic-%s", id.Hex(), formFile.Filename)
+		// Generate a unique filename for each image
+		id := primitive.NewObjectID()
+		fileName := fmt.Sprintf("recovery_home/%v-pic-%s", id.Hex(), formFile.Filename)
 
-	// 	// Upload the image to S3 and get the S3 URL
-	// 	imageURL, err := utils.UploadToS3(fileName, file)
-	// 	if err != nil {
-	// 		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHomes.RecoveryHomesResDto{
-	// 			Status:  false,
-	// 			Message: "Failed to upload image to S3: " + err.Error(),
-	// 		})
-	// 	}
+		// Upload the image to S3 and get the S3 URL
+		imageURL, err := utils.UploadToS3(fileName, file)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(recoveryHomes.RecoveryHomesResDto{
+				Status:  false,
+				Message: "Failed to upload image to S3: " + err.Error(),
+			})
+		}
 
-	// 	// Append the image URL to the Images field
-	// 	recoveryHome.Images = append(recoveryHome.Images, imageURL)
-	// }
+		// Append the image URL to the Images field
+		recoveryHome.Images = append(recoveryHome.Images, imageURL)
+	}
 
 	// Insert the Recovery Homes document into MongoDB
 	_, err = recoveryHomesColl.InsertOne(ctx, recoveryHome)

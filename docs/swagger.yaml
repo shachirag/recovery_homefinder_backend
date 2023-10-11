@@ -909,6 +909,10 @@ paths:
       - in: formData
         name: typeOfStructure
         type: string
+      - description: recovery home images
+        in: formData
+        name: images
+        type: file
       produces:
       - application/json
       responses:
@@ -1341,6 +1345,9 @@ paths:
         name: email
         type: string
       - in: formData
+        name: image
+        type: string
+      - in: formData
         name: name
         type: string
       - description: admin profile image
@@ -1424,6 +1431,12 @@ paths:
       - in: formData
         name: guestHouseName
         type: string
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
+        name: images
+        type: array
       - in: formData
         name: latitude
         type: string
@@ -1456,7 +1469,7 @@ paths:
         type: string
       - description: recovery home images
         in: formData
-        name: images
+        name: newRecoveryHomeImages
         type: file
       produces:
       - application/json
@@ -1849,6 +1862,9 @@ paths:
         type: string
       - in: formData
         name: email
+        type: string
+      - in: formData
+        name: image
         type: string
       - in: formData
         name: name

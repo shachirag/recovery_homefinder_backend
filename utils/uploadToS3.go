@@ -14,7 +14,7 @@ func UploadToS3(fName string, file multipart.File) (string, error) {
 	uploader := database.GetS3Uploader()
 
 	u, err := uploader.Upload(context.Background(), &s3.PutObjectInput{
-		Bucket: aws.String("meadows-s3-bucket"),
+		Bucket: aws.String("recoveryhomefinderbucket"),
 		Key:    aws.String(fName),
 		Body:   file,
 		ACL:    "public-read",

@@ -2,20 +2,24 @@ package subadminHandlers
 
 import (
 	"context"
+	"fmt"
+	"math/rand"
 	"recovery_homefinder_backend/database"
-	"recovery_homefinder_backend/dto/admin/subadmin"
+	subadmins "recovery_homefinder_backend/dto/admin/subadmin"
 	"recovery_homefinder_backend/entity"
+	"recovery_homefinder_backend/utils"
 	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"golang.org/x/crypto/bcrypt"
 )
 
 var ctx = context.Background()
 
-// const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
 // @Summary add subadmin
 // @Description add subadmin
@@ -62,73 +66,71 @@ func AddSubAdmin(c *fiber.Ctx) error {
 		})
 	}
 
-	// formFile, err := c.FormFile("image")
-	// if err != nil {
-	// 	return c.Status(500).JSON(subadmin.AddSubadminResDto{
-	// 		Status:  false,
-	// 		Message: ("Error While reading form file " + err.Error()),
-	// 	})
-	// }
-	// // Open the file associated with *multipart.FileHeader
-	// file, err := formFile.Open()
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(subadmin.AddSubadminResDto{
-	// 		Status:  false,
-	// 		Message: "Failed to open image file: " + err.Error(),
-	// 	})
-	// }
-	// defer file.Close()
+	formFile, err := c.FormFile("subadminImage")
+	if err != nil {
+		return c.Status(500).JSON(subadmins.AddSubadminResDto{
+			Status:  false,
+			Message: ("Error While reading form file " + err.Error()),
+		})
+	}
+	// Open the file associated with *multipart.FileHeader
+	file, err := formFile.Open()
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(subadmins.AddSubadminResDto{
+			Status:  false,
+			Message: "Failed to open image file: " + err.Error(),
+		})
+	}
+	defer file.Close()
 
 	// Upload the image to S3 and get the S3 URL
 	var id = primitive.NewObjectID()
-	// var fileName = fmt.Sprintf("subadmin/%v-profilepic", id.Hex())
+	var fileName = fmt.Sprintf("subadmin/%v-profilepic", id.Hex())
 
-	// imageURL, err := utils.UploadToS3(fileName, file)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(subadmin.AddSubadminResDto{
-	// 		Status:  false,
-	// 		Message: "Failed to upload image to S3: " + err.Error(),
-	// 	})
-	// }
+	imageURL, err := utils.UploadToS3(fileName, file)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(subadmins.AddSubadminResDto{
+			Status:  false,
+			Message: "Failed to upload image to S3: " + err.Error(),
+		})
+	}
 
-	// // Create a byte slice of the given length
-	// password := make([]byte, 8)
+	// Create a byte slice of the given length
+	password := make([]byte, 8)
 
-	// // Fill the byte slice with random characters from the charset
-	// for i := range password {
-	// 	password[i] = charset[rand.Intn(len(charset))]
-	// }
+	// Fill the byte slice with random characters from the charset
+	for i := range password {
+		password[i] = charset[rand.Intn(len(charset))]
+	}
 
-	// // sending password om subAdmin email
-	// _, err = utils.SendEmail(data.Email, string(password))
-	// if err != nil {
-	// 	return c.Status(500).JSON(subadmin.AddSubadminResDto{
-	// 		Status:  false,
-	// 		Message: "Internal server error, while sending email: " + err.Error(),
-	// 	})
-	// }
+	// sending password om subAdmin email
+	_, err = utils.SendEmail(data.Email, string(password))
+	if err != nil {
+		return c.Status(500).JSON(subadmins.AddSubadminResDto{
+			Status:  false,
+			Message: "Internal server error, while sending email: " + err.Error(),
+		})
+	}
 
-	// // Hash the password from client
-	// hashPass, err := bcrypt.GenerateFromPassword(password, 12)
-	// if err != nil {
-	// 	return c.Status(500).JSON(subadmin.AddSubadminResDto{
-	// 		Status:  false,
-	// 		Message: "Internal server error, error while hashing the password: " + err.Error(),
-	// 	})
-	// }
-
-	// arrayData := strings.Split(data.AssignedCategories, ",")
+	// Hash the password from client
+	hashPass, err := bcrypt.GenerateFromPassword(password, 12)
+	if err != nil {
+		return c.Status(500).JSON(subadmins.AddSubadminResDto{
+			Status:  false,
+			Message: "Internal server error, error while hashing the password: " + err.Error(),
+		})
+	}
 
 	_, err = subadminColl.InsertOne(ctx, entity.SubadminEntity{
-		Id:    id,
-		Name:  data.Name,
-		Email: data.Email,
-		// Password:    string(hashPass),
+		Id:          id,
+		Name:        data.Name,
+		Email:       data.Email,
+		Password:    string(hashPass),
 		PhoneNumber: entity.PhoneNumber{DialCode: data.DialCode, Number: data.PhoneNumber},
-		// Image:       imageURL,
-		IsBlocked: false,
-		CreatedAt: time.Now().UTC(),
-		UpdatedAt: time.Now().UTC(),
+		Image:       imageURL,
+		IsBlocked:   false,
+		CreatedAt:   time.Now().UTC(),
+		UpdatedAt:   time.Now().UTC(),
 	})
 
 	if err != nil {

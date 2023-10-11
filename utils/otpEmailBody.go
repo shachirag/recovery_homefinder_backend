@@ -7,7 +7,7 @@ import (
 )
 
 func OtpEmailBodyText(otp string) *string {
-	s := fmt.Sprintf(`## Link for Reset Password
+	s := fmt.Sprintf(`## Otp for Reset Password
 
 Please use the 6-digit OTP below to reset your password.
 
@@ -16,7 +16,7 @@ Please use the 6-digit OTP below to reset your password.
 If you didn’t request this, you can ignore this email.
 
 Thanks,
-***Meadows***`, otp)
+***Recovery Homefinder***`, otp)
 
 	return aws.String(s)
 }
@@ -51,7 +51,7 @@ func OtpEmailBodyHtml(otp string) *string {
 
 												<p style="padding-bottom: 16px">If you didn’t request this, you can ignore this email.</p>
 
-												<p style="padding-bottom: 16px">Thanks,<br><em><strong>Meadows</strong></em></p>
+												<p style="padding-bottom: 16px">Thanks,<br><em><strong>Recovery Homefinder</strong></em></p>
 											</div>
 										</div>
 										<div style="padding-top: 20px; color: rgb(254, 98, 98); text-align: center;">

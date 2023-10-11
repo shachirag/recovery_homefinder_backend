@@ -69,9 +69,6 @@ func VerifyOtp(c *fiber.Ctx) error {
 		})
 	}
 
-	// At this point, the OTP is valid, and you can proceed with further actions if needed.
-	// For example, you can reset the password for the user or mark the OTP as verified in the database.
-
 	return c.Status(200).JSON(customerAuth.VerifyOtpResDto{
 		Status:  true,
 		Message: "OTP verified successfully",

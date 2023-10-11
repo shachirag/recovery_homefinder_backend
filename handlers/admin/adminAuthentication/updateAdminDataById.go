@@ -1,9 +1,11 @@
 package adminAuthentication
 
 import (
+	"fmt"
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/admin/adminAuth"
 	"recovery_homefinder_backend/entity"
+	"recovery_homefinder_backend/utils"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -74,39 +76,39 @@ func UpdateAdmin(c *fiber.Ctx) error {
 		})
 	}
 
-	// formFile, err := c.FormFile("newAdminImage")
-	// var imageURL string
-	// if err != nil {
-	// 	imageURL = data.Image
-	// } else {
-	// 	// New image uploaded
-	// 	file, err := formFile.Open()
-	// 	if err != nil {
-	// 		return c.Status(fiber.StatusInternalServerError).JSON(models.UpdateSubadminInfoRes{
-	// 			Status:  false,
-	// 			Message: "Failed to open image file: " + err.Error(),
-	// 		})
-	// 	}
-	// 	defer file.Close()
+	formFile, err := c.FormFile("newAdminImage")
+	var imageURL string
+	if err != nil {
+		imageURL = data.Image
+	} else {
+		// New image uploaded
+		file, err := formFile.Open()
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.UpdateAdminResDto{
+				Status:  false,
+				Message: "Failed to open image file: " + err.Error(),
+			})
+		}
+		defer file.Close()
 
-	// 	id := primitive.NewObjectID()
-	// 	fileName := fmt.Sprintf("admin/%v-profilepic", id.Hex())
+		id := primitive.NewObjectID()
+		fileName := fmt.Sprintf("admin/%v-profilepic", id.Hex())
 
-	// 	imageURL, err = utils.UploadToS3(fileName, file)
-	// 	if err != nil {
-	// 		return c.Status(fiber.StatusInternalServerError).JSON(models.UpdateSubadminInfoRes{
-	// 			Status:  false,
-	// 			Message: "Failed to upload image to S3: " + err.Error(),
-	// 		})
-	// 	}
-	// }
+		imageURL, err = utils.UploadToS3(fileName, file)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.UpdateAdminResDto{
+				Status:  false,
+				Message: "Failed to upload image to S3: " + err.Error(),
+			})
+		}
+	}
 
 	// Update the admin document with new data
 	update := bson.M{
 		"$set": bson.M{
-			"name":  data.Name,
-			"email": data.Email,
-			// "image":     imageURL,
+			"name":      data.Name,
+			"email":     data.Email,
+			"image":     imageURL,
 			"updatedAt": time.Now().UTC(),
 		},
 	}

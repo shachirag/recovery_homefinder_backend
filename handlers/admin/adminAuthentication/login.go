@@ -70,6 +70,18 @@ func LoginAdmin(c *fiber.Ctx) error {
 		})
 	}
 
+	// Generate a 6-digit OTP
+	otp := utils.Generate6DigitOtp()
+
+	// Send OTP to the provided email
+	_, err = utils.SendEmail(data.Email, otp)
+	if err != nil {
+		return c.Status(500).JSON(adminAuth.LoginAdminResDto{
+			Status:  false,
+			Message: "Internal server error, while sending OTP via email: " + err.Error(),
+		})
+	}
+
 	// Checking if passwords match
 	err = bcrypt.CompareHashAndPassword([]byte(admin.Password), []byte(strings.TrimSpace(data.Password)))
 	if err != nil {
@@ -80,8 +92,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 	}
 
 	// create auth token
-	_secret := os.Getenv("JWT_SECRET")
-	// _token_exp := os.Getenv("JWT_SECRET_KEY_EXPIRE_MINUTES_COUNT")
+	_secret := os.Getenv("JWT_SECRET_KEY")
 	// t, err := utils.CreateToken(user, _secret)
 	month := (time.Hour * 24) * 30
 	// Create the JWT claims, which includes the user ID and expiry time

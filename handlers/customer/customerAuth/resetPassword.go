@@ -42,7 +42,7 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(404).JSON(customerAuth.ResetPasswordAfterOtpResDto{
 				Status:  false,
-				Message: "No admin found",
+				Message: "No customer found",
 			})
 		}
 

@@ -11,7 +11,7 @@ import (
 
 var (
 	charSet = aws.String("UTF-8")
-	sender  = aws.String("homefinder@yopmail.com")
+	sender  = aws.String("recoveryHomefinder@yopmail.com")
 	subject = aws.String("OTP for reset password")
 )
 
@@ -21,7 +21,7 @@ func SendEmail(to string, link string) (*ses.SendEmailOutput, error) {
 	input := &ses.SendEmailInput{
 		Destination: &types.Destination{
 			ToAddresses: []string{
-				"homefinder@yopmail.com",
+				"recoveryHomefinder@yopmail.com",
 			},
 		},
 		Message: &types.Message{

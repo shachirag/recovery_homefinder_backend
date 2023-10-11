@@ -70,7 +70,7 @@ func LoginCustomer(c *fiber.Ctx) error {
 	}
 
 	// create auth token
-	_secret := os.Getenv("JWT_SECRET")
+	_secret := os.Getenv("JWT_SECRET_KEY")
 	// _token_exp := os.Getenv("JWT_SECRET_KEY_EXPIRE_MINUTES_COUNT")
 	// t, err := utils.CreateToken(user, _secret)
 	month := (time.Hour * 24) * 30

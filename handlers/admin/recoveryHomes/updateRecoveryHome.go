@@ -1,10 +1,12 @@
 package recoveryHomesHandlers
 
 import (
+	"fmt"
 	"strconv"
 	"time"
 
 	recoveryHomes "recovery_homefinder_backend/dto/admin/recoveryHome"
+	"recovery_homefinder_backend/utils"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -19,7 +21,7 @@ import (
 // @Accept multipart/form-data
 // @Param id path string true "recovery home ID"
 // @Param recoveryHome formData recoveryHomes.UpdateRecoveryHomesReqDto true "update details of recovery home"
-// @Param images formData file false "recovery home images"
+// @Param newRecoveryHomeImages formData file false "recovery home images"
 // @Produce json
 // @Success 200 {object} recoveryHomes.UpdateRecoveryHomesResDto
 // @Router /admin/update-recovery-home/{id} [put]
@@ -48,43 +50,43 @@ func UpdateRecoveryHome(c *fiber.Ctx) error {
 	}
 
 	// Access the MultipartForm directly from the fiber.Ctx
-	// form, err := c.MultipartForm()
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(recoveryHomes.UpdateRecoveryHomesResDto{
-	// 		Status:  false,
-	// 		Message: "Failed to get multipart form: " + err.Error(),
-	// 	})
-	// }
+	form, err := c.MultipartForm()
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHomes.UpdateRecoveryHomesResDto{
+			Status:  false,
+			Message: "Failed to get multipart form: " + err.Error(),
+		})
+	}
 
-	// // Get the file header for the "images" field from the form
-	// formFiles := form.File["images"]
+	// Get the file header for the "images" field from the form
+	formFiles := form.File["newRecoveryHomeImages"]
 
-	// // Upload each new image to S3 and get the S3 URLs
-	// newImageURLs := make([]string, 0)
-	// for _, formFile := range formFiles {
-	// 	file, err := formFile.Open()
-	// 	if err != nil {
-	// 		return c.Status(fiber.StatusBadRequest).JSON(recoveryHomes.UpdateRecoveryHomesResDto{
-	// 			Status:  false,
-	// 			Message: "Failed to upload image to S3: " + err.Error(),
-	// 		})
-	// 	}
+	// Upload each new image to S3 and get the S3 URLs
+	newImageURLs := make([]string, 0)
+	for _, formFile := range formFiles {
+		file, err := formFile.Open()
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(recoveryHomes.UpdateRecoveryHomesResDto{
+				Status:  false,
+				Message: "Failed to upload image to S3: " + err.Error(),
+			})
+		}
 
-	// 	// Generate a unique filename for each image
-	// 	id := primitive.NewObjectID()
-	// 	fileName := fmt.Sprintf("recoveryHome/%v-pic-%s", id.Hex(), formFile.Filename)
+		// Generate a unique filename for each image
+		id := primitive.NewObjectID()
+		fileName := fmt.Sprintf("recoveryHome/%v-pic-%s", id.Hex(), formFile.Filename)
 
-	// 	// Upload the image to S3 and get the S3 URL
-	// 	imageURL, err := utils.UploadToS3(fileName, file)
-	// 	if err != nil {
-	// 		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHomes.UpdateRecoveryHomesResDto{
-	// 			Status:  false,
-	// 			Message: "Failed to upload image to S3: " + err.Error(),
-	// 		})
-	// 	}
+		// Upload the image to S3 and get the S3 URL
+		imageURL, err := utils.UploadToS3(fileName, file)
+		if err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(recoveryHomes.UpdateRecoveryHomesResDto{
+				Status:  false,
+				Message: "Failed to upload image to S3: " + err.Error(),
+			})
+		}
 
-	// 	newImageURLs = append(newImageURLs, imageURL)
-	// }
+		newImageURLs = append(newImageURLs, imageURL)
+	}
 
 	longitude, err := strconv.ParseFloat(data.Longitude, 64)
 	if err != nil {
@@ -129,9 +131,9 @@ func UpdateRecoveryHome(c *fiber.Ctx) error {
 
 	// Update the updatedAt field with the current time
 
-	// updateFields["images"] = append(data.Images, newImageURLs...)
-	// update := bson.M{"$set": updateFields}
-	updateRes, err := recoveryHomesColl.UpdateOne(ctx, bson.M{"_id": objID}, updateFields)
+	updateFields["images"] = append(data.Images, newImageURLs...)
+	update := bson.M{"$set": updateFields}
+	updateRes, err := recoveryHomesColl.UpdateOne(ctx, bson.M{"_id": objID}, update)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHomes.UpdateRecoveryHomesResDto{
 			Status:  false,

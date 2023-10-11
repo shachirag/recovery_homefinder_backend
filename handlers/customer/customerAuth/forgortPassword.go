@@ -24,7 +24,7 @@ import (
 func ForgotPassword(c *fiber.Ctx) error {
 	var (
 		customerColl = database.GetCollection("customers")
-		otpColl      = database.GetCollection("forgotPassword")
+		otpColl      = database.GetCollection("otp")
 		data         customerAuth.CustomerForgotPasswordReqDto
 		customer     entity.CustomerEntity
 	)
@@ -55,7 +55,7 @@ func ForgotPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	// Generate 4-digit OTP
+	// Generate 6-digit OTP
 	otp := utils.Generate6DigitOtp()
 
 	// Store the OTP in the forgotPassword collection

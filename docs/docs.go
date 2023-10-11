@@ -176,6 +176,12 @@ const docTemplate = `{
                         "type": "string",
                         "name": "typeOfStructure",
                         "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "recovery home images",
+                        "name": "images",
+                        "in": "formData"
                     }
                 ],
                 "responses": {
@@ -834,6 +840,11 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
+                        "name": "image",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
                         "name": "name",
                         "in": "formData"
                     },
@@ -964,6 +975,15 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
+                        "name": "images",
+                        "in": "formData"
+                    },
+                    {
                         "type": "string",
                         "name": "latitude",
                         "in": "formData"
@@ -1016,7 +1036,7 @@ const docTemplate = `{
                     {
                         "type": "file",
                         "description": "recovery home images",
-                        "name": "images",
+                        "name": "newRecoveryHomeImages",
                         "in": "formData"
                     }
                 ],
@@ -1605,6 +1625,11 @@ const docTemplate = `{
                     {
                         "type": "string",
                         "name": "email",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "image",
                         "in": "formData"
                     },
                     {
