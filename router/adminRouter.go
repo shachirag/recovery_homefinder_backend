@@ -24,6 +24,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	// admin authentication
 	admin := app.Group("/admin")
 	admin.Post("/login", adminAuthentication.LoginAdmin)
+	admin.Post("/verify-otp-for-login", adminAuthentication.VerifyOtpForLogin)
 	admin.Get("/get-admin-data/:id", adminAuthentication.FetchAdminById)
 	admin.Put("/update-admin-data/:id", adminAuthentication.UpdateAdmin)
 	admin.Put("/change-password/:id", adminAuthentication.ChangeAdminPassword)
@@ -34,6 +35,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	admin.Get("/get-recovery-homes", recoveryHomesHandlers.GetRecoveryHomes)
 	admin.Get("/get-recovery-home/:id", recoveryHomesHandlers.GetRecoveryHomeByID)
 	admin.Put("/update-recovery-home/:id", recoveryHomesHandlers.UpdateRecoveryHome)
+	admin.Get("/get-misc-data", recoveryHomesHandlers.FetchAllMiscData)
 
 	// customers
 	admin.Get("/get-customers", customersHandlers.GetCustomers)

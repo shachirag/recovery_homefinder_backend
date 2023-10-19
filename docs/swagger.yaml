@@ -17,21 +17,6 @@ definitions:
       updatedAt:
         type: string
     type: object
-  adminAuth.AdminResDto:
-    properties:
-      createdAt:
-        type: string
-      email:
-        type: string
-      id:
-        type: string
-      image:
-        type: string
-      name:
-        type: string
-      updatedAt:
-        type: string
-    type: object
   adminAuth.ChangeAdminPasswordReqDto:
     properties:
       confirmPassword:
@@ -48,6 +33,21 @@ definitions:
       status:
         type: boolean
     type: object
+  adminAuth.GetAdminRes:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      updatedAt:
+        type: string
+    type: object
   adminAuth.GetAdminResDto:
     properties:
       admin:
@@ -61,13 +61,27 @@ definitions:
     properties:
       email:
         type: string
-      password:
-        type: string
     type: object
   adminAuth.LoginAdminResDto:
     properties:
-      admin:
-        $ref: '#/definitions/adminAuth.AdminResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  adminAuth.LoginVerifyOtpReqDto:
+    properties:
+      email:
+        type: string
+      otp:
+        type: string
+      password:
+        type: string
+    type: object
+  adminAuth.LoginVerifyOtpResDto:
+    properties:
+      data:
+        $ref: '#/definitions/adminAuth.GetAdminRes'
       message:
         type: string
       status:
@@ -149,30 +163,6 @@ definitions:
       status:
         type: boolean
     type: object
-  customerAuth.AddCustomerReqDto:
-    properties:
-      dialCode:
-        type: string
-      email:
-        type: string
-      name:
-        type: string
-      password:
-        type: string
-      phoneNumber:
-        type: string
-    type: object
-  customerAuth.AddCustomerResDto:
-    properties:
-      data:
-        $ref: '#/definitions/customerAuth.CustomerResDto'
-      message:
-        type: string
-      status:
-        type: boolean
-      token:
-        type: string
-    type: object
   customerAuth.ChangeCustomerPasswordReqDto:
     properties:
       confirmPassword:
@@ -220,6 +210,15 @@ definitions:
       status:
         type: boolean
     type: object
+  customerAuth.CustomerReqDto:
+    properties:
+      dialCode:
+        type: string
+      email:
+        type: string
+      phoneNumber:
+        type: string
+    type: object
   customerAuth.CustomerResDto:
     properties:
       createdAt:
@@ -236,6 +235,13 @@ definitions:
         $ref: '#/definitions/customerAuth.PhoneNumber'
       updatedAt:
         type: string
+    type: object
+  customerAuth.CustomerResponseDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   customerAuth.GetCustomerResDto:
     properties:
@@ -277,7 +283,7 @@ definitions:
         type: string
       email:
         type: string
-      password:
+      newPassword:
         type: string
     type: object
   customerAuth.ResetPasswordAfterOtpResDto:
@@ -286,6 +292,32 @@ definitions:
         type: string
       status:
         type: boolean
+    type: object
+  customerAuth.SignupVerifyOtpReqDto:
+    properties:
+      dialCode:
+        type: string
+      email:
+        type: string
+      name:
+        type: string
+      otp:
+        type: string
+      password:
+        type: string
+      phoneNumber:
+        type: string
+    type: object
+  customerAuth.SignupVerifyOtpResDto:
+    properties:
+      data:
+        $ref: '#/definitions/customerAuth.CustomerResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+      token:
+        type: string
     type: object
   customerAuth.UpdateCustomerResDto:
     properties:
@@ -643,6 +675,42 @@ definitions:
         type: string
       type:
         type: string
+    type: object
+  recoveryHomes.MiscDataRes:
+    properties:
+      additionalDetails:
+        items:
+          type: string
+        type: array
+      gender:
+        items:
+          type: string
+        type: array
+      level:
+        items:
+          type: string
+        type: array
+      paymentTypes:
+        items:
+          type: string
+        type: array
+      transportationOptions:
+        items:
+          type: string
+        type: array
+      typeOfStructure:
+        items:
+          type: string
+        type: array
+    type: object
+  recoveryHomes.MiscDataResDto:
+    properties:
+      data:
+        $ref: '#/definitions/recoveryHomes.MiscDataRes'
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   recoveryHomes.RecoveryHomesResDto:
     properties:
@@ -1135,6 +1203,29 @@ paths:
       summary: Get customers With Pagination
       tags:
       - customers in admin pannel
+  /admin/get-misc-data:
+    get:
+      consumes:
+      - application/json
+      description: Fetch All levels, genders, transportationOptions, typesOfStructure,
+        paymentTypes, addionalDetails
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHomes.MiscDataResDto'
+      summary: Fetch All levels, genders, transportationOptions, typesOfStructure,
+        paymentTypes, addionalDetails
+      tags:
+      - recovery homes in admin pannel
   /admin/get-recovery-home/{id}:
     get:
       description: Get recovery home by ID
@@ -1286,9 +1377,9 @@ paths:
     post:
       consumes:
       - application/json
-      description: Login Admin
+      description: send 6 digit otp for Login Admin
       parameters:
-      - description: login admin
+      - description: send 6 digit otp for Login Admin
         in: body
         name: admin
         required: true
@@ -1301,7 +1392,7 @@ paths:
           description: OK
           schema:
             $ref: '#/definitions/adminAuth.LoginAdminResDto'
-      summary: Login Admin
+      summary: send 6 digit otp for Login Admin
       tags:
       - admin authorization
   /admin/total-counts:
@@ -1543,6 +1634,28 @@ paths:
       summary: Update User Blocked Status
       tags:
       - customers in admin pannel
+  /admin/verify-otp-for-login:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 6 digit OTP and then login
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.LoginVerifyOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.LoginVerifyOtpResDto'
+      summary: Verify OTP for login
+      tags:
+      - admin authorization
   /customer/change-password/{id}:
     put:
       consumes:
@@ -1825,19 +1938,19 @@ paths:
     post:
       description: SignupCustomer
       parameters:
-      - description: Details of the customer to store in DB
+      - description: send 6 digit otp to email for signup
         in: body
         name: signup
         required: true
         schema:
-          $ref: '#/definitions/customerAuth.AddCustomerReqDto'
+          $ref: '#/definitions/customerAuth.CustomerReqDto'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/customerAuth.AddCustomerResDto'
+            $ref: '#/definitions/customerAuth.CustomerResponseDto'
       summary: Signup customer
       tags:
       - customer authorization
@@ -1906,6 +2019,28 @@ paths:
           schema:
             $ref: '#/definitions/customerAuth.VerifyOtpResDto'
       summary: Verify customer OTP
+      tags:
+      - customer authorization
+  /customer/verify-otp-for-signup:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 6 digit OTP and insert data into database
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/customerAuth.SignupVerifyOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customerAuth.SignupVerifyOtpResDto'
+      summary: Verify OTP for signup
       tags:
       - customer authorization
 swagger: "2.0"

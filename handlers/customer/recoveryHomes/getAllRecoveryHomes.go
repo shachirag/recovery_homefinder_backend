@@ -58,6 +58,18 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 
 	if priceRangePerWeek != "" {
 		pricePerBedWeekly := strings.Split(priceRangePerWeek, ",")
+		pricePerBedWeeklyFilterFloat := make([]float64, len(pricePerBedWeekly))
+
+		for i, priceStr := range pricePerBedWeekly {
+			price, err := strconv.ParseFloat(priceStr, 64)
+			if err != nil {
+				return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
+					Status:  false,
+					Message: "Invalid price range format",
+				})
+			}
+			pricePerBedWeeklyFilterFloat[i] = price
+		}
 		filter["pricePerBedWeekly"] = bson.M{"$in": pricePerBedWeekly}
 	}
 

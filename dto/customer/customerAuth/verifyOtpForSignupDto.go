@@ -1,0 +1,17 @@
+package customerAuth
+
+type SignupVerifyOtpReqDto struct {
+	Name        string `json:"name" bson:"name"`
+	Email       string `json:"email" bson:"email"`
+	DialCode    string `json:"dialCode" bson:"dialCode"`
+	PhoneNumber string `json:"phoneNumber" bson:"phoneNumber"`
+	Password    string `json:"password" bson:"password"`
+	EnteredOTP  string `json:"otp" bson:"otp"`
+}
+
+type SignupVerifyOtpResDto struct {
+	Status   bool           `json:"status"`
+	Message  string         `json:"message"`
+	Token    string         `json:"token"`
+	Customer CustomerResDto `json:"data"`
+}

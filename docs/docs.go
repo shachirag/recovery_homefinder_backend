@@ -516,6 +516,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/get-misc-data": {
+            "get": {
+                "description": "Fetch All levels, genders, transportationOptions, typesOfStructure, paymentTypes, addionalDetails",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in admin pannel"
+                ],
+                "summary": "Fetch All levels, genders, transportationOptions, typesOfStructure, paymentTypes, addionalDetails",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHomes.MiscDataResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/get-recovery-home/{id}": {
             "get": {
                 "description": "Get recovery home by ID",
@@ -741,7 +773,7 @@ const docTemplate = `{
         },
         "/admin/login": {
             "post": {
-                "description": "Login Admin",
+                "description": "send 6 digit otp for Login Admin",
                 "consumes": [
                     "application/json"
                 ],
@@ -751,10 +783,10 @@ const docTemplate = `{
                 "tags": [
                     "admin authorization"
                 ],
-                "summary": "Login Admin",
+                "summary": "send 6 digit otp for Login Admin",
                 "parameters": [
                     {
-                        "description": "login admin",
+                        "description": "send 6 digit otp for Login Admin",
                         "name": "admin",
                         "in": "body",
                         "required": true,
@@ -1137,6 +1169,40 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customers.UpdateUserStatusResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/verify-otp-for-login": {
+            "post": {
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Verify OTP for login",
+                "parameters": [
+                    {
+                        "description": "Verify 6 digit OTP and then login",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginVerifyOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginVerifyOtpResDto"
                         }
                     }
                 }
@@ -1570,12 +1636,12 @@ const docTemplate = `{
                 "summary": "Signup customer",
                 "parameters": [
                     {
-                        "description": "Details of the customer to store in DB",
+                        "description": "send 6 digit otp to email for signup",
                         "name": "signup",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/customerAuth.AddCustomerReqDto"
+                            "$ref": "#/definitions/customerAuth.CustomerReqDto"
                         }
                     }
                 ],
@@ -1583,7 +1649,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/customerAuth.AddCustomerResDto"
+                            "$ref": "#/definitions/customerAuth.CustomerResponseDto"
                         }
                     }
                 }
@@ -1692,6 +1758,40 @@ const docTemplate = `{
                     }
                 }
             }
+        },
+        "/customer/verify-otp-for-signup": {
+            "post": {
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Verify OTP for signup",
+                "parameters": [
+                    {
+                        "description": "Verify 6 digit OTP and insert data into database",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.SignupVerifyOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.SignupVerifyOtpResDto"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
@@ -1714,29 +1814,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "password": {
-                    "type": "string"
-                },
-                "updatedAt": {
-                    "type": "string"
-                }
-            }
-        },
-        "adminAuth.AdminResDto": {
-            "type": "object",
-            "properties": {
-                "createdAt": {
-                    "type": "string"
-                },
-                "email": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "image": {
-                    "type": "string"
-                },
-                "name": {
                     "type": "string"
                 },
                 "updatedAt": {
@@ -1769,6 +1846,29 @@ const docTemplate = `{
                 }
             }
         },
+        "adminAuth.GetAdminRes": {
+            "type": "object",
+            "properties": {
+                "createdAt": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
         "adminAuth.GetAdminResDto": {
             "type": "object",
             "properties": {
@@ -1788,17 +1888,39 @@ const docTemplate = `{
             "properties": {
                 "email": {
                     "type": "string"
-                },
-                "password": {
-                    "type": "string"
                 }
             }
         },
         "adminAuth.LoginAdminResDto": {
             "type": "object",
             "properties": {
-                "admin": {
-                    "$ref": "#/definitions/adminAuth.AdminResDto"
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "adminAuth.LoginVerifyOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "otp": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.LoginVerifyOtpResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/adminAuth.GetAdminRes"
                 },
                 "message": {
                     "type": "string"
@@ -1926,43 +2048,6 @@ const docTemplate = `{
                 }
             }
         },
-        "customerAuth.AddCustomerReqDto": {
-            "type": "object",
-            "properties": {
-                "dialCode": {
-                    "type": "string"
-                },
-                "email": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "password": {
-                    "type": "string"
-                },
-                "phoneNumber": {
-                    "type": "string"
-                }
-            }
-        },
-        "customerAuth.AddCustomerResDto": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "$ref": "#/definitions/customerAuth.CustomerResDto"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                },
-                "token": {
-                    "type": "string"
-                }
-            }
-        },
         "customerAuth.ChangeCustomerPasswordReqDto": {
             "type": "object",
             "properties": {
@@ -2036,6 +2121,20 @@ const docTemplate = `{
                 }
             }
         },
+        "customerAuth.CustomerReqDto": {
+            "type": "object",
+            "properties": {
+                "dialCode": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "type": "string"
+                }
+            }
+        },
         "customerAuth.CustomerResDto": {
             "type": "object",
             "properties": {
@@ -2059,6 +2158,17 @@ const docTemplate = `{
                 },
                 "updatedAt": {
                     "type": "string"
+                }
+            }
+        },
+        "customerAuth.CustomerResponseDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },
@@ -2124,7 +2234,7 @@ const docTemplate = `{
                 "email": {
                     "type": "string"
                 },
-                "password": {
+                "newPassword": {
                     "type": "string"
                 }
             }
@@ -2137,6 +2247,46 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                }
+            }
+        },
+        "customerAuth.SignupVerifyOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "dialCode": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "otp": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.SignupVerifyOtpResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/customerAuth.CustomerResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "token": {
+                    "type": "string"
                 }
             }
         },
@@ -2686,6 +2836,61 @@ const docTemplate = `{
                 },
                 "type": {
                     "type": "string"
+                }
+            }
+        },
+        "recoveryHomes.MiscDataRes": {
+            "type": "object",
+            "properties": {
+                "additionalDetails": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "gender": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "level": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "paymentTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "transportationOptions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "typeOfStructure": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "recoveryHomes.MiscDataResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/recoveryHomes.MiscDataRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

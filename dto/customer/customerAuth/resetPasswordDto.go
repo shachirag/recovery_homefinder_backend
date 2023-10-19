@@ -2,7 +2,7 @@ package customerAuth
 
 type ResetPasswordAfterOtpReqDto struct {
 	Email           string `json:"email" bson:"email"`
-	NewPassword     string `json:"password" bson:"password"`
+	NewPassword     string `json:"newPassword" bson:"newPassword"`
 	ConfirmPassword string `json:"confirmPassword" bson:"confirmPassword"`
 }
 

@@ -8,7 +8,7 @@ import (
 
 type (
 	RecoveryHomesEntity struct {
-		Id                          primitive.ObjectID `json:"_id" bson:"_id"`
+		Id                          primitive.ObjectID `json:"id" bson:"_id"`
 		GuestHouseName              string             `json:"guestHouseName" bson:"guestHouseName"`
 		Location                    Location           `json:"locationAddress" bson:"location"`
 		PricePerBedWeekly           float64            `json:"pricePerBedWeekly" bson:"pricePerBedWeekly"`
