@@ -12,6 +12,8 @@ import (
 
 func CustomerSetupsRoutes(app *fiber.App) {
 
+	app.Static("/", ".puplic")
+
 	/* ---------- HEALTH ---------- */
 	app.Get("/health", handlers.HealthCheck)
 
