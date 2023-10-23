@@ -1,6 +1,7 @@
 package router
 
 import (
+	"os"
 	"recovery_homefinder_backend/handlers"
 	"recovery_homefinder_backend/handlers/admin/adminAuthentication"
 	contactInfoHandlers "recovery_homefinder_backend/handlers/admin/contactInfo"
@@ -8,6 +9,7 @@ import (
 	dashboardHandlers "recovery_homefinder_backend/handlers/admin/dashboard"
 	recoveryHomesHandlers "recovery_homefinder_backend/handlers/admin/recoveryHomes"
 	subadminHandlers "recovery_homefinder_backend/handlers/admin/subadmin"
+	"recovery_homefinder_backend/middlewares"
 
 	"github.com/gofiber/fiber/v2"
 )
@@ -18,42 +20,42 @@ func AdminSetupsRoutes(app *fiber.App) {
 	app.Get("/health", handlers.HealthCheck)
 
 	/* ---------- Protected Routes ----- */
-	// secret := os.Getenv("JWT_SECRET_KEY")
-	// jwt := middlewares.NewAuthMiddleware(secret)
+	secret := os.Getenv("JWT_SECRET_KEY")
+	jwt := middlewares.NewAuthMiddleware(secret)
 
 	// admin authentication
 	admin := app.Group("/admin")
 	admin.Post("/login", adminAuthentication.LoginAdmin)
 	admin.Post("/verify-otp-for-login", adminAuthentication.VerifyOtpForLogin)
-	admin.Get("/get-admin-data/:id", adminAuthentication.FetchAdminById)
-	admin.Put("/update-admin-data/:id", adminAuthentication.UpdateAdmin)
-	admin.Put("/change-password/:id", adminAuthentication.ChangeAdminPassword)
+	admin.Get("/get-admin-data/:id", jwt, adminAuthentication.FetchAdminById)
+	admin.Put("/update-admin-data/:id", jwt, adminAuthentication.UpdateAdmin)
+	admin.Put("/change-password/:id", jwt, adminAuthentication.ChangeAdminPassword)
 
 	// recovery Homes
-	admin.Post("/add-recovery-home", recoveryHomesHandlers.AddRecoveryHomes)
-	admin.Put("/delete-recovery-home/:id", recoveryHomesHandlers.DeletedRecoveryHome)
-	admin.Get("/get-recovery-homes", recoveryHomesHandlers.GetRecoveryHomes)
-	admin.Get("/get-recovery-home/:id", recoveryHomesHandlers.GetRecoveryHomeByID)
-	admin.Put("/update-recovery-home/:id", recoveryHomesHandlers.UpdateRecoveryHome)
-	admin.Get("/get-misc-data", recoveryHomesHandlers.FetchAllMiscData)
+	admin.Post("/add-recovery-home", jwt, recoveryHomesHandlers.AddRecoveryHomes)
+	admin.Put("/delete-recovery-home/:id", jwt, recoveryHomesHandlers.DeletedRecoveryHome)
+	admin.Get("/get-recovery-homes", jwt, recoveryHomesHandlers.GetRecoveryHomes)
+	admin.Get("/get-recovery-home/:id", jwt, recoveryHomesHandlers.GetRecoveryHomeByID)
+	admin.Put("/update-recovery-home/:id", jwt, recoveryHomesHandlers.UpdateRecoveryHome)
+	admin.Get("/get-misc-data", jwt, recoveryHomesHandlers.FetchAllMiscData)
 
 	// customers
-	admin.Get("/get-customers", customersHandlers.GetCustomers)
-	admin.Put("/update-user-status/:id", customersHandlers.UpdateUserBlockedStatus)
-	admin.Get("/get-customer/:id", customersHandlers.FetchCustomerById)
+	admin.Get("/get-customers", jwt, customersHandlers.GetCustomers)
+	admin.Put("/update-user-status/:id", jwt, customersHandlers.UpdateUserBlockedStatus)
+	admin.Get("/get-customer/:id", jwt, customersHandlers.FetchCustomerById)
 
 	//subadmin
-	admin.Post("/add-subadmin", subadminHandlers.AddSubAdmin)
-	admin.Get("/get-subadmins", subadminHandlers.GetSubadmins)
-	admin.Get("/get-subadmin/:id", subadminHandlers.FetchSubadminId)
-	admin.Put("/update-subadmin-status/:id", subadminHandlers.UpdateSubadminBlockedStatus)
-	admin.Get("/get-subadmin-recovery-homes", subadminHandlers.GetRecoveryHomes)
+	admin.Post("/add-subadmin", jwt, subadminHandlers.AddSubAdmin)
+	admin.Get("/get-subadmins", jwt, subadminHandlers.GetSubadmins)
+	admin.Get("/get-subadmin/:id", jwt, subadminHandlers.FetchSubadminId)
+	admin.Put("/update-subadmin-status/:id", jwt, subadminHandlers.UpdateSubadminBlockedStatus)
+	admin.Get("/get-subadmin-recovery-homes", jwt, subadminHandlers.GetRecoveryHomes)
 
 	//dashboard
-	admin.Get("/total-counts", dashboardHandlers.CountAll)
+	admin.Get("/total-counts", jwt, dashboardHandlers.CountAll)
 
 	//add contact info
-	admin.Post("/add-contact-info", contactInfoHandlers.AddContactInfo)
-	admin.Get("/get-contact-info/:id", contactInfoHandlers.FetchContactInfoById)
-	admin.Put("/update-contact-info/:id", contactInfoHandlers.UpdateContactInfo)
+	admin.Post("/add-contact-info", jwt, contactInfoHandlers.AddContactInfo)
+	admin.Get("/get-contact-info/:id", jwt, contactInfoHandlers.FetchContactInfoById)
+	admin.Put("/update-contact-info/:id", jwt, contactInfoHandlers.UpdateContactInfo)
 }
