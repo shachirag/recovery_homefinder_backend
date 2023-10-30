@@ -7,7 +7,7 @@ import "recovery_homefinder_backend/app"
 // @description Recovery Homefinder Backend (in GoLang)
 // @contact.name Chirag Sharma
 // @license.name MIT
-// @host zn2j5663-5052.inc1.devtunnels.ms
+// @host tcve5ruqgn.us-east-1.awsapprunner.com
 // @BasePath /
 func main() {
 	err := app.SetupAndRunApp()

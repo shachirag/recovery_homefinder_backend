@@ -484,6 +484,42 @@ definitions:
       type:
         type: string
     type: object
+  recoveryHome.MiscDataRes:
+    properties:
+      additionalDetails:
+        items:
+          type: string
+        type: array
+      gender:
+        items:
+          type: string
+        type: array
+      level:
+        items:
+          type: string
+        type: array
+      paymentTypes:
+        items:
+          type: string
+        type: array
+      transportationOptions:
+        items:
+          type: string
+        type: array
+      typeOfStructure:
+        items:
+          type: string
+        type: array
+    type: object
+  recoveryHome.MiscDataResDto:
+    properties:
+      data:
+        $ref: '#/definitions/recoveryHome.MiscDataRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   recoveryHome.RecoveryHomePaginationResDto:
     properties:
       currentPage:
@@ -872,7 +908,7 @@ definitions:
       status:
         type: boolean
     type: object
-host: zn2j5663-5052.inc1.devtunnels.ms
+host: tcve5ruqgn.us-east-1.awsapprunner.com
 info:
   contact:
     name: Chirag Sharma
@@ -1816,6 +1852,29 @@ paths:
       summary: Login customer
       tags:
       - customer authorization
+  /customer/misc-data:
+    get:
+      consumes:
+      - application/json
+      description: Fetch All levels, genders, transportationOptions, typesOfStructure,
+        paymentTypes, addionalDetails
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHome.MiscDataResDto'
+      summary: Fetch All levels, genders, transportationOptions, typesOfStructure,
+        paymentTypes, addionalDetails
+      tags:
+      - recovery homes in customer pannel
   /customer/recovery-home/{id}:
     get:
       description: Get recovery home by ID

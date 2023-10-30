@@ -1451,6 +1451,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/misc-data": {
+            "get": {
+                "description": "Fetch All levels, genders, transportationOptions, typesOfStructure, paymentTypes, addionalDetails",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in customer pannel"
+                ],
+                "summary": "Fetch All levels, genders, transportationOptions, typesOfStructure, paymentTypes, addionalDetails",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHome.MiscDataResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/recovery-home/{id}": {
             "get": {
                 "description": "Get recovery home by ID",
@@ -2545,6 +2577,61 @@ const docTemplate = `{
                 }
             }
         },
+        "recoveryHome.MiscDataRes": {
+            "type": "object",
+            "properties": {
+                "additionalDetails": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "gender": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "level": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "paymentTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "transportationOptions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "typeOfStructure": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "recoveryHome.MiscDataResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/recoveryHome.MiscDataRes"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "recoveryHome.RecoveryHomePaginationResDto": {
             "type": "object",
             "properties": {
@@ -3147,7 +3234,7 @@ const docTemplate = `{
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
 	Version:          "0.0.1",
-	Host:             "zn2j5663-5052.inc1.devtunnels.ms",
+	Host:             "tcve5ruqgn.us-east-1.awsapprunner.com",
 	BasePath:         "/",
 	Schemes:          []string{},
 	Title:            "Recovery Homefinder",
