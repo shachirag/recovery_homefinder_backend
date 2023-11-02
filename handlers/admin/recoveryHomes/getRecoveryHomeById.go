@@ -70,14 +70,15 @@ func GetRecoveryHomeByID(c *fiber.Ctx) error {
 			AdditionalDetails:           recoveryHome.AdditionalDetails,
 			Description:                 recoveryHome.Description,
 			TypeOfStructure:             recoveryHome.TypeOfStructure,
-			Images:                      []string{},
+			Images:                      recoveryHome.Images,
+			// Images:                      []string{},
 		},
 	}
 
-	// Add the first image if it exists
-	if len(recoveryHome.Images) > 0 {
-		recoveryHomeRes.RecoveryHome.Images = append(recoveryHomeRes.RecoveryHome.Images, recoveryHome.Images[0])
-	}
+	// // Add the first image if it exists
+	// if len(recoveryHome.Images) > 0 {
+	// 	recoveryHomeRes.RecoveryHome.Images = append(recoveryHomeRes.RecoveryHome.Images, recoveryHome.Images[0])
+	// }
 
 	return c.Status(fiber.StatusOK).JSON(recoveryHomeRes)
 }

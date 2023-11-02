@@ -62,7 +62,7 @@ func GetRecoverHomeByID(c *fiber.Ctx) error {
 			BedsAvailable:               recoverHome.BedsAvailable,
 			AdditionalDetails:           recoverHome.AdditionalDetails,
 			Description:                 recoverHome.Description,
-			Images:                      []string{},
+			Images:                      recoverHome.Images,
 			IsLike:                      recoverHome.IsLike,
 			Level:                       recoverHome.Level,
 			MedicationAssistedTreatment: recoverHome.MedicationAssistedTreatment,
@@ -76,11 +76,6 @@ func GetRecoverHomeByID(c *fiber.Ctx) error {
 			UpdatedAt:                   recoverHome.UpdatedAt,
 		},
 	}
-
-	// Add the first image if it exists
-	if len(recoverHome.Images) > 0 {
-		recoveryHomeRes.RecoveryHome.Images = append(recoveryHomeRes.RecoveryHome.Images, recoverHome.Images[0])
-	}
-
+	
 	return c.Status(fiber.StatusOK).JSON(recoveryHomeRes)
 }
