@@ -546,14 +546,20 @@ definitions:
     type: object
   recoveryHome.RecoveryHomeResDto:
     properties:
+      adaComplaint:
+        type: string
       additionalDetails:
         type: string
       bedsAvailable:
         type: integer
+      createdAt:
+        type: string
       description:
         type: string
       enrollmentFees:
         type: number
+      gender:
+        type: string
       guestHouseName:
         type: string
       id:
@@ -564,12 +570,26 @@ definitions:
         type: array
       isLike:
         type: boolean
+      level:
+        type: string
       locationAddress:
         $ref: '#/definitions/recoveryHome.Location'
+      medicationAssistedTreatment:
+        type: string
+      narrAccreditedOrCertified:
+        type: string
+      paymentType:
+        type: string
       pricePerBedWeekly:
         type: number
       totalBeds:
         type: integer
+      transportOptions:
+        type: string
+      typeOfStructure:
+        type: string
+      updatedAt:
+        type: string
     type: object
   recoveryHome.RecoveryHomesResDto:
     properties:

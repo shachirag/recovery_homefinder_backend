@@ -2672,17 +2672,26 @@ const docTemplate = `{
         "recoveryHome.RecoveryHomeResDto": {
             "type": "object",
             "properties": {
+                "adaComplaint": {
+                    "type": "string"
+                },
                 "additionalDetails": {
                     "type": "string"
                 },
                 "bedsAvailable": {
                     "type": "integer"
                 },
+                "createdAt": {
+                    "type": "string"
+                },
                 "description": {
                     "type": "string"
                 },
                 "enrollmentFees": {
                     "type": "number"
+                },
+                "gender": {
+                    "type": "string"
                 },
                 "guestHouseName": {
                     "type": "string"
@@ -2699,14 +2708,35 @@ const docTemplate = `{
                 "isLike": {
                     "type": "boolean"
                 },
+                "level": {
+                    "type": "string"
+                },
                 "locationAddress": {
                     "$ref": "#/definitions/recoveryHome.Location"
+                },
+                "medicationAssistedTreatment": {
+                    "type": "string"
+                },
+                "narrAccreditedOrCertified": {
+                    "type": "string"
+                },
+                "paymentType": {
+                    "type": "string"
                 },
                 "pricePerBedWeekly": {
                     "type": "number"
                 },
                 "totalBeds": {
                     "type": "integer"
+                },
+                "transportOptions": {
+                    "type": "string"
+                },
+                "typeOfStructure": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
                 }
             }
         },
