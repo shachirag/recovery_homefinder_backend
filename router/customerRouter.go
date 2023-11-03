@@ -34,7 +34,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer.Get("/get-customer-data/:id", jwt, customerAuthentication.FetchCustomerById)
 
 	// recovery homes
-	customer.Get("/recovery-homes", jwt, recoveryhomeHandlers.GetAllRecoveryHomes)
+	customer.Get("/recovery-homes",  recoveryhomeHandlers.GetAllRecoveryHomes)
 	customer.Get("/liked-recovery-homes", jwt, recoveryhomeHandlers.GetLikedRecoveryHomes)
 	customer.Get("/recovery-home/:id", jwt, recoveryhomeHandlers.GetRecoverHomeByID)
 	customer.Put("/like-unlike-recovery-home/:id", jwt, recoveryhomeHandlers.LikeOrUnlikeRecoveryHome)

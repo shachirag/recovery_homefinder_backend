@@ -24,7 +24,7 @@ var ctx = context.Background()
 //
 // @Param page query int false "Page no. to fetch the recovery homes (default: 1)"
 // @Param perPage query int false "Limit of recovery homes to fetch (default: 15)"
-// @Param priceRangePerWeek query string false "Search recovery homes by priceRangePerWeek seperated by comma (,)"
+// @Param priceRangePerWeek query string false "Search recovery homes by priceRangePerWeek seperated by comma (100-200)"
 // @Param level query string false "Search recovery homes by level seperated by comma (,)"
 // @Param medicationAssistedTreatment query string false "Search recovery homes by medicationAssistedTreatment"
 // @Param narrAccreditedOrCertified query string false "Search recovery homes by narrAccreditedOrCertified"
@@ -52,25 +52,32 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 	additionalDetails := c.Query("additionalDetails", "")
 
 	recoveryHomesColl := database.GetCollection("recoveryHomes")
+
 	filter := bson.M{
 		"isDeleted": false,
 	}
 
 	if priceRangePerWeek != "" {
-		pricePerBedWeekly := strings.Split(priceRangePerWeek, ",")
-		pricePerBedWeeklyFilterFloat := make([]float64, len(pricePerBedWeekly))
+		priceRangePerWeekFilter := strings.Split(priceRangePerWeek, "-")
 
-		for i, priceStr := range pricePerBedWeekly {
-			price, err := strconv.ParseFloat(priceStr, 64)
+		if len(priceRangePerWeekFilter) == 2 {
+			minPrice, err := strconv.ParseFloat(priceRangePerWeekFilter[0], 64)
+			maxPrice, err := strconv.ParseFloat(priceRangePerWeekFilter[1], 64)
 			if err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
 					Status:  false,
 					Message: "Invalid price range format",
 				})
 			}
-			pricePerBedWeeklyFilterFloat[i] = price
+
+			priceFilter := bson.M{
+				"pricePerBedWeekly": bson.M{
+					"$gte": minPrice,
+					"$lte": maxPrice,
+				},
+			}
+			filter["$or"] = []bson.M{priceFilter}
 		}
-		filter["pricePerBedWeekly"] = bson.M{"$in": pricePerBedWeekly}
 	}
 
 	if level != "" {
