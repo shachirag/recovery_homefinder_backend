@@ -1553,7 +1553,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "Search recovery homes by priceRangePerWeek seperated by comma (,)",
+                        "description": "Search recovery homes by priceRangePerWeek seperated by comma (100-200)",
                         "name": "priceRangePerWeek",
                         "in": "query"
                     },
