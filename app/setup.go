@@ -49,6 +49,9 @@ func SetupAndRunApp() error {
 	// set up the admin routes
 	router.AdminSetupsRoutes(app)
 
+	// set up the subamdin routes
+	router.SubadminSetupsRoutes(app)
+
 	// set up the customer routes
 	router.CustomerSetupsRoutes(app)
 

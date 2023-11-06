@@ -27,6 +27,7 @@ func GetRecoverHomeByID(c *fiber.Ctx) error {
 
 	// Get the "id" parameter from the path
 	idParam := c.Params("id")
+	
 	recoveryHomeID, err := primitive.ObjectIDFromHex(idParam)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomeRes{
@@ -34,6 +35,8 @@ func GetRecoverHomeByID(c *fiber.Ctx) error {
 			Message: "Invalid recovery home ID",
 		})
 	}
+
+	
 
 	// Prepare filter condition based on recoveryHomeID
 	filter := bson.M{"_id": recoveryHomeID}

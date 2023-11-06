@@ -1,5 +1,17 @@
 basePath: /
 definitions:
+  adminAuth.AdminForgotPassword:
+    properties:
+      email:
+        type: string
+    type: object
+  adminAuth.AdminForgotPasswordResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   adminAuth.AdminRes:
     properties:
       createdAt:
@@ -89,7 +101,55 @@ definitions:
       token:
         type: string
     type: object
+  adminAuth.ResetPasswordAfterOtpReqDto:
+    properties:
+      confirmPassword:
+        type: string
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  adminAuth.ResetPasswordAfterOtpResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   adminAuth.UpdateAdminResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  adminAuth.VerifyOtpRequest:
+    properties:
+      email:
+        type: string
+      otp:
+        type: string
+    type: object
+  adminAuth.VerifyOtpResponse:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  contactInfo.AddContactInfoReqDto:
+    properties:
+      dialCode:
+        type: string
+      email:
+        type: string
+      name:
+        type: string
+      phoneNumber:
+        type: string
+    type: object
+  contactInfo.AddContactInfoResDto:
     properties:
       message:
         type: string
@@ -466,6 +526,208 @@ definitions:
       number:
         type: string
     type: object
+  dashboardHandler.GetAllCounts:
+    properties:
+      latestRecoveryHomes:
+        items:
+          $ref: '#/definitions/dashboardHandler.RecoveryHomeData'
+        type: array
+      message:
+        type: string
+      recoverHomeCount:
+        type: integer
+      status:
+        type: boolean
+    type: object
+  dashboardHandler.Location:
+    properties:
+      coordinates:
+        items:
+          type: number
+        type: array
+      text:
+        type: string
+      type:
+        type: string
+    type: object
+  dashboardHandler.RecoveryHomeData:
+    properties:
+      bedsAvailable:
+        type: integer
+      guestHouseName:
+        type: string
+      id:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      locationAddress:
+        $ref: '#/definitions/dashboardHandler.Location'
+      totalBeds:
+        type: integer
+    type: object
+  homeHandler.DeletedRecoveryHomeResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  homeHandler.GetRecoveryHomePaginationResDto:
+    properties:
+      currentPage:
+        type: integer
+      perPage:
+        type: integer
+      recoveryHomes:
+        items:
+          $ref: '#/definitions/homeHandler.GetRecoveryHomesResponse'
+        type: array
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  homeHandler.GetRecoveryHomeRes:
+    properties:
+      data:
+        $ref: '#/definitions/homeHandler.GetRecoveryHomeResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  homeHandler.GetRecoveryHomeResDto:
+    properties:
+      adaComplaint:
+        type: string
+      additionalDetails:
+        type: string
+      bedsAvailable:
+        type: integer
+      description:
+        type: string
+      enrollmentFees:
+        type: number
+      gender:
+        type: string
+      guestHouseName:
+        type: string
+      id:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      level:
+        type: string
+      locationAddress:
+        $ref: '#/definitions/homeHandler.Location'
+      medicationAssistedTreatment:
+        type: string
+      narrAccreditedOrCertified:
+        type: string
+      paymentType:
+        type: string
+      pricePerBedWeekly:
+        type: number
+      totalBeds:
+        type: integer
+      transportOptions:
+        type: string
+      typeOfStructure:
+        type: string
+    type: object
+  homeHandler.GetRecoveryHomesResDto:
+    properties:
+      data:
+        $ref: '#/definitions/homeHandler.GetRecoveryHomePaginationResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  homeHandler.GetRecoveryHomesResponse:
+    properties:
+      bedsAvailable:
+        type: integer
+      firstImage:
+        type: string
+      guestHouseName:
+        type: string
+      id:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      locationAddress:
+        $ref: '#/definitions/homeHandler.Location'
+      totalBeds:
+        type: integer
+    type: object
+  homeHandler.Location:
+    properties:
+      coordinates:
+        items:
+          type: number
+        type: array
+      text:
+        type: string
+      type:
+        type: string
+    type: object
+  homeHandler.MiscDataRes:
+    properties:
+      additionalDetails:
+        items:
+          type: string
+        type: array
+      gender:
+        items:
+          type: string
+        type: array
+      level:
+        items:
+          type: string
+        type: array
+      paymentTypes:
+        items:
+          type: string
+        type: array
+      transportationOptions:
+        items:
+          type: string
+        type: array
+      typeOfStructure:
+        items:
+          type: string
+        type: array
+    type: object
+  homeHandler.MiscDataResDto:
+    properties:
+      data:
+        $ref: '#/definitions/homeHandler.MiscDataRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  homeHandler.RecoveryHomesResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  homeHandler.UpdateRecoveryHomesResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   recoveryHome.LikeUnlikeRecoveryHomeResDto:
     properties:
       message:
@@ -782,6 +1044,144 @@ definitions:
       status:
         type: boolean
     type: object
+  subadminAuthorization.ChangeSubadminPasswordReqDto:
+    properties:
+      confirmPassword:
+        type: string
+      currentPassword:
+        type: string
+      newPassword:
+        type: string
+    type: object
+  subadminAuthorization.ChangeSubadminPasswordResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadminAuthorization.GetSubAdminRes:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  subadminAuthorization.GetSubadminResDto:
+    properties:
+      data:
+        $ref: '#/definitions/subadminAuthorization.SubadminRes'
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadminAuthorization.LoginSubadminReqDto:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  subadminAuthorization.LoginSubadminResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadminAuthorization.LoginVerifyOtpReqDto:
+    properties:
+      email:
+        type: string
+      otp:
+        type: string
+    type: object
+  subadminAuthorization.LoginVerifyOtpResDto:
+    properties:
+      data:
+        $ref: '#/definitions/subadminAuthorization.GetSubAdminRes'
+      message:
+        type: string
+      status:
+        type: boolean
+      token:
+        type: string
+    type: object
+  subadminAuthorization.ResetPasswordAfterOtpReqDto:
+    properties:
+      confirmPassword:
+        type: string
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  subadminAuthorization.ResetPasswordAfterOtpResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadminAuthorization.SubadminForgotPassword:
+    properties:
+      email:
+        type: string
+    type: object
+  subadminAuthorization.SubadminForgotPasswordResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadminAuthorization.SubadminRes:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  subadminAuthorization.UpdateSubadminResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  subadminAuthorization.VerifyOtpRequest:
+    properties:
+      email:
+        type: string
+      otp:
+        type: string
+    type: object
+  subadminAuthorization.VerifyOtpResponse:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   subadmins.AddSubadminResDto:
     properties:
       message:
@@ -1068,9 +1468,6 @@ paths:
         name: name
         type: string
       - in: formData
-        name: password
-        type: string
-      - in: formData
         name: phoneNumber
         type: string
       - description: subadmin profile image
@@ -1149,6 +1546,28 @@ paths:
       summary: delete recovery home
       tags:
       - recovery homes in admin pannel
+  /admin/forgot-password:
+    post:
+      consumes:
+      - application/json
+      description: Send 6 digit OTP to email
+      parameters:
+      - description: Send 6 digit OTP to email
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.AdminForgotPassword'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.AdminForgotPasswordResDto'
+      summary: Forgot admin Password
+      tags:
+      - admin authorization
   /admin/get-admin-data/{id}:
     get:
       consumes:
@@ -1451,6 +1870,28 @@ paths:
       summary: send 6 digit otp for Login Admin
       tags:
       - admin authorization
+  /admin/reset-password:
+    put:
+      consumes:
+      - application/json
+      description: Reset customer password after OTP verification
+      parameters:
+      - description: Reset customer password
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.ResetPasswordAfterOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.ResetPasswordAfterOtpResDto'
+      summary: Reset Customer Password
+      tags:
+      - admin authorization
   /admin/total-counts:
     get:
       consumes:
@@ -1690,6 +2131,28 @@ paths:
       summary: Update User Blocked Status
       tags:
       - customers in admin pannel
+  /admin/verify-otp:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 6 digit OTP
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.VerifyOtpRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.VerifyOtpResponse'
+      summary: Verify admin OTP
+      tags:
+      - admin authorization
   /admin/verify-otp-for-login:
     post:
       consumes:
@@ -2122,4 +2585,601 @@ paths:
       summary: Verify OTP for signup
       tags:
       - customer authorization
+  /subadmin/add-contact-info:
+    post:
+      consumes:
+      - multipart/form-data
+      description: add contact info
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: add contact info
+        in: body
+        name: contactInfo
+        required: true
+        schema:
+          $ref: '#/definitions/contactInfo.AddContactInfoReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/contactInfo.AddContactInfoResDto'
+      summary: add contact info
+      tags:
+      - contactInfo in subadmin pannel
+  /subadmin/add-recovery-home:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Add Recovery Homes
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - in: formData
+        name: adaComplaint
+        type: string
+      - in: formData
+        name: additionalDetails
+        type: string
+      - in: formData
+        name: address
+        type: string
+      - in: formData
+        name: bedsAvailable
+        type: integer
+      - in: formData
+        name: createdById
+        type: string
+      - in: formData
+        name: description
+        type: string
+      - in: formData
+        name: enrollmentFees
+        type: number
+      - in: formData
+        name: gender
+        type: string
+      - in: formData
+        name: guestHouseName
+        type: string
+      - in: formData
+        name: latitude
+        type: string
+      - in: formData
+        name: level
+        type: string
+      - in: formData
+        name: longitude
+        type: string
+      - in: formData
+        name: medicationAssistedTreatment
+        type: string
+      - in: formData
+        name: narrAccreditedOrCertified
+        type: string
+      - in: formData
+        name: paymentType
+        type: string
+      - in: formData
+        name: pricePerBedWeekly
+        type: number
+      - in: formData
+        name: totalBeds
+        type: integer
+      - in: formData
+        name: transportOptions
+        type: string
+      - in: formData
+        name: typeOfStructure
+        type: string
+      - description: recovery home images
+        in: formData
+        name: images
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/homeHandler.RecoveryHomesResDto'
+      summary: Add Recovery Homes
+      tags:
+      - recovery homes in subadmin pannel
+  /subadmin/change-password/{id}:
+    put:
+      consumes:
+      - application/json
+      description: change subadmin Password
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: subadmin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Change password of subadmin
+        in: body
+        name: subadmin
+        required: true
+        schema:
+          $ref: '#/definitions/subadminAuthorization.ChangeSubadminPasswordReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadminAuthorization.ChangeSubadminPasswordResDto'
+      summary: Change subadmin Password
+      tags:
+      - subadmin authorization
+  /subadmin/delete-recovery-home/{id}:
+    put:
+      consumes:
+      - application/json
+      description: delete recovery home
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: recovery home ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: IsDeleted value (true or false)
+        in: query
+        name: isDeleted
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/homeHandler.DeletedRecoveryHomeResDto'
+      summary: delete recovery home
+      tags:
+      - recovery homes in subadmin pannel
+  /subadmin/forgot-password:
+    post:
+      consumes:
+      - application/json
+      description: Send 6 digit OTP to email
+      parameters:
+      - description: Send 6 digit OTP to email
+        in: body
+        name: subadmin
+        required: true
+        schema:
+          $ref: '#/definitions/subadminAuthorization.SubadminForgotPassword'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadminAuthorization.SubadminForgotPasswordResDto'
+      summary: Forgot subadmin Password
+      tags:
+      - subadmin authorization
+  /subadmin/get-contact-info/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch contactInfo By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: contactInfo ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/contactInfos.GetContactInfosResDto'
+      summary: Fetch contactInfo By ID
+      tags:
+      - contactInfo in subadmin pannel
+  /subadmin/get-misc-data:
+    get:
+      consumes:
+      - application/json
+      description: Fetch All levels, genders, transportationOptions, typesOfStructure,
+        paymentTypes, addionalDetails
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/homeHandler.MiscDataResDto'
+      summary: Fetch All levels, genders, transportationOptions, typesOfStructure,
+        paymentTypes, addionalDetails
+      tags:
+      - recovery homes in subadmin pannel
+  /subadmin/get-recovery-home/{id}:
+    get:
+      description: Get recovery home by ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: recovery home ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/homeHandler.GetRecoveryHomeRes'
+      summary: Get recovery home by ID
+      tags:
+      - recovery homes in subadmin pannel
+  /subadmin/get-recovery-homes:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: subadminId to fetch the recovery homes
+        in: query
+        name: subadminId
+        type: string
+      - description: 'Page no. to fetch the recovery homes (default: 1)'
+        in: query
+        name: page
+        type: integer
+      - description: 'Limit of recovery homes to fetch (default: 15)'
+        in: query
+        name: perPage
+        type: integer
+      - description: Search recovery homes by guestHouseName
+        in: query
+        name: guestHouseName
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/homeHandler.GetRecoveryHomesResDto'
+      summary: Get recovery homes With Pagination
+      tags:
+      - recovery homes in subadmin pannel
+  /subadmin/get-subadmin-data/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch subadmin By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: subadmin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadminAuthorization.GetSubadminResDto'
+      summary: Fetch subadmin By ID
+      tags:
+      - subadmin authorization
+  /subadmin/login:
+    post:
+      consumes:
+      - application/json
+      description: send 6 digit otp for Login SubAdmin
+      parameters:
+      - description: send 6 digit otp for Login SubAdmin
+        in: body
+        name: subadmin
+        required: true
+        schema:
+          $ref: '#/definitions/subadminAuthorization.LoginSubadminReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadminAuthorization.LoginSubadminResDto'
+      summary: send 6 digit otp for Login SubAdmin
+      tags:
+      - subadmin authorization
+  /subadmin/reset-password:
+    put:
+      consumes:
+      - application/json
+      description: Reset customer password after OTP verification
+      parameters:
+      - description: Reset customer password
+        in: body
+        name: subadmin
+        required: true
+        schema:
+          $ref: '#/definitions/subadminAuthorization.ResetPasswordAfterOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadminAuthorization.ResetPasswordAfterOtpResDto'
+      summary: Reset Customer Password
+      tags:
+      - subadmin authorization
+  /subadmin/total-counts:
+    get:
+      consumes:
+      - application/json
+      description: Count the number of documents in various collections
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: subadminId to fetch the recovery homes
+        in: query
+        name: subadminId
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dashboardHandler.GetAllCounts'
+      summary: Count All
+      tags:
+      - dashboard in subadmin pannel
+  /subadmin/update-contact-info/{id}:
+    put:
+      consumes:
+      - application/json
+      description: Update contact info in subadmin panel
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: contact info ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details of contact info
+        in: body
+        name: contactInfo
+        required: true
+        schema:
+          $ref: '#/definitions/contactInfos.UpdateContactInfoReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/contactInfos.UpdateContactInfoResDto'
+      summary: Update contact info in subadmin panel
+      tags:
+      - contactInfo in subadmin pannel
+  /subadmin/update-recovery-home/{id}:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update recovery home
+      parameters:
+      - description: recovery home ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - in: formData
+        name: adaComplaint
+        type: string
+      - in: formData
+        name: additionalDetails
+        type: string
+      - in: formData
+        name: address
+        type: string
+      - in: formData
+        name: bedsAvailable
+        type: integer
+      - in: formData
+        name: description
+        type: string
+      - in: formData
+        name: enrollmentFees
+        type: number
+      - in: formData
+        name: gender
+        type: string
+      - in: formData
+        name: guestHouseName
+        type: string
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
+        name: images
+        type: array
+      - in: formData
+        name: latitude
+        type: string
+      - in: formData
+        name: level
+        type: string
+      - in: formData
+        name: longitude
+        type: string
+      - in: formData
+        name: medicationAssistedTreatment
+        type: string
+      - in: formData
+        name: narrAccreditedOrCertified
+        type: string
+      - in: formData
+        name: paymentType
+        type: string
+      - in: formData
+        name: pricePerBedWeekly
+        type: number
+      - in: formData
+        name: totalBeds
+        type: integer
+      - in: formData
+        name: transportOptions
+        type: string
+      - in: formData
+        name: typeOfStructure
+        type: string
+      - description: recovery home images
+        in: formData
+        name: newRecoveryHomeImages
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/homeHandler.UpdateRecoveryHomesResDto'
+      summary: Update recovery home
+      tags:
+      - recovery homes in subadmin pannel
+  /subadmin/update-subadmin-data/{id}:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update Subadmin
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Subadmin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - in: formData
+        name: email
+        type: string
+      - in: formData
+        name: image
+        type: string
+      - in: formData
+        name: name
+        type: string
+      - description: subadmin profile image
+        in: formData
+        name: newSubadminImage
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadminAuthorization.UpdateSubadminResDto'
+      summary: Update Subadmin
+      tags:
+      - subadmin authorization
+  /subadmin/verify-otp-for-login:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 6 digit OTP and then login
+        in: body
+        name: subadmin
+        required: true
+        schema:
+          $ref: '#/definitions/subadminAuthorization.LoginVerifyOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadminAuthorization.LoginVerifyOtpResDto'
+      summary: Verify OTP for login
+      tags:
+      - subadmin authorization
+  /subdmin/verify-otp:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 6 digit OTP
+        in: body
+        name: subadmin
+        required: true
+        schema:
+          $ref: '#/definitions/subadminAuthorization.VerifyOtpRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadminAuthorization.VerifyOtpResponse'
+      summary: Verify subadmin OTP
+      tags:
+      - subadmin authorization
 swagger: "2.0"

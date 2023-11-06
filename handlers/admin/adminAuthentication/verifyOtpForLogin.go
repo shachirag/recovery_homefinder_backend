@@ -123,7 +123,7 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 		Admin: adminAuth.GetAdminRes{
 			Id:        admin.Id,
 			Name:      admin.Name,
-			Email:     admin.Name,
+			Email:     admin.Email,
 			Image:     admin.Image,
 			CreatedAt: admin.CreatedAt,
 			UpdatedAt: admin.UpdatedAt,

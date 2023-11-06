@@ -6,11 +6,9 @@ import (
 	contactInfos "recovery_homefinder_backend/dto/admin/contactInfo"
 	"recovery_homefinder_backend/entity"
 
-	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
-	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
@@ -39,25 +37,6 @@ func AddContactInfo(c *fiber.Ctx) error {
 		return c.Status(500).JSON(contactInfos.AddContactInfoResDto{
 			Status:  false,
 			Message: err.Error(),
-		})
-	}
-
-	// Check if email is not already used
-	filter := bson.M{
-		"email": strings.ToLower(data.Email),
-	}
-
-	exists, err := contactInfoColl.CountDocuments(ctx, filter)
-	if err != nil {
-		return c.Status(500).JSON(contactInfos.AddContactInfoResDto{
-			Status:  false,
-			Message: err.Error(),
-		})
-	}
-	if exists > 0 {
-		return c.Status(400).JSON(contactInfos.AddContactInfoResDto{
-			Status:  false,
-			Message: "Email is already in use",
 		})
 	}
 
