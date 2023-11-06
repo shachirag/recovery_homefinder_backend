@@ -104,7 +104,7 @@ func AddSubAdmin(c *fiber.Ctx) error {
 	}
 
 	// sending password om subAdmin email
-	_, err = utils.SendEmail(data.Email, string(password))
+	_, err = utils.SendEmailForSubadmin(data.Email, string(password))
 	if err != nil {
 		return c.Status(500).JSON(subadmins.AddSubadminResDto{
 			Status:  false,
