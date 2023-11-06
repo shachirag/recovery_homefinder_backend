@@ -1914,6 +1914,9 @@
             "properties": {
                 "email": {
                     "type": "string"
+                },
+                "password": {
+                    "type": "string"
                 }
             }
         },
@@ -1935,9 +1938,6 @@
                     "type": "string"
                 },
                 "otp": {
-                    "type": "string"
-                },
-                "password": {
                     "type": "string"
                 }
             }

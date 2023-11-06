@@ -8,7 +8,6 @@ import (
 
 type LoginVerifyOtpReqDto struct {
 	Email      string `json:"email" bson:"email"`
-	Password   string `json:"password" bson:"password"`
 	EnteredOTP string `json:"otp" bson:"otp"`
 }
 

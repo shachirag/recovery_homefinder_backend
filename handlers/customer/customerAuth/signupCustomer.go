@@ -48,6 +48,7 @@ func SignupCustomer(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
+
 	if exists > 0 {
 		return c.Status(400).JSON(customerAuth.CustomerResponseDto{
 			Status:  false,

@@ -6,7 +6,6 @@ import (
 	"recovery_homefinder_backend/dto/admin/adminAuth"
 	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
-	"strings"
 	"time"
 
 	jtoken "github.com/golang-jwt/jwt/v4"
@@ -15,7 +14,6 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
-	"golang.org/x/crypto/bcrypt"
 )
 
 // @Summary Verify OTP for login
@@ -94,15 +92,6 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 		return c.Status(400).JSON(adminAuth.LoginVerifyOtpResDto{
 			Status:  false,
 			Message: "Admin not found or internal server error: " + err.Error(),
-		})
-	}
-
-	// Checking if passwords match
-	err = bcrypt.CompareHashAndPassword([]byte(admin.Password), []byte(strings.TrimSpace(data.Password)))
-	if err != nil {
-		return c.Status(400).JSON(adminAuth.LoginVerifyOtpResDto{
-			Status:  false,
-			Message: "Invalid credentials",
 		})
 	}
 

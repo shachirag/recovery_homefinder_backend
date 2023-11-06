@@ -1,7 +1,8 @@
 package adminAuth
 
 type LoginAdminReqDto struct {
-	Email string `json:"email" bson:"email"`
+	Email    string `json:"email" bson:"email"`
+	Password string `json:"password" bson:"password"`
 }
 
 type LoginAdminResDto struct {

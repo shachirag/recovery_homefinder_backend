@@ -7,12 +7,14 @@ import (
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
+	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
+	"golang.org/x/crypto/bcrypt"
 )
 
 var ctx = context.Background()
@@ -28,8 +30,8 @@ var ctx = context.Background()
 func LoginAdmin(c *fiber.Ctx) error {
 	var (
 		adminColl = database.GetCollection("admin")
-		data      adminAuth.LoginAdminReqDto
 		otpColl   = database.GetCollection("otp")
+		data      adminAuth.LoginAdminReqDto
 		admin     entity.AdminEntity
 	)
 
@@ -49,13 +51,21 @@ func LoginAdmin(c *fiber.Ctx) error {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(404).JSON(adminAuth.LoginAdminResDto{
 				Status:  false,
-				Message: "No admin found",
+				Message: "Invalid credentials",
 			})
 		}
 
 		return c.Status(500).JSON(adminAuth.LoginAdminResDto{
 			Status:  false,
 			Message: "Internal server error, while getting the admin: " + err.Error(),
+		})
+	}
+	// Checking if passwords match
+	err = bcrypt.CompareHashAndPassword([]byte(admin.Password), []byte(strings.TrimSpace(data.Password)))
+	if err != nil {
+		return c.Status(400).JSON(adminAuth.LoginAdminResDto{
+			Status:  false,
+			Message: "Invalid credentials",
 		})
 	}
 

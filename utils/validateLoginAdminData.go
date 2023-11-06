@@ -11,9 +11,5 @@ func ValidateLoginAdminData(data *adminAuth.LoginVerifyOtpReqDto) error {
 		return errors.New("email cannot be empty")
 	}
 
-	if StringIsEmpty(data.Password) {
-		return errors.New("password cannot be empty")
-	}
-
 	return nil
 }
