@@ -4901,7 +4901,7 @@ const docTemplate = `{
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
 	Version:          "0.0.1",
-	Host:             "zn2j5663-5052.inc1.devtunnels.ms",
+	Host:             "tcve5ruqgn.us-east-1.awsapprunner.com",
 	BasePath:         "/",
 	Schemes:          []string{},
 	Title:            "Recovery Homefinder",

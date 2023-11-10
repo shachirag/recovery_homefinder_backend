@@ -54,14 +54,14 @@ func ForgotPassword(c *fiber.Ctx) error {
 			Message: "Internal server error, while getting the customer: " + err.Error(),
 		})
 	}
-	
-	// // Check if the user is blocked
-	// if customer.IsBlocked {
-	// 	return c.Status(400).JSON(customerAuth.CustomerForgotPasswordResDto{
-	// 		Status:  false,
-	// 		Message: "User is blocked. Cannot send forgot password for email.",
-	// 	})
-	// }
+
+	// Check if the user is blocked
+	if customer.IsBlocked {
+		return c.Status(400).JSON(customerAuth.CustomerForgotPasswordResDto{
+			Status:  false,
+			Message: "User is blocked. Cannot send forgot password for email.",
+		})
+	}
 
 	// Generate 6-digit OTP
 	otp := utils.Generate6DigitOtp()
