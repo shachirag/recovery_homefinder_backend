@@ -1,6 +1,7 @@
 package contactInfoHandlers
 
 import (
+	"context"
 	"recovery_homefinder_backend/database"
 	contactInfos "recovery_homefinder_backend/dto/admin/contactInfo"
 	"recovery_homefinder_backend/entity"
@@ -26,8 +27,9 @@ import (
 func UpdateContactInfo(c *fiber.Ctx) error {
 
 	var (
-		contactInfoColl = database.GetCollection("contactInfo")
-		data            contactInfos.UpdateContactInfoReqDto
+		adminColl = database.GetCollection("admin")
+		data      contactInfos.UpdateContactInfoReqDto
+		ctx       = context.Background()
 	)
 
 	// Get the contactInfoID from the URL parameter
@@ -53,18 +55,20 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 	// Create the contactInfo update data to be updated in MongoDB
 	updateData := bson.M{
 		"$set": bson.M{
-			"name":  data.Name,
-			"email": data.Email,
-			"phoneNumber": bson.M{
-				"dialCode": data.DialCode,
-				"number":   data.PhoneNumber,
+			"contactInfo": bson.M{
+				"name":  data.Name,
+				"email": data.Email,
+				"phoneNumber": bson.M{
+					"dialCode": data.DialCode,
+					"number":   data.PhoneNumber,
+				},
+				"updatedAt": time.Now().UTC(),
 			},
-			"updatedAt": time.Now().UTC(),
 		},
 	}
 
 	// Update the vacation expert document in MongoDB
-	updateRes, err := contactInfoColl.UpdateOne(ctx, bson.M{"_id": objId}, updateData)
+	updateRes, err := adminColl.UpdateOne(ctx, bson.M{"_id": objId}, updateData)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(contactInfos.UpdateContactInfoResDto{
 			Status:  false,
@@ -80,8 +84,8 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 	}
 
 	// Fetch the updated contactInfo from MongoDB
-	var contactInfo entity.ContactInfoEntity
-	err = contactInfoColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&contactInfo)
+	var adminEntity entity.AdminEntity
+	err = adminColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&adminEntity)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(contactInfos.UpdateContactInfoResDto{
 			Status:  false,

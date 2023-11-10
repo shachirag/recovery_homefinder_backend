@@ -1,6 +1,7 @@
 package contactInfo
 
 import (
+	"context"
 	"recovery_homefinder_backend/database"
 	contactInfo "recovery_homefinder_backend/dto/subadmin/contactInfo"
 	"recovery_homefinder_backend/entity"
@@ -26,8 +27,9 @@ import (
 func UpdateContactInfo(c *fiber.Ctx) error {
 
 	var (
-		contactInfoColl = database.GetCollection("contactInfo")
-		data            contactInfo.UpdateContactInfoReqDto
+		subadminColl = database.GetCollection("subadmin")
+		data         contactInfo.UpdateContactInfoReqDto
+		ctx          = context.Background()
 	)
 
 	// Get the contactInfoID from the URL parameter
@@ -53,18 +55,20 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 	// Create the contactInfo update data to be updated in MongoDB
 	updateData := bson.M{
 		"$set": bson.M{
-			"name":  data.Name,
-			"email": data.Email,
-			"phoneNumber": bson.M{
-				"dialCode": data.DialCode,
-				"number":   data.PhoneNumber,
+			"contactInfo": bson.M{
+				"name":  data.Name,
+				"email": data.Email,
+				"phoneNumber": bson.M{
+					"dialCode": data.DialCode,
+					"number":   data.PhoneNumber,
+				},
+				"updatedAt": time.Now().UTC(),
 			},
-			"updatedAt": time.Now().UTC(),
 		},
 	}
 
-	// Update the vacation expert document in MongoDB
-	updateRes, err := contactInfoColl.UpdateOne(ctx, bson.M{"_id": objId}, updateData)
+	// Update the subadminColl document in MongoDB
+	updateRes, err := subadminColl.UpdateOne(ctx, bson.M{"_id": objId}, updateData)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(contactInfo.UpdateContactInfoResDto{
 			Status:  false,
@@ -80,8 +84,8 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 	}
 
 	// Fetch the updated contactInfo from MongoDB
-	var contactInfoEntity entity.ContactInfoEntity
-	err = contactInfoColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&contactInfoEntity)
+	var subadminEntity entity.SubadminEntity
+	err = subadminColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&subadminEntity)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(contactInfo.UpdateContactInfoResDto{
 			Status:  false,

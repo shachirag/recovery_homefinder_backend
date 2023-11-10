@@ -3,7 +3,6 @@ package recoveryhomeHandlers
 import (
 	"recovery_homefinder_backend/database"
 	recoveryHome "recovery_homefinder_backend/dto/customer/recoveryHome"
-	"recovery_homefinder_backend/handlers"
 	"strconv"
 
 	"github.com/gofiber/fiber/v2"
@@ -25,21 +24,21 @@ import (
 // @Router /customer/like-unlike-recovery-home/{id} [put]
 func LikeOrUnlikeRecoveryHome(c *fiber.Ctx) error {
 
-	isBlocked, err := handlers.IsUserBlocked(c)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.LikeUnlikeRecoveryHomeResDto{
-			Status:  false,
-			Message: err.Error(),
-		})
-	}
+	// isBlocked, err := handlers.IsUserBlocked(c)
+	// if err != nil {
+	// 	return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.LikeUnlikeRecoveryHomeResDto{
+	// 		Status:  false,
+	// 		Message: err.Error(),
+	// 	})
+	// }
 
-	// Check if the user is blocked
-	if isBlocked {
-		return c.Status(fiber.StatusForbidden).JSON(recoveryHome.LikeUnlikeRecoveryHomeResDto{
-			Status:  false,
-			Message: "User is blocked",
-		})
-	}
+	// // Check if the user is blocked
+	// if isBlocked {
+	// 	return c.Status(fiber.StatusForbidden).JSON(recoveryHome.LikeUnlikeRecoveryHomeResDto{
+	// 		Status:  false,
+	// 		Message: "User is blocked",
+	// 	})
+	// }
 
 	recoveryHomeID := c.Params("id")
 	objId, err := primitive.ObjectIDFromHex(recoveryHomeID)

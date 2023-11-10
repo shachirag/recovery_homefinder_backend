@@ -16,4 +16,5 @@ type SubadminEntity struct {
 	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
 	IsBlocked   bool               `json:"isBlocked" bson:"isBlocked"`
+	ContactInfo ContactInfo        `json:"contactInfo" bson:"contactInfo"`
 }

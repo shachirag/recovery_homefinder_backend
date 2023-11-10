@@ -60,7 +60,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	admin.Get("/total-counts", jwt, dashboardHandlers.CountAll)
 
 	//add contact info
-	admin.Post("/add-contact-info", jwt, contactInfoHandlers.AddContactInfo)
+	// admin.Post("/add-contact-info", jwt, contactInfoHandlers.AddContactInfo)
 	admin.Get("/get-contact-info/:id", jwt, contactInfoHandlers.FetchContactInfoById)
 	admin.Put("/update-contact-info/:id", jwt, contactInfoHandlers.UpdateContactInfo)
 }

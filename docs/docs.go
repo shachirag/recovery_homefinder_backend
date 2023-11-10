@@ -20,47 +20,6 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/admin/add-contact-info": {
-            "post": {
-                "description": "add contact info",
-                "consumes": [
-                    "multipart/form-data"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "contactInfo in admin pannel"
-                ],
-                "summary": "add contact info",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "description": "add contact info",
-                        "name": "contactInfo",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/contactInfos.AddContactInfoReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/contactInfos.AddContactInfoResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/admin/add-recovery-home": {
             "post": {
                 "description": "Add Recovery Homes",
@@ -941,6 +900,11 @@ const docTemplate = `{
                     {
                         "type": "string",
                         "name": "name",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "password",
                         "in": "formData"
                     },
                     {
@@ -1917,47 +1881,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.SignupVerifyOtpResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/subadmin/add-contact-info": {
-            "post": {
-                "description": "add contact info",
-                "consumes": [
-                    "multipart/form-data"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "contactInfo in subadmin pannel"
-                ],
-                "summary": "add contact info",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "description": "add contact info",
-                        "name": "contactInfo",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/contactInfo.AddContactInfoReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/contactInfo.AddContactInfoResDto"
                         }
                     }
                 }
@@ -3060,68 +2983,9 @@ const docTemplate = `{
                 }
             }
         },
-        "contactInfo.AddContactInfoReqDto": {
-            "type": "object",
-            "properties": {
-                "dialCode": {
-                    "type": "string"
-                },
-                "email": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "phoneNumber": {
-                    "type": "string"
-                }
-            }
-        },
-        "contactInfo.AddContactInfoResDto": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "contactInfos.AddContactInfoReqDto": {
-            "type": "object",
-            "properties": {
-                "dialCode": {
-                    "type": "string"
-                },
-                "email": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "phoneNumber": {
-                    "type": "string"
-                }
-            }
-        },
-        "contactInfos.AddContactInfoResDto": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
         "contactInfos.ContactInfoRes": {
             "type": "object",
             "properties": {
-                "createdAt": {
-                    "type": "string"
-                },
                 "email": {
                     "type": "string"
                 },

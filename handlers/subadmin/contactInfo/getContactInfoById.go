@@ -1,6 +1,7 @@
 package contactInfo
 
 import (
+	"context"
 	"recovery_homefinder_backend/database"
 	contactInfo "recovery_homefinder_backend/dto/subadmin/contactInfo"
 	"recovery_homefinder_backend/entity"
@@ -23,6 +24,7 @@ import (
 // @Success 200 {object} contactInfos.GetContactInfosResDto
 // @Router /subadmin/get-contact-info/{id} [get]
 func FetchContactInfoById(c *fiber.Ctx) error {
+	var ctx = context.Background()
 	// Get the contactInfoId from the URL parameter
 	contactInfoId := c.Params("id")
 	objId, err := primitive.ObjectIDFromHex(contactInfoId)
@@ -36,11 +38,11 @@ func FetchContactInfoById(c *fiber.Ctx) error {
 	}
 
 	// Get the contactInfo collection
-	contactInfoColl := database.GetCollection("contactInfo")
+	subadminColl := database.GetCollection("subadmin")
 
-	// Find the contactInfo by ID
-	var contactInfoEntity entity.ContactInfoEntity
-	err = contactInfoColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&contactInfoEntity)
+	// Find the subadminEntity by ID
+	var subadminEntity entity.SubadminEntity
+	err = subadminColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&subadminEntity)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(fiber.StatusNotFound).JSON(contactInfo.GetContactInfosResDto{
@@ -56,12 +58,11 @@ func FetchContactInfoById(c *fiber.Ctx) error {
 
 	// Convert contactInfo to the response model (contactInfoRes)
 	contactInfoRes := contactInfo.ContactInfoRes{
-		Id:          contactInfoEntity.Id,
-		Name:        contactInfoEntity.Name,
-		Email:       contactInfoEntity.Email,
-		PhoneNumber: contactInfo.PhoneNumber(contactInfoEntity.PhoneNumber),
-		CreatedAt:   contactInfoEntity.CreatedAt,
-		UpdatedAt:   contactInfoEntity.UpdatedAt,
+		Id:          subadminEntity.Id,
+		Name:        subadminEntity.ContactInfo.Name,
+		Email:       subadminEntity.ContactInfo.Email,
+		PhoneNumber: contactInfo.PhoneNumber(subadminEntity.ContactInfo.PhoneNumber),
+		UpdatedAt:   subadminEntity.ContactInfo.UpdatedAt,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(contactInfo.GetContactInfosResDto{

@@ -138,46 +138,8 @@ definitions:
       status:
         type: boolean
     type: object
-  contactInfo.AddContactInfoReqDto:
-    properties:
-      dialCode:
-        type: string
-      email:
-        type: string
-      name:
-        type: string
-      phoneNumber:
-        type: string
-    type: object
-  contactInfo.AddContactInfoResDto:
-    properties:
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
-  contactInfos.AddContactInfoReqDto:
-    properties:
-      dialCode:
-        type: string
-      email:
-        type: string
-      name:
-        type: string
-      phoneNumber:
-        type: string
-    type: object
-  contactInfos.AddContactInfoResDto:
-    properties:
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
   contactInfos.ContactInfoRes:
     properties:
-      createdAt:
-        type: string
       email:
         type: string
       id:
@@ -1338,33 +1300,6 @@ info:
   title: Recovery Homefinder
   version: 0.0.1
 paths:
-  /admin/add-contact-info:
-    post:
-      consumes:
-      - multipart/form-data
-      description: add contact info
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: add contact info
-        in: body
-        name: contactInfo
-        required: true
-        schema:
-          $ref: '#/definitions/contactInfos.AddContactInfoReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/contactInfos.AddContactInfoResDto'
-      summary: add contact info
-      tags:
-      - contactInfo in admin pannel
   /admin/add-recovery-home:
     post:
       consumes:
@@ -1937,6 +1872,9 @@ paths:
         type: string
       - in: formData
         name: name
+        type: string
+      - in: formData
+        name: password
         type: string
       - description: admin profile image
         in: formData
@@ -2585,33 +2523,6 @@ paths:
       summary: Verify OTP for signup
       tags:
       - customer authorization
-  /subadmin/add-contact-info:
-    post:
-      consumes:
-      - multipart/form-data
-      description: add contact info
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: add contact info
-        in: body
-        name: contactInfo
-        required: true
-        schema:
-          $ref: '#/definitions/contactInfo.AddContactInfoReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/contactInfo.AddContactInfoResDto'
-      summary: add contact info
-      tags:
-      - contactInfo in subadmin pannel
   /subadmin/add-recovery-home:
     post:
       consumes:

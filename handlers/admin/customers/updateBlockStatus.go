@@ -29,7 +29,6 @@ func UpdateUserBlockedStatus(c *fiber.Ctx) error {
 	isBlockedParam := c.Query("isBlocked")
 
 	isBlocked, err := strconv.ParseBool(isBlockedParam)
-	log.Printf("Invalid isBlocked parameter: %v", err)
 	if err != nil {
 		response := customers.UpdateUserStatusResDto{
 			Status:  false,
@@ -40,7 +39,6 @@ func UpdateUserBlockedStatus(c *fiber.Ctx) error {
 
 	userObjectID, err := primitive.ObjectIDFromHex(customerID)
 	if err != nil {
-		log.Printf("Invalid user ID: %v", err)
 		response := customers.UpdateUserStatusResDto{
 			Status:  false,
 			Message: "Invalid user ID",
@@ -54,8 +52,6 @@ func UpdateUserBlockedStatus(c *fiber.Ctx) error {
 
 	update := bson.M{"$set": bson.M{"isBlocked": isBlocked}}
 	// Logging filter and update statements
-	log.Printf("Filter: %+v", filter)
-	log.Printf("Update: %+v", update)
 
 	_, err = customerColl.UpdateOne(ctx, filter, update)
 	if err != nil {

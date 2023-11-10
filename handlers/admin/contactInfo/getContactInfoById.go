@@ -1,6 +1,7 @@
 package contactInfoHandlers
 
 import (
+	"context"
 	"recovery_homefinder_backend/database"
 	contactInfos "recovery_homefinder_backend/dto/admin/contactInfo"
 	"recovery_homefinder_backend/entity"
@@ -24,8 +25,9 @@ import (
 // @Router /admin/get-contact-info/{id} [get]
 func FetchContactInfoById(c *fiber.Ctx) error {
 	// Get the contactInfoId from the URL parameter
-	contactInfoId := c.Params("id")
-	objId, err := primitive.ObjectIDFromHex(contactInfoId)
+	var ctx = context.Background()
+	adminId := c.Params("id")
+	objId, err := primitive.ObjectIDFromHex(adminId)
 
 	if err != nil {
 		return c.Status(400).JSON(contactInfos.GetContactInfosResDto{
@@ -36,11 +38,11 @@ func FetchContactInfoById(c *fiber.Ctx) error {
 	}
 
 	// Get the contactInfo collection
-	contactInfoColl := database.GetCollection("contactInfo")
+	adminColl := database.GetCollection("admin")
 
 	// Find the contactInfo by ID
-	var contactInfo entity.ContactInfoEntity
-	err = contactInfoColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&contactInfo)
+	var admin entity.AdminEntity
+	err = adminColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&admin)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(fiber.StatusNotFound).JSON(contactInfos.GetContactInfosResDto{
@@ -56,12 +58,11 @@ func FetchContactInfoById(c *fiber.Ctx) error {
 
 	// Convert contactInfo to the response model (contactInfoRes)
 	contactInfoRes := contactInfos.ContactInfoRes{
-		Id:          contactInfo.Id,
-		Name:        contactInfo.Name,
-		Email:       contactInfo.Email,
-		PhoneNumber: contactInfos.PhoneNumber(contactInfo.PhoneNumber),
-		CreatedAt:   contactInfo.CreatedAt,
-		UpdatedAt:   contactInfo.UpdatedAt,
+		Id:          admin.Id,
+		Name:        admin.ContactInfo.Name,
+		Email:       admin.ContactInfo.Email,
+		PhoneNumber: contactInfos.PhoneNumber(admin.ContactInfo.PhoneNumber),
+		UpdatedAt:   admin.ContactInfo.UpdatedAt,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(contactInfos.GetContactInfosResDto{
