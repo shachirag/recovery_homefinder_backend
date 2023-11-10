@@ -92,7 +92,7 @@ func UpdateAdmin(c *fiber.Ctx) error {
 		defer file.Close()
 
 		id := primitive.NewObjectID()
-		fileName := fmt.Sprintf("admin/%v-profilepic", id.Hex())
+		fileName := fmt.Sprintf("admin/%v-profilepic.jpg", id.Hex())
 
 		imageURL, err = utils.UploadToS3(fileName, file)
 		if err != nil {
