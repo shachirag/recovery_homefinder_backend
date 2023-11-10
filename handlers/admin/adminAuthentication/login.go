@@ -2,6 +2,7 @@ package adminAuthentication
 
 import (
 	"context"
+	"fmt"
 	"recovery_homefinder_backend/database"
 	adminAuth "recovery_homefinder_backend/dto/admin/adminAuth"
 	"recovery_homefinder_backend/dto/customer/customerAuth"
@@ -71,7 +72,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 
 	// Generate a 6-digit OTP
 	otp := utils.Generate6DigitOtp()
-
+	fmt.Println(otp)
 	// Store the OTP in the forgotPassword collection
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),

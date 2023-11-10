@@ -23,6 +23,23 @@ import (
 // @Success 200 {object} customerAuth.GetCustomerResDto
 // @Router /customer/get-customer-data/{id} [get]
 func FetchCustomerById(c *fiber.Ctx) error {
+
+	// isBlocked, err := handlers.IsUserBlocked(c)
+	// if err != nil {
+	// 	return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.GetCustomerResDto{
+	// 		Status:  false,
+	// 		Message: err.Error(),
+	// 	})
+	// }
+
+	// // Check if the user is blocked
+	// if isBlocked {
+	// 	return c.Status(fiber.StatusForbidden).JSON(customerAuth.GetCustomerResDto{
+	// 		Status:  false,
+	// 		Message: "User is blocked",
+	// 	})
+	// }
+
 	// Get the customer ID from the URL parameter
 	customerId := c.Params("id")
 	objId, err := primitive.ObjectIDFromHex(customerId)

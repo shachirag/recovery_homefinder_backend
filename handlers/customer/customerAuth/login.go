@@ -60,6 +60,14 @@ func LoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	// // Check if the user is blocked
+	// if customer.IsBlocked {
+	// 	return c.Status(fiber.StatusForbidden).JSON(customerAuth.LoginCustomerResDto{
+	// 		Status:  false,
+	// 		Message: "You are blocked, cannot login:" + err.Error(),
+	// 	})
+	// }
+
 	// Checking if passwords match
 	err = bcrypt.CompareHashAndPassword([]byte(customer.Password), []byte(strings.TrimSpace(data.Password)))
 	if err != nil {

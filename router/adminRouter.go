@@ -46,7 +46,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 
 	// customers
 	admin.Get("/get-customers", jwt, customersHandlers.GetCustomers)
-	admin.Put("/update-user-status/:id", jwt, customersHandlers.UpdateUserBlockedStatus)
+	admin.Put("/update-user-status/:id",  customersHandlers.UpdateUserBlockedStatus)
 	admin.Get("/get-customer/:id", jwt, customersHandlers.FetchCustomerById)
 
 	//subadmin

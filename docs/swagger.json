@@ -11,7 +11,7 @@
         },
         "version": "0.0.1"
     },
-    "host": "tcve5ruqgn.us-east-1.awsapprunner.com",
+    "host": "zn2j5663-5052.inc1.devtunnels.ms",
     "basePath": "/",
     "paths": {
         "/admin/add-contact-info": {
