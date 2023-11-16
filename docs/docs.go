@@ -153,7 +153,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/admin/add-suabdmin": {
+        "/admin/add-subadmin": {
             "post": {
                 "description": "add subadmin",
                 "consumes": [

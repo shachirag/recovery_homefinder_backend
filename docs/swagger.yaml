@@ -1433,7 +1433,7 @@ paths:
       summary: Add Recovery Homes
       tags:
       - recovery homes in admin pannel
-  /admin/add-suabdmin:
+  /admin/add-subadmin:
     post:
       consumes:
       - multipart/form-data

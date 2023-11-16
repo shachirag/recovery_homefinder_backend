@@ -32,7 +32,7 @@ const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 // @Param subadminImage formData file false "subadmin profile image"
 // @Produce json
 // @Success 200 {object} subadmins.AddSubadminResDto
-// @Router /admin/add-suabdmin [Post]
+// @Router /admin/add-subadmin [Post]
 func AddSubAdmin(c *fiber.Ctx) error {
 	var (
 		subadminColl = database.GetCollection("subadmin")
