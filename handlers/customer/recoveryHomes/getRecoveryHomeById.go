@@ -2,6 +2,7 @@ package recoveryhomeHandlers
 
 import (
 	"recovery_homefinder_backend/database"
+	"recovery_homefinder_backend/dto/admin/customers"
 	recoveryHome "recovery_homefinder_backend/dto/customer/recoveryHome"
 	"recovery_homefinder_backend/entity"
 
@@ -27,7 +28,7 @@ func GetRecoverHomeByID(c *fiber.Ctx) error {
 
 	// Get the "id" parameter from the path
 	idParam := c.Params("id")
-	
+
 	recoveryHomeID, err := primitive.ObjectIDFromHex(idParam)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomeRes{
@@ -35,8 +36,6 @@ func GetRecoverHomeByID(c *fiber.Ctx) error {
 			Message: "Invalid recovery home ID",
 		})
 	}
-
-	
 
 	// Prepare filter condition based on recoveryHomeID
 	filter := bson.M{"_id": recoveryHomeID}
@@ -77,8 +76,14 @@ func GetRecoverHomeByID(c *fiber.Ctx) error {
 			TypeOfStructure:             recoverHome.TypeOfStructure,
 			CreatedAt:                   recoverHome.CreatedAt,
 			UpdatedAt:                   recoverHome.UpdatedAt,
+			ContactInfo: recoveryHome.ContactInfo{
+				Name:        recoverHome.CreatedBy.ContactInfo.Name,
+				Email:       recoverHome.CreatedBy.ContactInfo.Email,
+				PhoneNumber: customers.PhoneNumber(recoverHome.CreatedBy.ContactInfo.PhoneNumber),
+				UpdatedAt:   recoverHome.CreatedBy.ContactInfo.UpdatedAt,
+			},
 		},
 	}
-	
+
 	return c.Status(fiber.StatusOK).JSON(recoveryHomeRes)
 }

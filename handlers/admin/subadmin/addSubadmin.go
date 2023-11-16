@@ -131,6 +131,14 @@ func AddSubAdmin(c *fiber.Ctx) error {
 		IsBlocked:   false,
 		CreatedAt:   time.Now().UTC(),
 		UpdatedAt:   time.Now().UTC(),
+		ContactInfo: entity.ContactInfo{
+			Name:  data.Name,
+			Email: data.Email,
+			PhoneNumber: entity.PhoneNumber{
+				DialCode: data.DialCode, Number: data.PhoneNumber,
+			},
+			UpdatedAt: time.Now().UTC(),
+		},
 	})
 
 	if err != nil {

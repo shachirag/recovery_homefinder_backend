@@ -1886,6 +1886,78 @@ const docTemplate = `{
                 }
             }
         },
+        "/place-details": {
+            "get": {
+                "description": "Get place address components from Google Places Details API",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "google APIs"
+                ],
+                "summary": "Fetch Google Place Details",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Place ID",
+                        "name": "place_id",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/googleApiHandlers.ApiResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/placeId": {
+            "get": {
+                "description": "Get predictions from Google Places Autocomplete API",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "google APIs"
+                ],
+                "summary": "Fetch Google Places Autocomplete Results",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Input for Autocomplete",
+                        "name": "input",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/googleApiHandlers.ApiRes"
+                        }
+                    }
+                }
+            }
+        },
         "/subadmin/add-recovery-home": {
             "post": {
                 "description": "Add Recovery Homes",
@@ -2989,9 +3061,6 @@ const docTemplate = `{
                 "email": {
                     "type": "string"
                 },
-                "id": {
-                    "type": "string"
-                },
                 "name": {
                     "type": "string"
                 },
@@ -3588,6 +3657,68 @@ const docTemplate = `{
                 }
             }
         },
+        "googleApiHandlers.ApiRes": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/googleApiHandlers.Prediction"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "googleApiHandlers.ApiResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "object",
+                    "properties": {
+                        "city": {
+                            "type": "string"
+                        },
+                        "country": {
+                            "type": "string"
+                        },
+                        "countryCode": {
+                            "type": "string"
+                        },
+                        "latitude": {
+                            "type": "number"
+                        },
+                        "longitude": {
+                            "type": "number"
+                        },
+                        "state": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "googleApiHandlers.Prediction": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "place_id": {
+                    "type": "string"
+                }
+            }
+        },
         "homeHandler.DeletedRecoveryHomeResDto": {
             "type": "object",
             "properties": {
@@ -3835,6 +3966,23 @@ const docTemplate = `{
                 }
             }
         },
+        "recoveryHome.ContactInfo": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phoneNumber": {
+                    "$ref": "#/definitions/customers.PhoneNumber"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
         "recoveryHome.LikeUnlikeRecoveryHomeResDto": {
             "type": "object",
             "properties": {
@@ -3966,6 +4114,9 @@ const docTemplate = `{
                 },
                 "bedsAvailable": {
                     "type": "integer"
+                },
+                "contactInfo": {
+                    "$ref": "#/definitions/recoveryHome.ContactInfo"
                 },
                 "createdAt": {
                     "type": "string"

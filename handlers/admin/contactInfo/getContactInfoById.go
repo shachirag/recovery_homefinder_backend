@@ -58,7 +58,6 @@ func FetchContactInfoById(c *fiber.Ctx) error {
 
 	// Convert contactInfo to the response model (contactInfoRes)
 	contactInfoRes := contactInfos.ContactInfoRes{
-		Id:          admin.Id,
 		Name:        admin.ContactInfo.Name,
 		Email:       admin.ContactInfo.Email,
 		PhoneNumber: contactInfos.PhoneNumber(admin.ContactInfo.PhoneNumber),

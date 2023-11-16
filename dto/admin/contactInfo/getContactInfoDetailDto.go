@@ -2,8 +2,6 @@ package contactInfos
 
 import (
 	"time"
-
-	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
 type GetContactInfosResDto struct {
@@ -13,11 +11,10 @@ type GetContactInfosResDto struct {
 }
 
 type ContactInfoRes struct {
-	Id          primitive.ObjectID `json:"id" bson:"_id"`
-	Name        string             `json:"name" bson:"name"`
-	Email       string             `json:"email" bson:"email"`
-	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
-	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
+	Name        string      `json:"name" bson:"name"`
+	Email       string      `json:"email" bson:"email"`
+	PhoneNumber PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
+	UpdatedAt   time.Time   `json:"updatedAt" bson:"updatedAt"`
 }
 
 type PhoneNumber struct {

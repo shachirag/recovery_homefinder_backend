@@ -24,21 +24,7 @@ import (
 // @Router /customer/get-customer-data/{id} [get]
 func FetchCustomerById(c *fiber.Ctx) error {
 
-	// isBlocked, err := handlers.IsUserBlocked(c)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.GetCustomerResDto{
-	// 		Status:  false,
-	// 		Message: err.Error(),
-	// 	})
-	// }
-
-	// // Check if the user is blocked
-	// if isBlocked {
-	// 	return c.Status(fiber.StatusForbidden).JSON(customerAuth.GetCustomerResDto{
-	// 		Status:  false,
-	// 		Message: "User is blocked",
-	// 	})
-	// }
+	var customer entity.CustomerEntity
 
 	// Get the customer ID from the URL parameter
 	customerId := c.Params("id")
@@ -56,7 +42,7 @@ func FetchCustomerById(c *fiber.Ctx) error {
 	customerColl := database.GetCollection("customers")
 
 	// Find the customer by ID
-	var customer entity.CustomerEntity
+	
 	err = customerColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&customer)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
@@ -83,9 +69,26 @@ func FetchCustomerById(c *fiber.Ctx) error {
 		UpdatedAt:   customer.UpdatedAt,
 	}
 
+	// Check if the customer is nil
+	if &customer == nil {
+		return c.Status(500).JSON(customerAuth.GetCustomerResDto{
+			Status:  false,
+			Message: "Customer not found",
+		})
+	}
+
+	// Ensure customer is not nil before accessing IsBlocked
+	if customer.IsBlocked {
+		return c.Status(fiber.StatusForbidden).JSON(customerAuth.GetCustomerResDto{
+			Status:  false,
+			Message: "You are blocked by the administrator",
+		})
+	}
+
+
 	return c.Status(fiber.StatusOK).JSON(customerAuth.GetCustomerResDto{
 		Status:   true,
 		Message:  "customer data retrieved successfully",
-		Customer: customerRes,
+		Customer: &customerRes,
 	})
 }

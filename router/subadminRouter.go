@@ -44,7 +44,6 @@ func SubadminSetupsRoutes(app *fiber.App) {
 	subadmin.Get("/get-misc-data", jwt, home.FetchAllMiscData)
 
 	//contactInfo
-	// subadmin.Post("/add-contact-info", jwt, contactInfo.AddContactInfo)
 	subadmin.Put("/update-contact-info/:id", jwt, contactInfo.UpdateContactInfo)
 	subadmin.Get("/get-contact-info/:id", jwt, contactInfo.FetchContactInfoById)
 

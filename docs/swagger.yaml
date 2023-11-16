@@ -142,8 +142,6 @@ definitions:
     properties:
       email:
         type: string
-      id:
-        type: string
       name:
         type: string
       phoneNumber:
@@ -529,6 +527,46 @@ definitions:
       totalBeds:
         type: integer
     type: object
+  googleApiHandlers.ApiRes:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/googleApiHandlers.Prediction'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  googleApiHandlers.ApiResponse:
+    properties:
+      data:
+        properties:
+          city:
+            type: string
+          country:
+            type: string
+          countryCode:
+            type: string
+          latitude:
+            type: number
+          longitude:
+            type: number
+          state:
+            type: string
+        type: object
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  googleApiHandlers.Prediction:
+    properties:
+      description:
+        type: string
+      place_id:
+        type: string
+    type: object
   homeHandler.DeletedRecoveryHomeResDto:
     properties:
       message:
@@ -690,6 +728,17 @@ definitions:
       status:
         type: boolean
     type: object
+  recoveryHome.ContactInfo:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      phoneNumber:
+        $ref: '#/definitions/customers.PhoneNumber'
+      updatedAt:
+        type: string
+    type: object
   recoveryHome.LikeUnlikeRecoveryHomeResDto:
     properties:
       message:
@@ -776,6 +825,8 @@ definitions:
         type: string
       bedsAvailable:
         type: integer
+      contactInfo:
+        $ref: '#/definitions/recoveryHome.ContactInfo'
       createdAt:
         type: string
       description:
@@ -2523,6 +2574,54 @@ paths:
       summary: Verify OTP for signup
       tags:
       - customer authorization
+  /place-details:
+    get:
+      description: Get place address components from Google Places Details API
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Place ID
+        in: query
+        name: place_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/googleApiHandlers.ApiResponse'
+      summary: Fetch Google Place Details
+      tags:
+      - google APIs
+  /placeId:
+    get:
+      description: Get predictions from Google Places Autocomplete API
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Input for Autocomplete
+        in: query
+        name: input
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/googleApiHandlers.ApiRes'
+      summary: Fetch Google Places Autocomplete Results
+      tags:
+      - google APIs
   /subadmin/add-recovery-home:
     post:
       consumes:

@@ -1,6 +1,7 @@
 package recoveryHome
 
 import (
+	"recovery_homefinder_backend/dto/admin/customers"
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -28,6 +29,14 @@ type RecoveryHomeResDto struct {
 	TypeOfStructure             string             `json:"typeOfStructure" bson:"typeOfStructure"`
 	CreatedAt                   time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt                   time.Time          `json:"updatedAt" bson:"updatedAt"`
+	ContactInfo                 ContactInfo        `json:"contactInfo" bson:"contactInfo"`
+}
+
+type ContactInfo struct {
+	Name        string                `json:"name" bson:"name"`
+	Email       string                `json:"email" bson:"email"`
+	PhoneNumber customers.PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
+	UpdatedAt   time.Time             `json:"updatedAt" bson:"updatedAt"`
 }
 
 type RecoveryHomeRes struct {

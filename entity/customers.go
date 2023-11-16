@@ -16,7 +16,7 @@ type (
 		CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
 		UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
 		PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
-		IsBlocked   bool               `json:"isBlocked" bson:"isBlocked"`
+		IsBlocked   bool               `bson:"isBlocked" json:"isBlocked"`
 	}
 	PhoneNumber struct {
 		DialCode string `json:"dialCode" bson:"dialCode"`

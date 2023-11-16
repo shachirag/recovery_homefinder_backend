@@ -38,7 +38,8 @@ type (
 		Type        string    `json:"type" bson:"type"`
 	}
 	CreatedBy struct {
-		Id   primitive.ObjectID `json:"id" bson:"id"`
-		Type string             `json:"type" bson:"type"`
+		Id          primitive.ObjectID `json:"id" bson:"id"`
+		Type        string             `json:"type" bson:"type"`
+		ContactInfo ContactInfo        `json:"contactInfo" bson:"contactInfo"`
 	}
 )

@@ -12,6 +12,7 @@ import (
 	"recovery_homefinder_backend/utils"
 
 	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
@@ -32,6 +33,7 @@ var ctx = context.Background()
 func AddRecoveryHomes(c *fiber.Ctx) error {
 	var (
 		recoveryHomesColl = database.GetCollection("recoveryHomes")
+		subadminColl      = database.GetCollection("subadmin")
 		data              homeHandler.RecoveryHomesReqDto
 		recoveryHome      entity.RecoveryHomesEntity
 	)
@@ -79,6 +81,16 @@ func AddRecoveryHomes(c *fiber.Ctx) error {
 		})
 	}
 
+	var subadmin entity.SubadminEntity
+	contactInfoFilter := bson.M{"_id": data.CreatedById}
+	err = subadminColl.FindOne(ctx, contactInfoFilter).Decode(&subadmin)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(homeHandler.RecoveryHomesResDto{
+			Status:  false,
+			Message: "Failed to fetch contact info data: " + err.Error(),
+		})
+	}
+
 	// Create the Recovery Homes document to be inserted into MongoDB
 	recoveryHome = entity.RecoveryHomesEntity{
 		Id:             primitive.NewObjectID(),
@@ -110,6 +122,12 @@ func AddRecoveryHomes(c *fiber.Ctx) error {
 		CreatedBy: entity.CreatedBy{
 			Id:   data.CreatedById,
 			Type: "subadmin",
+			ContactInfo: entity.ContactInfo{
+				Name:        subadmin.ContactInfo.Name,
+				Email:       subadmin.ContactInfo.Email,
+				PhoneNumber: subadmin.ContactInfo.PhoneNumber,
+				UpdatedAt:   subadmin.ContactInfo.UpdatedAt,
+			},
 		},
 	}
 

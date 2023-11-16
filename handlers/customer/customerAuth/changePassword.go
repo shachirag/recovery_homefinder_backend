@@ -26,22 +26,6 @@ import (
 // @Router /customer/change-password/{id} [put]
 func ChangeCustomerPassword(c *fiber.Ctx) error {
 
-	// isBlocked, err := handlers.IsUserBlocked(c)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.ChangeCustomerPasswordResDto{
-	// 		Status:  false,
-	// 		Message: err.Error(),
-	// 	})
-	// }
-
-	// // Check if the user is blocked
-	// if isBlocked {
-	// 	return c.Status(fiber.StatusForbidden).JSON(customerAuth.ChangeCustomerPasswordResDto{
-	// 		Status:  false,
-	// 		Message: "User is blocked",
-	// 	})
-	// }
-
 	var (
 		customerColl = database.GetCollection("customers")
 		data         customerAuth.ChangeCustomerPasswordReqDto

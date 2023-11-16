@@ -29,25 +29,11 @@ import (
 // @Router /customer/update-customer-data/{id} [put]
 func UpdateCustomer(c *fiber.Ctx) error {
 
-	// isBlocked, err := handlers.IsUserBlocked(c)
-	// if err != nil {
-	// 	return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.UpdateCustomerResDto{
-	// 		Status:  false,
-	// 		Message: err.Error(),
-	// 	})
-	// }
-
-	// // Check if the user is blocked
-	// if isBlocked {
-	// 	return c.Status(fiber.StatusForbidden).JSON(customerAuth.UpdateCustomerResDto{
-	// 		Status:  false,
-	// 		Message: "User is blocked",
-	// 	})
-	// }
-
 	var (
 		customerColl = database.GetCollection("customers")
-		data         customerAuth.UpdateCustomerReqDto
+		// Retrieve the updated customer data from MongoDB
+		customer entity.CustomerEntity
+		data     customerAuth.UpdateCustomerReqDto
 	)
 
 	// Parsing the request body
@@ -150,9 +136,7 @@ func UpdateCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	// Retrieve the updated customer data from MongoDB
-	var updatedCustomer entity.CustomerEntity
-	err = result.Decode(&updatedCustomer)
+	err = result.Decode(&customer)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.UpdateCustomerResDto{
 			Status:  false,

@@ -7,6 +7,7 @@ import (
 	contactInfoHandlers "recovery_homefinder_backend/handlers/admin/contactInfo"
 	customersHandlers "recovery_homefinder_backend/handlers/admin/customers"
 	dashboardHandlers "recovery_homefinder_backend/handlers/admin/dashboard"
+	googleApiHandlers "recovery_homefinder_backend/handlers/googleAPIs"
 	recoveryHomesHandlers "recovery_homefinder_backend/handlers/admin/recoveryHomes"
 	subadminHandlers "recovery_homefinder_backend/handlers/admin/subadmin"
 	"recovery_homefinder_backend/middlewares"
@@ -46,10 +47,10 @@ func AdminSetupsRoutes(app *fiber.App) {
 
 	// customers
 	admin.Get("/get-customers", jwt, customersHandlers.GetCustomers)
-	admin.Put("/update-user-status/:id",  customersHandlers.UpdateUserBlockedStatus)
+	admin.Put("/update-user-status/:id", jwt, customersHandlers.UpdateUserBlockedStatus)
 	admin.Get("/get-customer/:id", jwt, customersHandlers.FetchCustomerById)
 
-	//subadmin
+	// subadmin
 	admin.Post("/add-subadmin", jwt, subadminHandlers.AddSubAdmin)
 	admin.Get("/get-subadmins", jwt, subadminHandlers.GetSubadmins)
 	admin.Get("/get-subadmin/:id", jwt, subadminHandlers.FetchSubadminId)
@@ -60,7 +61,10 @@ func AdminSetupsRoutes(app *fiber.App) {
 	admin.Get("/total-counts", jwt, dashboardHandlers.CountAll)
 
 	//add contact info
-	// admin.Post("/add-contact-info", jwt, contactInfoHandlers.AddContactInfo)
 	admin.Get("/get-contact-info/:id", jwt, contactInfoHandlers.FetchContactInfoById)
 	admin.Put("/update-contact-info/:id", jwt, contactInfoHandlers.UpdateContactInfo)
+
+	// Google APIs
+	app.Get("/placeId", jwt, googleApiHandlers.GooglePlacesAutocomplete)
+	app.Get("/place-details", jwt, googleApiHandlers.GooglePlaceAddressComponents)
 }

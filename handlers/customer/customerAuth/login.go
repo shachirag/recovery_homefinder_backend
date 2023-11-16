@@ -28,6 +28,7 @@ var ctx = context.Background()
 // @Success 200 {object} customerAuth.LoginCustomerResDto
 // @Router /customer/login [post]
 func LoginCustomer(c *fiber.Ctx) error {
+
 	var (
 		customerColl = database.GetCollection("customers")
 		data         customerAuth.LoginCustomerReqDto
@@ -60,13 +61,21 @@ func LoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	// // Check if the user is blocked
-	// if customer.IsBlocked {
-	// 	return c.Status(fiber.StatusForbidden).JSON(customerAuth.LoginCustomerResDto{
-	// 		Status:  false,
-	// 		Message: "You are blocked, cannot login:" + err.Error(),
-	// 	})
-	// }
+	// Check if the customer is nil
+	if &customer == nil {
+		return c.Status(500).JSON(customerAuth.LoginCustomerResDto{
+			Status:  false,
+			Message: "Customer not found",
+		})
+	}
+
+	// Ensure customer is not nil before accessing IsBlocked
+	if customer.IsBlocked {
+		return c.Status(fiber.StatusForbidden).JSON(customerAuth.LoginCustomerResDto{
+			Status:  false,
+			Message: "You are blocked by the administrator",
+		})
+	}
 
 	// Checking if passwords match
 	err = bcrypt.CompareHashAndPassword([]byte(customer.Password), []byte(strings.TrimSpace(data.Password)))
@@ -102,7 +111,7 @@ func LoginCustomer(c *fiber.Ctx) error {
 	return c.Status(200).JSON(customerAuth.LoginCustomerResDto{
 		Status:  true,
 		Message: "Successfully logged in.",
-		Customer: customerAuth.CustomerResDto{
+		Customer: &customerAuth.CustomerResDto{
 			Id:          customer.Id,
 			Name:        customer.Name,
 			Email:       customer.Email,
