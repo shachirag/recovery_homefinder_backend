@@ -31,6 +31,7 @@ var ctx = context.Background()
 // @Success 200 {object} recoveryHomes.RecoveryHomesResDto
 // @Router /admin/add-recovery-home [post]
 func AddRecoveryHomes(c *fiber.Ctx) error {
+	
 	var (
 		recoveryHomesColl = database.GetCollection("recoveryHomes")
 		adminColl         = database.GetCollection("admin")

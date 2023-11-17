@@ -10,6 +10,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
 )
 
 // @Summary Update contact info in admin panel
@@ -27,9 +28,10 @@ import (
 func UpdateContactInfo(c *fiber.Ctx) error {
 
 	var (
-		adminColl = database.GetCollection("admin")
-		data      contactInfos.UpdateContactInfoReqDto
-		ctx       = context.Background()
+		adminColl        = database.GetCollection("admin")
+		recoveryHomeColl = database.GetCollection("recoveryHomes")
+		data             contactInfos.UpdateContactInfoReqDto
+		ctx              = context.Background()
 	)
 
 	// Get the contactInfoID from the URL parameter
@@ -52,49 +54,98 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 		})
 	}
 
-	// Create the contactInfo update data to be updated in MongoDB
-	updateData := bson.M{
-		"$set": bson.M{
-			"contactInfo": bson.M{
-				"name":  data.Name,
-				"email": data.Email,
-				"phoneNumber": bson.M{
+	filter := bson.M{"_id": objId}
+	// Fetch the updated contactInfo from MongoDB
+
+	result := adminColl.FindOne(ctx, filter)
+	if result.Err() != nil {
+		if result.Err() == mongo.ErrNoDocuments {
+			return c.Status(fiber.StatusNotFound).JSON(contactInfos.UpdateContactInfoResDto{
+				Status:  false,
+				Message: "contact info not found",
+			})
+		}
+		return c.Status(fiber.StatusInternalServerError).JSON(contactInfos.UpdateContactInfoResDto{
+			Status:  false,
+			Message: "Internal server error " + err.Error(),
+		})
+	}
+
+	// Start a session for the transaction
+	session, err := database.GetMongoClient().StartSession()
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(contactInfos.UpdateContactInfoResDto{
+			Status:  false,
+			Message: "Failed to start session",
+		})
+	}
+	defer session.EndSession(ctx)
+
+	// Define the transaction callback
+	callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
+
+		var adminEntity entity.AdminEntity
+		err = result.Decode(&adminEntity)
+
+		// Create the contactInfo update data to be updated in MongoDB
+		updateData := bson.M{
+			"$set": bson.M{
+				"contactInfo": bson.M{
+					"name":  data.Name,
+					"email": data.Email,
+					"phoneNumber": bson.M{
+						"dialCode": data.DialCode,
+						"number":   data.PhoneNumber,
+					},
+					"updatedAt": time.Now().UTC(),
+				},
+			},
+		}
+
+		// Execute the update operation for customers
+		updateRes, err := adminColl.UpdateOne(sessCtx, filter, updateData)
+		if err != nil {
+			return nil, err
+		}
+
+		if updateRes.MatchedCount == 0 {
+			return nil, mongo.ErrNoDocuments
+		}
+
+		// Update subadmin data in the "recoveryHomes" collection
+		contactInfoFilter := bson.M{"createdBy.id": objId}
+		contactInfoUpdate := bson.M{
+			"$set": bson.M{
+				"createdBy.contactInfo.name":  data.Name,
+				"createdBy.contactInfo.email": data.Email,
+				"createdBy.contactInfo.phoneNumber": bson.M{
 					"dialCode": data.DialCode,
 					"number":   data.PhoneNumber,
 				},
-				"updatedAt": time.Now().UTC(),
+				"createdBy.contactInfo.updatedAt": time.Now().UTC(),
 			},
-		},
+		}
+
+		_, _ = recoveryHomeColl.UpdateMany(sessCtx, contactInfoFilter, contactInfoUpdate)
+
+		if err != nil {
+			return nil, err
+		}
+
+		return nil, nil
 	}
 
-	// Update the vacation expert document in MongoDB
-	updateRes, err := adminColl.UpdateOne(ctx, bson.M{"_id": objId}, updateData)
+	// Execute the transaction using WithTransaction
+	_, err = session.WithTransaction(ctx, callback)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(contactInfos.UpdateContactInfoResDto{
 			Status:  false,
-			Message: "Failed to update contactInfo in MongoDB: " + err.Error(),
-		})
-	}
-
-	if updateRes.MatchedCount == 0 {
-		return c.Status(fiber.StatusNotFound).JSON(contactInfos.UpdateContactInfoResDto{
-			Status:  false,
-			Message: "contactInfo not found",
-		})
-	}
-
-	// Fetch the updated contactInfo from MongoDB
-	var adminEntity entity.AdminEntity
-	err = adminColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&adminEntity)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(contactInfos.UpdateContactInfoResDto{
-			Status:  false,
-			Message: "Failed to fetch updated contactInfo from MongoDB: " + err.Error(),
+			Message: "Failed to update contact info data: " + err.Error(),
 		})
 	}
 
 	return c.Status(fiber.StatusOK).JSON(contactInfos.UpdateContactInfoResDto{
 		Status:  true,
-		Message: "contactInfo data updated successfully",
+		Message: "contactInfo updated successfully",
 	})
 }

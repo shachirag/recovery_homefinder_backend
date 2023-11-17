@@ -69,22 +69,12 @@ func FetchCustomerById(c *fiber.Ctx) error {
 		UpdatedAt:   customer.UpdatedAt,
 	}
 
-	// Check if the customer is nil
-	if &customer == nil {
-		return c.Status(500).JSON(customerAuth.GetCustomerResDto{
-			Status:  false,
-			Message: "Customer not found",
-		})
-	}
-
-	// Ensure customer is not nil before accessing IsBlocked
 	if customer.IsBlocked {
 		return c.Status(fiber.StatusForbidden).JSON(customerAuth.GetCustomerResDto{
 			Status:  false,
 			Message: "You are blocked by the administrator",
 		})
 	}
-
 
 	return c.Status(fiber.StatusOK).JSON(customerAuth.GetCustomerResDto{
 		Status:   true,

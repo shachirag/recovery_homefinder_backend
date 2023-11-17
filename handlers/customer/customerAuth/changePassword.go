@@ -81,6 +81,14 @@ func ChangeCustomerPassword(c *fiber.Ctx) error {
 		})
 	}
 
+	// Check if the user is blocked
+	if customer.IsBlocked {
+		return c.Status(fiber.StatusForbidden).JSON(customerAuth.ChangeCustomerPasswordResDto{
+			Status:  false,
+			Message: "You are blocked by the administrator",
+		})
+	}
+
 	// Validate the current password
 	err = bcrypt.CompareHashAndPassword([]byte(customer.Password), []byte(data.CurrentPassword))
 	if err != nil {

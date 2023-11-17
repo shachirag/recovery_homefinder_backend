@@ -79,6 +79,23 @@ func UpdateCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	// Decode the customer data
+	err = result.Decode(&customer)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.UpdateCustomerResDto{
+			Status:  false,
+			Message: "Failed to decode customer data: " + err.Error(),
+		})
+	}
+
+	// Check if the user is blocked
+	if customer.IsBlocked {
+		return c.Status(fiber.StatusForbidden).JSON(customerAuth.UpdateCustomerResDto{
+			Status:  false,
+			Message: "You are blocked by the administrator",
+		})
+	}
+
 	formFile, err := c.FormFile("newCustomerImage")
 	var imageURL string
 	if err != nil {

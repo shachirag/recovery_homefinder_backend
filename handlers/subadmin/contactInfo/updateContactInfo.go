@@ -10,6 +10,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
 )
 
 // @Summary Update contact info in subadmin panel
@@ -27,9 +28,10 @@ import (
 func UpdateContactInfo(c *fiber.Ctx) error {
 
 	var (
-		subadminColl = database.GetCollection("subadmin")
-		data         contactInfo.UpdateContactInfoReqDto
-		ctx          = context.Background()
+		subadminColl     = database.GetCollection("subadmin")
+		recoveryHomeColl = database.GetCollection("recoveryHomes")
+		data             contactInfo.UpdateContactInfoReqDto
+		ctx              = context.Background()
 	)
 
 	// Get the contactInfoID from the URL parameter
@@ -52,49 +54,98 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 		})
 	}
 
-	// Create the contactInfo update data to be updated in MongoDB
-	updateData := bson.M{
-		"$set": bson.M{
-			"contactInfo": bson.M{
-				"name":  data.Name,
-				"email": data.Email,
-				"phoneNumber": bson.M{
+	filter := bson.M{"_id": objId}
+
+	// Fetch the updated contactInfo from MongoDB
+	result := subadminColl.FindOne(ctx, filter)
+	if result.Err() != nil {
+		if result.Err() == mongo.ErrNoDocuments {
+			return c.Status(fiber.StatusNotFound).JSON(contactInfo.UpdateContactInfoResDto{
+				Status:  false,
+				Message: "contact info not found",
+			})
+		}
+		return c.Status(fiber.StatusInternalServerError).JSON(contactInfo.UpdateContactInfoResDto{
+			Status:  false,
+			Message: "Internal server error " + err.Error(),
+		})
+	}
+
+	// Start a session for the transaction
+	session, err := database.GetMongoClient().StartSession()
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(contactInfo.UpdateContactInfoResDto{
+			Status:  false,
+			Message: "Failed to start session",
+		})
+	}
+	defer session.EndSession(ctx)
+
+	// Define the transaction callback
+	callback := func(sessCtx mongo.SessionContext) (interface{}, error) {
+
+		var subadminEntity entity.SubadminEntity
+		err = result.Decode(&subadminEntity)
+
+		// Create the contactInfo update data to be updated in MongoDB
+		updateData := bson.M{
+			"$set": bson.M{
+				"contactInfo": bson.M{
+					"name":  data.Name,
+					"email": data.Email,
+					"phoneNumber": bson.M{
+						"dialCode": data.DialCode,
+						"number":   data.PhoneNumber,
+					},
+					"updatedAt": time.Now().UTC(),
+				},
+			},
+		}
+
+		// Execute the update operation for customers
+		updateRes, err := subadminColl.UpdateOne(sessCtx, filter, updateData)
+		if err != nil {
+			return nil, err
+		}
+
+		if updateRes.MatchedCount == 0 {
+			return nil, mongo.ErrNoDocuments
+		}
+
+		// Update subadmin data in the "recoveryHomes" collection
+		contactInfoFilter := bson.M{"createdBy.id": objId}
+		contactInfoUpdate := bson.M{
+			"$set": bson.M{
+				"createdBy.contactInfo.name":  data.Name,
+				"createdBy.contactInfo.email": data.Email,
+				"createdBy.contactInfo.phoneNumber": bson.M{
 					"dialCode": data.DialCode,
 					"number":   data.PhoneNumber,
 				},
-				"updatedAt": time.Now().UTC(),
+				"createdBy.contactInfo.updatedAt": time.Now().UTC(),
 			},
-		},
+		}
+
+		_, _ = recoveryHomeColl.UpdateMany(sessCtx, contactInfoFilter, contactInfoUpdate)
+
+		if err != nil {
+			return nil, err
+		}
+
+		return nil, nil
 	}
 
-	// Update the subadminColl document in MongoDB
-	updateRes, err := subadminColl.UpdateOne(ctx, bson.M{"_id": objId}, updateData)
+	// Execute the transaction using WithTransaction
+	_, err = session.WithTransaction(ctx, callback)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(contactInfo.UpdateContactInfoResDto{
 			Status:  false,
-			Message: "Failed to update contactInfo in MongoDB: " + err.Error(),
-		})
-	}
-
-	if updateRes.MatchedCount == 0 {
-		return c.Status(fiber.StatusNotFound).JSON(contactInfo.UpdateContactInfoResDto{
-			Status:  false,
-			Message: "contactInfo not found",
-		})
-	}
-
-	// Fetch the updated contactInfo from MongoDB
-	var subadminEntity entity.SubadminEntity
-	err = subadminColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&subadminEntity)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(contactInfo.UpdateContactInfoResDto{
-			Status:  false,
-			Message: "Failed to fetch updated contactInfo from MongoDB: " + err.Error(),
+			Message: "Failed to update contact info data: " + err.Error(),
 		})
 	}
 
 	return c.Status(fiber.StatusOK).JSON(contactInfo.UpdateContactInfoResDto{
 		Status:  true,
-		Message: "contactInfo data updated successfully",
+		Message: "contactInfo updated successfully",
 	})
 }
