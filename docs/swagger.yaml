@@ -478,6 +478,8 @@ definitions:
         type: integer
       status:
         type: boolean
+      subadminCount:
+        type: integer
     type: object
   dashboard.PhoneNumber:
     properties:
@@ -1775,7 +1777,7 @@ paths:
             $ref: '#/definitions/subadmins.GetSubadminRecoveryHomesResDto'
       summary: Get recovery homes With Pagination
       tags:
-      - recovery homes in admin pannel
+      - subadmin in admin pannel
   /admin/get-subadmin/{id}:
     get:
       consumes:
@@ -1887,6 +1889,11 @@ paths:
       - description: Authentication header
         in: header
         name: Authorization
+        required: true
+        type: string
+      - description: Search recovery homes by adminId
+        in: query
+        name: adminId
         required: true
         type: string
       produces:

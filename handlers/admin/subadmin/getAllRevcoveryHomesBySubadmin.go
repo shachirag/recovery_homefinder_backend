@@ -13,11 +13,12 @@ import (
 )
 
 // @Summary Get recovery homes With Pagination
-// @Tags recovery homes in admin pannel
+// @Tags subadmin in admin pannel
 // @Summary Get recovery homes With Pagination
 // @Accept json
 //
 //	@Param Authorization header	string true	"Authentication header"
+//
 // @Param subadminId query string true "Search recovery homes by subadminId"
 // @Param page query int false "Page no. to fetch the recovery homes (default: 1)"
 // @Param perPage query int false "Limit of recovery homes to fetch (default: 15)"

@@ -624,7 +624,7 @@
                     "application/json"
                 ],
                 "tags": [
-                    "recovery homes in admin pannel"
+                    "subadmin in admin pannel"
                 ],
                 "summary": "Get recovery homes With Pagination",
                 "parameters": [
@@ -840,6 +840,13 @@
                         "description": "Authentication header",
                         "name": "Authorization",
                         "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by adminId",
+                        "name": "adminId",
+                        "in": "query",
                         "required": true
                     }
                 ],
@@ -3574,6 +3581,9 @@
                 },
                 "status": {
                     "type": "boolean"
+                },
+                "subadminCount": {
+                    "type": "integer"
                 }
             }
         },

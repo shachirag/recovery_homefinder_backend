@@ -630,7 +630,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "recovery homes in admin pannel"
+                    "subadmin in admin pannel"
                 ],
                 "summary": "Get recovery homes With Pagination",
                 "parameters": [
@@ -846,6 +846,13 @@ const docTemplate = `{
                         "description": "Authentication header",
                         "name": "Authorization",
                         "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by adminId",
+                        "name": "adminId",
+                        "in": "query",
                         "required": true
                     }
                 ],
@@ -3580,6 +3587,9 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
+                },
+                "subadminCount": {
+                    "type": "integer"
                 }
             }
         },

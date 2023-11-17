@@ -11,6 +11,7 @@ type GetAllCounts struct {
 	Message          string         `json:"message"`
 	CustomerCount    int64          `json:"customerCount"`
 	RecoverHomeCount int64          `json:"recoverHomeCount"`
+	SubadminCount    int64          `json:"subadminCount"`
 	LatestCustomers  []CustomerData `json:"latestCustomers"`
 }
 

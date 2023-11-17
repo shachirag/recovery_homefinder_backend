@@ -7,9 +7,9 @@ import (
 	contactInfoHandlers "recovery_homefinder_backend/handlers/admin/contactInfo"
 	customersHandlers "recovery_homefinder_backend/handlers/admin/customers"
 	dashboardHandlers "recovery_homefinder_backend/handlers/admin/dashboard"
-	googleApiHandlers "recovery_homefinder_backend/handlers/googleAPIs"
 	recoveryHomesHandlers "recovery_homefinder_backend/handlers/admin/recoveryHomes"
 	subadminHandlers "recovery_homefinder_backend/handlers/admin/subadmin"
+	googleApiHandlers "recovery_homefinder_backend/handlers/googleAPIs"
 	"recovery_homefinder_backend/middlewares"
 
 	"github.com/gofiber/fiber/v2"
