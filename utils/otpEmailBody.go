@@ -68,6 +68,6 @@ func OtpEmailBodyHtml(otp string) *string {
 		</table>
 	</body>
 </html>`
-	res := fmt.Sprintf(s, os.Getenv("AWS_S3_BUCKET_URL"), otp)
+	res := fmt.Sprintf(s, os.Getenv("S3_BUCKET_URL"), otp)
 	return aws.String(res)
 }
