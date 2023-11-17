@@ -2,6 +2,7 @@ package utils
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 )
@@ -41,7 +42,7 @@ func OtpEmailBodyHtml(otp string) *string {
 								<tr>
 									<td style="padding: 40px 0px 0px;">
 										<div style="text-align: center;">
-											<div style="padding-bottom: 20px;"><img src="https://recoveryhomefinderbucket.s3.amazonaws.com/homeFinderLogo/recoveryHomefinderLogo.png" alt="recoveryHome" style="width: 100px;"></div>
+											<div style="padding-bottom: 20px;"><img src="%v/homeFinderLogo/recoveryHomefinderLogo.png" alt="recoveryHome" style="width: 100px;"></div>
 										</div>
 										<div style="padding: 20px; background-color: rgb(237, 237, 237);">
 											<div style="color: rgb(19, 17, 18); text-align: center;">
@@ -67,6 +68,6 @@ func OtpEmailBodyHtml(otp string) *string {
 		</table>
 	</body>
 </html>`
-	res := fmt.Sprintf(s, otp)
+	res := fmt.Sprintf(s, os.Getenv("AWS_S3_BUCKET_URL"), otp)
 	return aws.String(res)
 }

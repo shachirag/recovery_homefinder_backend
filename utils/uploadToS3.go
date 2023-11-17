@@ -2,6 +2,7 @@ package utils
 
 import (
 	"context"
+	"os"
 	"recovery_homefinder_backend/database"
 
 	"mime/multipart"
@@ -11,10 +12,11 @@ import (
 )
 
 func UploadToS3(fName string, file multipart.File) (string, error) {
+	s3BucketName := os.Getenv("S3_BUCKET_NAME")
 	uploader := database.GetS3Uploader()
 
 	u, err := uploader.Upload(context.Background(), &s3.PutObjectInput{
-		Bucket: aws.String("recoveryhomefinderbucket"),
+		Bucket: aws.String(s3BucketName),
 		Key:    aws.String(fName),
 		Body:   file,
 		ACL:    "public-read",
