@@ -27,13 +27,14 @@ var ctx = context.Background()
 // @Param admin body adminAuth.LoginAdminReqDto true "send 6 digit otp for Login Admin"
 // @Produce json
 // @Success 200 {object} adminAuth.LoginAdminResDto
-// @Router /admin/login [post]
+// @Router /admin-subadmin/login [post]
 func LoginAdmin(c *fiber.Ctx) error {
 	var (
-		adminColl = database.GetCollection("admin")
-		otpColl   = database.GetCollection("otp")
-		data      adminAuth.LoginAdminReqDto
-		admin     entity.AdminEntity
+		adminColl    = database.GetCollection("admin")
+		subadminColl = database.GetCollection("subadmin")
+		otpColl      = database.GetCollection("otp")
+		data         adminAuth.LoginAdminReqDto
+		admin        entity.AdminEntity
 	)
 
 	// Parsing the request body
@@ -45,22 +46,27 @@ func LoginAdmin(c *fiber.Ctx) error {
 		})
 	}
 
-	// Find the user with email address from client
+	// Find the user with email address in admin collection
 	err = adminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&admin)
 	if err != nil {
-		// Check if there is no documents found error
-		if err == mongo.ErrNoDocuments {
-			return c.Status(404).JSON(adminAuth.LoginAdminResDto{
+		// If not found in admin collection, check subadmin collection
+		err = subadminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&admin)
+		if err != nil {
+			// Check if there is no documents found error in both collections
+			if err == mongo.ErrNoDocuments {
+				return c.Status(404).JSON(adminAuth.LoginAdminResDto{
+					Status:  false,
+					Message: "No data found",
+				})
+			}
+
+			return c.Status(500).JSON(adminAuth.LoginAdminResDto{
 				Status:  false,
-				Message: "Invalid credentials",
+				Message: "Internal server error while getting the admin/subadmin: " + err.Error(),
 			})
 		}
-
-		return c.Status(500).JSON(adminAuth.LoginAdminResDto{
-			Status:  false,
-			Message: "Internal server error, while getting the admin: " + err.Error(),
-		})
 	}
+
 	// Checking if passwords match
 	err = bcrypt.CompareHashAndPassword([]byte(admin.Password), []byte(strings.TrimSpace(data.Password)))
 	if err != nil {
@@ -85,7 +91,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.CustomerForgotPasswordResDto{
 			Status:  false,
-			Message: "failed to store OTP in the database: " + err.Error(),
+			Message: "Failed to store OTP in the database: " + err.Error(),
 		})
 	}
 
@@ -94,12 +100,12 @@ func LoginAdmin(c *fiber.Ctx) error {
 	if err != nil {
 		return c.Status(500).JSON(adminAuth.LoginAdminResDto{
 			Status:  false,
-			Message: "Internal server error, while sending OTP via email: " + err.Error(),
+			Message: "Internal server error while sending OTP via email: " + err.Error(),
 		})
 	}
 
 	return c.Status(200).JSON(adminAuth.LoginAdminResDto{
 		Status:  true,
-		Message: "Successfully send 6 digit otp.",
+		Message: "Successfully sent 6-digit OTP.",
 	})
 }

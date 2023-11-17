@@ -26,11 +26,11 @@ func SubadminSetupsRoutes(app *fiber.App) {
 	subadmin := app.Group("/subadmin")
 
 	//Authorization
-	subadmin.Post("/login", subadminAuth.LoginAdmin)
-	subadmin.Post("/verify-otp-for-login", subadminAuth.VerifyOtpForLogin)
-	subadmin.Post("/forgot-password", subadminAuth.ForgotPassword)
-	subadmin.Post("/verify-otp", subadminAuth.VerifyOtp)
-	subadmin.Put("/reset-password", subadminAuth.ResetPasswordAfterOtp)
+	// subadmin.Post("/login", subadminAuth.LoginAdmin)
+	// subadmin.Post("/verify-otp-for-login", subadminAuth.VerifyOtpForLogin)
+	// subadmin.Post("/forgot-password", subadminAuth.ForgotPassword)
+	// subadmin.Post("/verify-otp", subadminAuth.VerifyOtp)
+	// subadmin.Put("/reset-password", subadminAuth.ResetPasswordAfterOtp)
 	subadmin.Get("/get-subadmin-data/:id", subadminAuth.FetchSubadminById)
 	subadmin.Put("/update-subadmin-data/:id", jwt, subadminAuth.UpdateSubadmin)
 	subadmin.Put("/change-password/:id", jwt, subadminAuth.ChangeSubadminPassword)

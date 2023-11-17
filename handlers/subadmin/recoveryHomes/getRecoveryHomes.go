@@ -19,7 +19,7 @@ import (
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
-// @Param subadminId query string false "subadminId to fetch the recovery homes"
+// @Param createdById query string false "subadminId to fetch the recovery homes"
 // @Param page query int false "Page no. to fetch the recovery homes (default: 1)"
 // @Param perPage query int false "Limit of recovery homes to fetch (default: 15)"
 // @Param guestHouseName query string false "Search recovery homes by guestHouseName"
@@ -30,7 +30,7 @@ func GetRecoveryHomes(c *fiber.Ctx) error {
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	perPage, _ := strconv.Atoi(c.Query("perPage", "15"))
 	guestHouseName := c.Query("guestHouseName", "")
-	subadminId := c.Query("subadminId", "")
+	subadminId := c.Query("createdById", "")
 
 	if subadminId == "" {
 		return c.Status(fiber.StatusBadRequest).JSON(homeHandler.GetRecoveryHomesResDto{

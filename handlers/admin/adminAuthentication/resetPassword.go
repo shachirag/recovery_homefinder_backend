@@ -18,12 +18,11 @@ import (
 // @Param admin body adminAuth.ResetPasswordAfterOtpReqDto true "Reset customer password"
 // @Produce json
 // @Success 200 {object} adminAuth.ResetPasswordAfterOtpResDto
-// @Router /admin/reset-password [put]
+// @Router /admin-subadmin/reset-password [put]
 func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 	var (
-		adminColl = database.GetCollection("admin")
-		data      adminAuth.ResetPasswordAfterOtpReqDto
-		admin     entity.AdminEntity
+		data  adminAuth.ResetPasswordAfterOtpReqDto
+		admin entity.AdminEntity
 	)
 
 	// Parsing the request body
@@ -35,23 +34,44 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 		})
 	}
 
-	// Find the admin with email address from client
-	err = adminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&admin)
-	if err != nil {
-		// Check if there is no documents found error
-		if err == mongo.ErrNoDocuments {
-			return c.Status(404).JSON(adminAuth.ResetPasswordAfterOtpResDto{
-				Status:  false,
-				Message: "No admin found",
-			})
-		}
+	// Get admin and subadmin collections
+	adminColl := database.GetCollection("admin")
+	subadminColl := database.GetCollection("subadmin")
 
+	// Search for email in admin collection
+	err = adminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&admin)
+	if err == nil {
+		// Email found in admin collection, update password
+		return updatePassword(c, adminColl, admin, data)
+	} else if err != mongo.ErrNoDocuments {
+		// Error occurred while searching in admin collection
 		return c.Status(500).JSON(adminAuth.ResetPasswordAfterOtpResDto{
 			Status:  false,
 			Message: "Internal server error, while getting the admin: " + err.Error(),
 		})
 	}
 
+	// Search for email in subadmin collection
+	err = subadminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&admin)
+	if err == nil {
+		// Email found in subadmin collection, update password
+		return updatePassword(c, subadminColl, admin, data)
+	} else if err != mongo.ErrNoDocuments {
+		// Error occurred while searching in subadmin collection
+		return c.Status(500).JSON(adminAuth.ResetPasswordAfterOtpResDto{
+			Status:  false,
+			Message: "Internal server error, while getting the subadmin: " + err.Error(),
+		})
+	}
+
+	// Email not found in both collections
+	return c.Status(404).JSON(adminAuth.ResetPasswordAfterOtpResDto{
+		Status:  false,
+		Message: "No admin or subadmin found with the provided email",
+	})
+}
+
+func updatePassword(c *fiber.Ctx, collection *mongo.Collection, admin entity.AdminEntity, data adminAuth.ResetPasswordAfterOtpReqDto) error {
 	// Hash the new password
 	hashedPassword, err := utils.HashPassword(data.NewPassword)
 	if err != nil {
@@ -61,8 +81,8 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 		})
 	}
 
-	// Update the customer password in the database
-	_, err = adminColl.UpdateOne(ctx, bson.M{"_id": admin.Id}, bson.M{"$set": bson.M{"password": hashedPassword}})
+	// Update the password in the database
+	_, err = collection.UpdateOne(ctx, bson.M{"_id": admin.Id}, bson.M{"$set": bson.M{"password": hashedPassword}})
 	if err != nil {
 		return c.Status(500).JSON(adminAuth.ResetPasswordAfterOtpResDto{
 			Status:  false,

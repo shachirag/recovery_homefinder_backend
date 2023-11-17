@@ -57,6 +57,8 @@ definitions:
         type: string
       name:
         type: string
+      role:
+        type: string
       updatedAt:
         type: string
     type: object
@@ -1075,21 +1077,6 @@ definitions:
       status:
         type: boolean
     type: object
-  subadminAuthorization.GetSubAdminRes:
-    properties:
-      createdAt:
-        type: string
-      email:
-        type: string
-      id:
-        type: string
-      image:
-        type: string
-      name:
-        type: string
-      updatedAt:
-        type: string
-    type: object
   subadminAuthorization.GetSubadminResDto:
     properties:
       data:
@@ -1107,52 +1094,6 @@ definitions:
         type: string
     type: object
   subadminAuthorization.LoginSubadminResDto:
-    properties:
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
-  subadminAuthorization.LoginVerifyOtpReqDto:
-    properties:
-      email:
-        type: string
-      otp:
-        type: string
-    type: object
-  subadminAuthorization.LoginVerifyOtpResDto:
-    properties:
-      data:
-        $ref: '#/definitions/subadminAuthorization.GetSubAdminRes'
-      message:
-        type: string
-      status:
-        type: boolean
-      token:
-        type: string
-    type: object
-  subadminAuthorization.ResetPasswordAfterOtpReqDto:
-    properties:
-      confirmPassword:
-        type: string
-      email:
-        type: string
-      password:
-        type: string
-    type: object
-  subadminAuthorization.ResetPasswordAfterOtpResDto:
-    properties:
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
-  subadminAuthorization.SubadminForgotPassword:
-    properties:
-      email:
-        type: string
-    type: object
-  subadminAuthorization.SubadminForgotPasswordResDto:
     properties:
       message:
         type: string
@@ -1177,20 +1118,6 @@ definitions:
         type: string
     type: object
   subadminAuthorization.UpdateSubadminResDto:
-    properties:
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
-  subadminAuthorization.VerifyOtpRequest:
-    properties:
-      email:
-        type: string
-      otp:
-        type: string
-    type: object
-  subadminAuthorization.VerifyOtpResponse:
     properties:
       message:
         type: string
@@ -1353,6 +1280,116 @@ info:
   title: Recovery Homefinder
   version: 0.0.1
 paths:
+  /admin-subadmin/forgot-password:
+    post:
+      consumes:
+      - application/json
+      description: Send 6 digit OTP to email
+      parameters:
+      - description: Send 6 digit OTP to email
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.AdminForgotPassword'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.AdminForgotPasswordResDto'
+      summary: Forgot admin Password
+      tags:
+      - admin authorization
+  /admin-subadmin/login:
+    post:
+      consumes:
+      - application/json
+      description: send 6 digit otp for Login Admin
+      parameters:
+      - description: send 6 digit otp for Login Admin
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.LoginAdminReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.LoginAdminResDto'
+      summary: send 6 digit otp for Login Admin
+      tags:
+      - admin authorization
+  /admin-subadmin/reset-password:
+    put:
+      consumes:
+      - application/json
+      description: Reset customer password after OTP verification
+      parameters:
+      - description: Reset customer password
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.ResetPasswordAfterOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.ResetPasswordAfterOtpResDto'
+      summary: Reset Customer Password
+      tags:
+      - admin authorization
+  /admin-subadmin/verify-otp:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 6 digit OTP
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.VerifyOtpRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.VerifyOtpResponse'
+      summary: Verify admin OTP
+      tags:
+      - admin authorization
+  /admin-subadmin/verify-otp-for-login:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 6 digit OTP and then login
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.LoginVerifyOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.LoginVerifyOtpResDto'
+      summary: Verify OTP for login
+      tags:
+      - admin authorization
   /admin/add-recovery-home:
     post:
       consumes:
@@ -1534,28 +1571,6 @@ paths:
       summary: delete recovery home
       tags:
       - recovery homes in admin pannel
-  /admin/forgot-password:
-    post:
-      consumes:
-      - application/json
-      description: Send 6 digit OTP to email
-      parameters:
-      - description: Send 6 digit OTP to email
-        in: body
-        name: admin
-        required: true
-        schema:
-          $ref: '#/definitions/adminAuth.AdminForgotPassword'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/adminAuth.AdminForgotPasswordResDto'
-      summary: Forgot admin Password
-      tags:
-      - admin authorization
   /admin/get-admin-data/{id}:
     get:
       consumes:
@@ -1836,50 +1851,6 @@ paths:
       summary: Get subadmins With Pagination
       tags:
       - subadmin in admin pannel
-  /admin/login:
-    post:
-      consumes:
-      - application/json
-      description: send 6 digit otp for Login Admin
-      parameters:
-      - description: send 6 digit otp for Login Admin
-        in: body
-        name: admin
-        required: true
-        schema:
-          $ref: '#/definitions/adminAuth.LoginAdminReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/adminAuth.LoginAdminResDto'
-      summary: send 6 digit otp for Login Admin
-      tags:
-      - admin authorization
-  /admin/reset-password:
-    put:
-      consumes:
-      - application/json
-      description: Reset customer password after OTP verification
-      parameters:
-      - description: Reset customer password
-        in: body
-        name: admin
-        required: true
-        schema:
-          $ref: '#/definitions/adminAuth.ResetPasswordAfterOtpReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/adminAuth.ResetPasswordAfterOtpResDto'
-      summary: Reset Customer Password
-      tags:
-      - admin authorization
   /admin/total-counts:
     get:
       consumes:
@@ -2127,50 +2098,6 @@ paths:
       summary: Update User Blocked Status
       tags:
       - customers in admin pannel
-  /admin/verify-otp:
-    post:
-      consumes:
-      - application/json
-      description: Verify the entered 6 digit OTP
-      parameters:
-      - description: Verify 6 digit OTP
-        in: body
-        name: admin
-        required: true
-        schema:
-          $ref: '#/definitions/adminAuth.VerifyOtpRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/adminAuth.VerifyOtpResponse'
-      summary: Verify admin OTP
-      tags:
-      - admin authorization
-  /admin/verify-otp-for-login:
-    post:
-      consumes:
-      - application/json
-      description: Verify the entered 6 digit OTP
-      parameters:
-      - description: Verify 6 digit OTP and then login
-        in: body
-        name: admin
-        required: true
-        schema:
-          $ref: '#/definitions/adminAuth.LoginVerifyOtpReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/adminAuth.LoginVerifyOtpResDto'
-      summary: Verify OTP for login
-      tags:
-      - admin authorization
   /customer/change-password/{id}:
     put:
       consumes:
@@ -2773,28 +2700,6 @@ paths:
       summary: delete recovery home
       tags:
       - recovery homes in subadmin pannel
-  /subadmin/forgot-password:
-    post:
-      consumes:
-      - application/json
-      description: Send 6 digit OTP to email
-      parameters:
-      - description: Send 6 digit OTP to email
-        in: body
-        name: subadmin
-        required: true
-        schema:
-          $ref: '#/definitions/subadminAuthorization.SubadminForgotPassword'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/subadminAuthorization.SubadminForgotPasswordResDto'
-      summary: Forgot subadmin Password
-      tags:
-      - subadmin authorization
   /subadmin/get-contact-info/{id}:
     get:
       consumes:
@@ -2880,7 +2785,7 @@ paths:
         type: string
       - description: subadminId to fetch the recovery homes
         in: query
-        name: subadminId
+        name: createdById
         type: string
       - description: 'Page no. to fetch the recovery homes (default: 1)'
         in: query
@@ -2950,28 +2855,6 @@ paths:
           schema:
             $ref: '#/definitions/subadminAuthorization.LoginSubadminResDto'
       summary: send 6 digit otp for Login SubAdmin
-      tags:
-      - subadmin authorization
-  /subadmin/reset-password:
-    put:
-      consumes:
-      - application/json
-      description: Reset customer password after OTP verification
-      parameters:
-      - description: Reset customer password
-        in: body
-        name: subadmin
-        required: true
-        schema:
-          $ref: '#/definitions/subadminAuthorization.ResetPasswordAfterOtpReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/subadminAuthorization.ResetPasswordAfterOtpResDto'
-      summary: Reset Customer Password
       tags:
       - subadmin authorization
   /subadmin/total-counts:
@@ -3153,50 +3036,6 @@ paths:
           schema:
             $ref: '#/definitions/subadminAuthorization.UpdateSubadminResDto'
       summary: Update Subadmin
-      tags:
-      - subadmin authorization
-  /subadmin/verify-otp-for-login:
-    post:
-      consumes:
-      - application/json
-      description: Verify the entered 6 digit OTP
-      parameters:
-      - description: Verify 6 digit OTP and then login
-        in: body
-        name: subadmin
-        required: true
-        schema:
-          $ref: '#/definitions/subadminAuthorization.LoginVerifyOtpReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/subadminAuthorization.LoginVerifyOtpResDto'
-      summary: Verify OTP for login
-      tags:
-      - subadmin authorization
-  /subdmin/verify-otp:
-    post:
-      consumes:
-      - application/json
-      description: Verify the entered 6 digit OTP
-      parameters:
-      - description: Verify 6 digit OTP
-        in: body
-        name: subadmin
-        required: true
-        schema:
-          $ref: '#/definitions/subadminAuthorization.VerifyOtpRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/subadminAuthorization.VerifyOtpResponse'
-      summary: Verify subadmin OTP
       tags:
       - subadmin authorization
 swagger: "2.0"

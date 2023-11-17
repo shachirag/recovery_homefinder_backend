@@ -20,6 +20,176 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/admin-subadmin/forgot-password": {
+            "post": {
+                "description": "Send 6 digit OTP to email",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Forgot admin Password",
+                "parameters": [
+                    {
+                        "description": "Send 6 digit OTP to email",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.AdminForgotPassword"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.AdminForgotPasswordResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin-subadmin/login": {
+            "post": {
+                "description": "send 6 digit otp for Login Admin",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "send 6 digit otp for Login Admin",
+                "parameters": [
+                    {
+                        "description": "send 6 digit otp for Login Admin",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginAdminReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginAdminResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin-subadmin/reset-password": {
+            "put": {
+                "description": "Reset customer password after OTP verification",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Reset Customer Password",
+                "parameters": [
+                    {
+                        "description": "Reset customer password",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.ResetPasswordAfterOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.ResetPasswordAfterOtpResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin-subadmin/verify-otp": {
+            "post": {
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Verify admin OTP",
+                "parameters": [
+                    {
+                        "description": "Verify 6 digit OTP",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.VerifyOtpRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.VerifyOtpResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin-subadmin/verify-otp-for-login": {
+            "post": {
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Verify OTP for login",
+                "parameters": [
+                    {
+                        "description": "Verify 6 digit OTP and then login",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginVerifyOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.LoginVerifyOtpResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/admin/add-recovery-home": {
             "post": {
                 "description": "Add Recovery Homes",
@@ -299,40 +469,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/recoveryHomes.DeletedRecoveryHomeResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/admin/forgot-password": {
-            "post": {
-                "description": "Send 6 digit OTP to email",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin authorization"
-                ],
-                "summary": "Forgot admin Password",
-                "parameters": [
-                    {
-                        "description": "Send 6 digit OTP to email",
-                        "name": "admin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.AdminForgotPassword"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.AdminForgotPasswordResDto"
                         }
                     }
                 }
@@ -759,74 +895,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/admin/login": {
-            "post": {
-                "description": "send 6 digit otp for Login Admin",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin authorization"
-                ],
-                "summary": "send 6 digit otp for Login Admin",
-                "parameters": [
-                    {
-                        "description": "send 6 digit otp for Login Admin",
-                        "name": "admin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.LoginAdminReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.LoginAdminResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/admin/reset-password": {
-            "put": {
-                "description": "Reset customer password after OTP verification",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin authorization"
-                ],
-                "summary": "Reset Customer Password",
-                "parameters": [
-                    {
-                        "description": "Reset customer password",
-                        "name": "admin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.ResetPasswordAfterOtpReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.ResetPasswordAfterOtpResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/admin/total-counts": {
             "get": {
                 "description": "Count the number of documents in various collections",
@@ -1203,74 +1271,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customers.UpdateUserStatusResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/admin/verify-otp": {
-            "post": {
-                "description": "Verify the entered 6 digit OTP",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin authorization"
-                ],
-                "summary": "Verify admin OTP",
-                "parameters": [
-                    {
-                        "description": "Verify 6 digit OTP",
-                        "name": "admin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.VerifyOtpRequest"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.VerifyOtpResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/admin/verify-otp-for-login": {
-            "post": {
-                "description": "Verify the entered 6 digit OTP",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin authorization"
-                ],
-                "summary": "Verify OTP for login",
-                "parameters": [
-                    {
-                        "description": "Verify 6 digit OTP and then login",
-                        "name": "admin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.LoginVerifyOtpReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.LoginVerifyOtpResDto"
                         }
                     }
                 }
@@ -2191,40 +2191,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/subadmin/forgot-password": {
-            "post": {
-                "description": "Send 6 digit OTP to email",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "subadmin authorization"
-                ],
-                "summary": "Forgot subadmin Password",
-                "parameters": [
-                    {
-                        "description": "Send 6 digit OTP to email",
-                        "name": "subadmin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.SubadminForgotPassword"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.SubadminForgotPasswordResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/subadmin/get-contact-info/{id}": {
             "get": {
                 "description": "Fetch contactInfo By ID",
@@ -2355,7 +2321,7 @@ const docTemplate = `{
                     {
                         "type": "string",
                         "description": "subadminId to fetch the recovery homes",
-                        "name": "subadminId",
+                        "name": "createdById",
                         "in": "query"
                     },
                     {
@@ -2455,40 +2421,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/subadminAuthorization.LoginSubadminResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/subadmin/reset-password": {
-            "put": {
-                "description": "Reset customer password after OTP verification",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "subadmin authorization"
-                ],
-                "summary": "Reset Customer Password",
-                "parameters": [
-                    {
-                        "description": "Reset customer password",
-                        "name": "subadmin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.ResetPasswordAfterOtpReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.ResetPasswordAfterOtpResDto"
                         }
                     }
                 }
@@ -2776,74 +2708,6 @@ const docTemplate = `{
                     }
                 }
             }
-        },
-        "/subadmin/verify-otp-for-login": {
-            "post": {
-                "description": "Verify the entered 6 digit OTP",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "subadmin authorization"
-                ],
-                "summary": "Verify OTP for login",
-                "parameters": [
-                    {
-                        "description": "Verify 6 digit OTP and then login",
-                        "name": "subadmin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.LoginVerifyOtpReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.LoginVerifyOtpResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/subdmin/verify-otp": {
-            "post": {
-                "description": "Verify the entered 6 digit OTP",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "subadmin authorization"
-                ],
-                "summary": "Verify subadmin OTP",
-                "parameters": [
-                    {
-                        "description": "Verify 6 digit OTP",
-                        "name": "subadmin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.VerifyOtpRequest"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.VerifyOtpResponse"
-                        }
-                    }
-                }
-            }
         }
     },
     "definitions": {
@@ -2933,6 +2797,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "name": {
+                    "type": "string"
+                },
+                "role": {
                     "type": "string"
                 },
                 "updatedAt": {
@@ -4505,29 +4372,6 @@ const docTemplate = `{
                 }
             }
         },
-        "subadminAuthorization.GetSubAdminRes": {
-            "type": "object",
-            "properties": {
-                "createdAt": {
-                    "type": "string"
-                },
-                "email": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "image": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "updatedAt": {
-                    "type": "string"
-                }
-            }
-        },
         "subadminAuthorization.GetSubadminResDto": {
             "type": "object",
             "properties": {
@@ -4554,78 +4398,6 @@ const docTemplate = `{
             }
         },
         "subadminAuthorization.LoginSubadminResDto": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "subadminAuthorization.LoginVerifyOtpReqDto": {
-            "type": "object",
-            "properties": {
-                "email": {
-                    "type": "string"
-                },
-                "otp": {
-                    "type": "string"
-                }
-            }
-        },
-        "subadminAuthorization.LoginVerifyOtpResDto": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "$ref": "#/definitions/subadminAuthorization.GetSubAdminRes"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                },
-                "token": {
-                    "type": "string"
-                }
-            }
-        },
-        "subadminAuthorization.ResetPasswordAfterOtpReqDto": {
-            "type": "object",
-            "properties": {
-                "confirmPassword": {
-                    "type": "string"
-                },
-                "email": {
-                    "type": "string"
-                },
-                "password": {
-                    "type": "string"
-                }
-            }
-        },
-        "subadminAuthorization.ResetPasswordAfterOtpResDto": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "subadminAuthorization.SubadminForgotPassword": {
-            "type": "object",
-            "properties": {
-                "email": {
-                    "type": "string"
-                }
-            }
-        },
-        "subadminAuthorization.SubadminForgotPasswordResDto": {
             "type": "object",
             "properties": {
                 "message": {
@@ -4663,28 +4435,6 @@ const docTemplate = `{
             }
         },
         "subadminAuthorization.UpdateSubadminResDto": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "subadminAuthorization.VerifyOtpRequest": {
-            "type": "object",
-            "properties": {
-                "email": {
-                    "type": "string"
-                },
-                "otp": {
-                    "type": "string"
-                }
-            }
-        },
-        "subadminAuthorization.VerifyOtpResponse": {
             "type": "object",
             "properties": {
                 "message": {

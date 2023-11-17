@@ -18,7 +18,7 @@ import (
 // @Param admin body adminAuth.VerifyOtpRequest true "Verify 6 digit OTP"
 // @Produce json
 // @Success 200 {object} adminAuth.VerifyOtpResponse
-// @Router /admin/verify-otp [post]
+// @Router /admin-subadmin/verify-otp [post]
 func VerifyOtp(c *fiber.Ctx) error {
 	var (
 		otpColl = database.GetCollection("otp")
