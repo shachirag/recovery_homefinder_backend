@@ -474,45 +474,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/admin/get-admin-data/{id}": {
-            "get": {
-                "description": "Fetch Admin By ID",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin authorization"
-                ],
-                "summary": "Fetch Admin By ID",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "Admin ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.GetAdminResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/admin/get-contact-info/{id}": {
             "get": {
                 "description": "Fetch contactInfo By ID",
@@ -635,6 +596,45 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customers.GetCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/get-info/{id}": {
+            "get": {
+                "description": "Fetch Admin By ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Fetch Admin By ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Admin ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.GetAdminResDto"
                         }
                     }
                 }
@@ -934,7 +934,55 @@ const docTemplate = `{
                 }
             }
         },
-        "/admin/update-admin-data/{id}": {
+        "/admin/update-contact-info/{id}": {
+            "put": {
+                "description": "Update contact info in admin panel",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "contactInfo in admin pannel"
+                ],
+                "summary": "Update contact info in admin panel",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "contact info ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update details of contact info",
+                        "name": "contactInfo",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/contactInfos.UpdateContactInfoReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/contactInfos.UpdateContactInfoResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/update-info/{id}": {
             "put": {
                 "description": "Update Admin",
                 "consumes": [
@@ -994,54 +1042,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/adminAuth.UpdateAdminResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/admin/update-contact-info/{id}": {
-            "put": {
-                "description": "Update contact info in admin panel",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "contactInfo in admin pannel"
-                ],
-                "summary": "Update contact info in admin panel",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "contact info ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    },
-                    {
-                        "description": "Update details of contact info",
-                        "name": "contactInfo",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/contactInfos.UpdateContactInfoReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/contactInfos.UpdateContactInfoResDto"
                         }
                     }
                 }
@@ -1755,6 +1755,71 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/social-login": {
+            "post": {
+                "description": "Social Login customer",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Social Login customer",
+                "parameters": [
+                    {
+                        "description": "login customer",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.SocialLoginCustomerReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.SocialLoginCustomerResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/social-signup": {
+            "post": {
+                "description": "Social SignupCustomer",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Social Signup customer",
+                "parameters": [
+                    {
+                        "description": "send 6 digit otp to email for signup",
+                        "name": "signup",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.SocialCustomerReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.SocialCustomerResponseDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/update-customer-data/{id}": {
             "put": {
                 "description": "Update customer",
@@ -1888,6 +1953,40 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.SignupVerifyOtpResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/verify-otp-for-social-signup": {
+            "post": {
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "Verify OTP for social signup",
+                "parameters": [
+                    {
+                        "description": "Verify 6 digit OTP and insert data into database",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.SocialSignupVerifyOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customerAuth.SocialSignupVerifyOtpResDto"
                         }
                     }
                 }
@@ -2230,6 +2329,83 @@ const docTemplate = `{
                 }
             }
         },
+        "/subadmin/get-counts": {
+            "get": {
+                "description": "Count the number of documents in various collections",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "dashboard in subadmin pannel"
+                ],
+                "summary": "Count All",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "subadminId to fetch the recovery homes",
+                        "name": "subadminId",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dashboardHandler.GetAllCounts"
+                        }
+                    }
+                }
+            }
+        },
+        "/subadmin/get-info/{id}": {
+            "get": {
+                "description": "Fetch subadmin By ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "subadmin authorization"
+                ],
+                "summary": "Fetch subadmin By ID",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "subadmin ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/subadminAuthorization.GetSubadminResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/subadmin/get-misc-data": {
             "get": {
                 "description": "Fetch All levels, genders, transportationOptions, typesOfStructure, paymentTypes, addionalDetails",
@@ -2353,45 +2529,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/subadmin/get-subadmin-data/{id}": {
-            "get": {
-                "description": "Fetch subadmin By ID",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "subadmin authorization"
-                ],
-                "summary": "Fetch subadmin By ID",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "subadmin ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.GetSubadminResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/subadmin/login": {
             "post": {
                 "description": "send 6 digit otp for Login SubAdmin",
@@ -2421,44 +2558,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/subadminAuthorization.LoginSubadminResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/subadmin/total-counts": {
-            "get": {
-                "description": "Count the number of documents in various collections",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "dashboard in subadmin pannel"
-                ],
-                "summary": "Count All",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "subadminId to fetch the recovery homes",
-                        "name": "subadminId",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/dashboardHandler.GetAllCounts"
                         }
                     }
                 }
@@ -2507,6 +2606,66 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/contactInfos.UpdateContactInfoResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/subadmin/update-info/{id}": {
+            "put": {
+                "description": "Update Subadmin",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "subadmin authorization"
+                ],
+                "summary": "Update Subadmin",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Subadmin ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "email",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "image",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "name",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "subadmin profile image",
+                        "name": "newSubadminImage",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/subadminAuthorization.UpdateSubadminResDto"
                         }
                     }
                 }
@@ -2644,66 +2803,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/homeHandler.UpdateRecoveryHomesResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/subadmin/update-subadmin-data/{id}": {
-            "put": {
-                "description": "Update Subadmin",
-                "consumes": [
-                    "multipart/form-data"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "subadmin authorization"
-                ],
-                "summary": "Update Subadmin",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "Subadmin ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "name": "email",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "image",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "name",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "file",
-                        "description": "subadmin profile image",
-                        "name": "newSubadminImage",
-                        "in": "formData"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.UpdateSubadminResDto"
                         }
                     }
                 }
@@ -3225,6 +3324,81 @@ const docTemplate = `{
             }
         },
         "customerAuth.SignupVerifyOtpResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/customerAuth.CustomerResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.SocialCustomerReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.SocialCustomerResponseDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "customerAuth.SocialLoginCustomerReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.SocialLoginCustomerResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/customerAuth.CustomerResDto"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                },
+                "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.SocialSignupVerifyOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "otp": {
+                    "type": "string"
+                }
+            }
+        },
+        "customerAuth.SocialSignupVerifyOtpResDto": {
             "type": "object",
             "properties": {
                 "data": {
@@ -4100,6 +4274,14 @@ const docTemplate = `{
                 }
             }
         },
+        "recoveryHomes.CreatedBy": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "recoveryHomes.DeletedRecoveryHomeResDto": {
             "type": "object",
             "properties": {
@@ -4229,6 +4411,9 @@ const docTemplate = `{
             "properties": {
                 "bedsAvailable": {
                     "type": "integer"
+                },
+                "createdBy": {
+                    "$ref": "#/definitions/recoveryHomes.CreatedBy"
                 },
                 "firstImage": {
                     "type": "string"

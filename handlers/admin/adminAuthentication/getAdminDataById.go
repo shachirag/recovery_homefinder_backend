@@ -21,7 +21,7 @@ import (
 // @Param id path string true "Admin ID"
 // @Produce json
 // @Success 200 {object} adminAuth.GetAdminResDto
-// @Router /admin/get-admin-data/{id} [get]
+// @Router /admin/get-info/{id} [get]
 func FetchAdminById(c *fiber.Ctx) error {
 	// Get the admin ID from the URL parameter
 	adminId := c.Params("id")

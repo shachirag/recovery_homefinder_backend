@@ -9,7 +9,7 @@ import (
 type GetContactInfosResDto struct {
 	Status      bool           `json:"status"`
 	Message     string         `json:"message"`
-	ContactInfo ContactInfoRes `json:"data"`
+	ContactInfo *ContactInfoRes `json:"data"`
 }
 
 type ContactInfoRes struct {

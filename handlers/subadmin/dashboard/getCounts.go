@@ -24,7 +24,7 @@ var ctx = context.Background()
 // @Param subadminId query string false "subadminId to fetch the recovery homes"
 // @Produce json
 // @Success 200 {object} dashboardHandler.GetAllCounts
-// @Router /subadmin/total-counts [get]
+// @Router /subadmin/get-counts [get]
 func CountAll(c *fiber.Ctx) error {
 
 	var (

@@ -56,6 +56,13 @@ func FetchContactInfoById(c *fiber.Ctx) error {
 		})
 	}
 
+	if subadminEntity.IsBlocked {
+		return c.Status(fiber.StatusUnauthorized).JSON(contactInfo.GetContactInfosResDto{
+			Status:  false,
+			Message: "You are blocked by administrator",
+		})
+	}
+
 	// Convert contactInfo to the response model (contactInfoRes)
 	contactInfoRes := contactInfo.ContactInfoRes{
 		Id:          subadminEntity.Id,
@@ -68,6 +75,6 @@ func FetchContactInfoById(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(contactInfo.GetContactInfosResDto{
 		Status:      true,
 		Message:     "contactInfo data retrieved successfully",
-		ContactInfo: contactInfoRes,
+		ContactInfo: &contactInfoRes,
 	})
 }

@@ -26,10 +26,11 @@ import (
 // @Param newSubadminImage formData file false "subadmin profile image"
 // @Produce json
 // @Success 200 {object} subadminAuthorization.UpdateSubadminResDto
-// @Router /subadmin/update-subadmin-data/{id} [put]
+// @Router /subadmin/update-info/{id} [put]
 func UpdateSubadmin(c *fiber.Ctx) error {
 	var (
 		subadminColl = database.GetCollection("subadmin")
+		subadmin     entity.SubadminEntity
 		data         subadminAuthorization.UpdateSubadminReqDto
 	)
 
@@ -73,6 +74,23 @@ func UpdateSubadmin(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).JSON(subadminAuthorization.UpdateSubadminResDto{
 			Status:  false,
 			Message: "internal server error " + err.Error(),
+		})
+	}
+
+	// Decode the customer data
+	err = result.Decode(&subadmin)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(subadminAuthorization.UpdateSubadminResDto{
+			Status:  false,
+			Message: "Failed to decode customer data: " + err.Error(),
+		})
+	}
+
+	// Check if the user is blocked
+	if subadmin.IsBlocked {
+		return c.Status(fiber.StatusForbidden).JSON(subadminAuthorization.UpdateSubadminResDto{
+			Status:  false,
+			Message: "You are blocked by the administrator",
 		})
 	}
 

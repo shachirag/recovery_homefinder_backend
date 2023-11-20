@@ -1,0 +1,111 @@
+package customerAuthentication
+
+import (
+	"os"
+	"recovery_homefinder_backend/database"
+	"recovery_homefinder_backend/dto/customer/customerAuth"
+	"recovery_homefinder_backend/entity"
+	"time"
+
+	jtoken "github.com/golang-jwt/jwt/v4"
+
+	"github.com/gofiber/fiber/v2"
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/mongo"
+)
+
+// @Summary Social Login customer
+// @Description Social Login customer
+// @Tags customer authorization
+// @Accept application/json
+// @Param customer body customerAuth.SocialLoginCustomerReqDto true "login customer"
+// @Produce json
+// @Success 200 {object} customerAuth.SocialLoginCustomerResDto
+// @Router /customer/social-login [post]
+func SocialLoginCustomer(c *fiber.Ctx) error {
+
+	var (
+		customerColl = database.GetCollection("customers")
+		data         customerAuth.SocialLoginCustomerReqDto
+		customer     entity.CustomerEntity
+	)
+
+	// Parsing the request body
+	err := c.BodyParser(&data)
+	if err != nil {
+		return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+
+	// Find the user with email address from client
+	err = customerColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&customer)
+	if err != nil {
+		// Check if there is no documents found error
+		if err == mongo.ErrNoDocuments {
+			return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
+				Status:  false,
+				Message: "email not found",
+			})
+		}
+
+		return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
+			Status:  false,
+			Message: "Internal server error, while getting the user: " + err.Error(),
+		})
+	}
+
+	// Check if the customer is nil
+	if &customer == nil {
+		return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
+			Status:  false,
+			Message: "Customer not found",
+		})
+	}
+
+	// Ensure customer is not nil before accessing IsBlocked
+	if customer.IsBlocked {
+		return c.Status(fiber.StatusForbidden).JSON(customerAuth.SocialLoginCustomerResDto{
+			Status:  false,
+			Message: "You are blocked by the administrator",
+		})
+	}
+
+	// create auth token
+	_secret := os.Getenv("JWT_SECRET_KEY")
+	// _token_exp := os.Getenv("JWT_SECRET_KEY_EXPIRE_MINUTES_COUNT")
+	// t, err := utils.CreateToken(user, _secret)
+	month := (time.Hour * 24) * 30
+	// Create the JWT claims, which includes the user ID and expiry time
+	claims := jtoken.MapClaims{
+		"Id":    customer.Id,
+		"email": customer.Email,
+		"exp":   time.Now().Add(month * 6).Unix(),
+	}
+	// Create token
+	token := jtoken.NewWithClaims(jtoken.SigningMethodHS256, claims)
+	// Generate encoded token and send it as response.
+	_token, err := token.SignedString([]byte(_secret))
+	if err != nil {
+		return c.Status(400).JSON(customerAuth.LoginCustomerResDto{
+			Status:  false,
+			Message: "Token is not valid" + err.Error(),
+		})
+	}
+
+	return c.Status(200).JSON(customerAuth.LoginCustomerResDto{
+		Status:  true,
+		Message: "Successfully logged in.",
+		Customer: &customerAuth.CustomerResDto{
+			Id:          customer.Id,
+			Name:        customer.Name,
+			Email:       customer.Email,
+			Image:       customer.Image,
+			PhoneNumber: customerAuth.PhoneNumber(customer.PhoneNumber),
+			CreatedAt:   customer.CreatedAt,
+			UpdatedAt:   customer.UpdatedAt,
+		},
+		Token: _token,
+	})
+}

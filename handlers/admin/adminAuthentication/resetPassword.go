@@ -1,6 +1,7 @@
 package adminAuthentication
 
 import (
+	"fmt"
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/admin/adminAuth"
 	"recovery_homefinder_backend/entity"
@@ -89,7 +90,8 @@ func updatePassword(c *fiber.Ctx, collection *mongo.Collection, admin entity.Adm
 			Message: "Failed to update password in the database: " + err.Error(),
 		})
 	}
-
+	// Log the updated password
+	fmt.Println("Updated Password:", data.NewPassword)
 	return c.Status(200).JSON(adminAuth.ResetPasswordAfterOtpResDto{
 		Status:  true,
 		Message: "Password updated successfully after OTP verification",

@@ -26,7 +26,7 @@ import (
 // @Param newAdminImage formData file false "admin profile image"
 // @Produce json
 // @Success 200 {object} adminAuth.UpdateAdminResDto
-// @Router /admin/update-admin-data/{id} [put]
+// @Router /admin/update-info/{id} [put]
 func UpdateAdmin(c *fiber.Ctx) error {
 	var (
 		adminColl = database.GetCollection("admin")

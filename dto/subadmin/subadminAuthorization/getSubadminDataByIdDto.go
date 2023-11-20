@@ -10,7 +10,7 @@ type (
 	GetSubadminResDto struct {
 		Status   bool        `json:"status"`
 		Message  string      `json:"message"`
-		Subadmin SubadminRes `json:"data"`
+		Subadmin *SubadminRes `json:"data"`
 	}
 	SubadminRes struct {
 		Id        primitive.ObjectID `json:"id" bson:"_id"`

@@ -341,6 +341,54 @@ definitions:
       token:
         type: string
     type: object
+  customerAuth.SocialCustomerReqDto:
+    properties:
+      email:
+        type: string
+    type: object
+  customerAuth.SocialCustomerResponseDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  customerAuth.SocialLoginCustomerReqDto:
+    properties:
+      email:
+        type: string
+    type: object
+  customerAuth.SocialLoginCustomerResDto:
+    properties:
+      data:
+        $ref: '#/definitions/customerAuth.CustomerResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+      token:
+        type: string
+    type: object
+  customerAuth.SocialSignupVerifyOtpReqDto:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      otp:
+        type: string
+    type: object
+  customerAuth.SocialSignupVerifyOtpResDto:
+    properties:
+      data:
+        $ref: '#/definitions/customerAuth.CustomerResDto'
+      message:
+        type: string
+      status:
+        type: boolean
+      token:
+        type: string
+    type: object
   customerAuth.UpdateCustomerResDto:
     properties:
       message:
@@ -900,6 +948,11 @@ definitions:
       pricePerBedWeekly:
         type: number
     type: object
+  recoveryHomes.CreatedBy:
+    properties:
+      type:
+        type: string
+    type: object
   recoveryHomes.DeletedRecoveryHomeResDto:
     properties:
       message:
@@ -985,6 +1038,8 @@ definitions:
     properties:
       bedsAvailable:
         type: integer
+      createdBy:
+        $ref: '#/definitions/recoveryHomes.CreatedBy'
       firstImage:
         type: string
       guestHouseName:
@@ -1571,32 +1626,6 @@ paths:
       summary: delete recovery home
       tags:
       - recovery homes in admin pannel
-  /admin/get-admin-data/{id}:
-    get:
-      consumes:
-      - application/json
-      description: Fetch Admin By ID
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: Admin ID
-        in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/adminAuth.GetAdminResDto'
-      summary: Fetch Admin By ID
-      tags:
-      - admin authorization
   /admin/get-contact-info/{id}:
     get:
       consumes:
@@ -1681,6 +1710,32 @@ paths:
       summary: Get customers With Pagination
       tags:
       - customers in admin pannel
+  /admin/get-info/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch Admin By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Admin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.GetAdminResDto'
+      summary: Fetch Admin By ID
+      tags:
+      - admin authorization
   /admin/get-misc-data:
     get:
       consumes:
@@ -1877,7 +1932,39 @@ paths:
       summary: Count All
       tags:
       - dashboard in admin pannel
-  /admin/update-admin-data/{id}:
+  /admin/update-contact-info/{id}:
+    put:
+      consumes:
+      - application/json
+      description: Update contact info in admin panel
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: contact info ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details of contact info
+        in: body
+        name: contactInfo
+        required: true
+        schema:
+          $ref: '#/definitions/contactInfos.UpdateContactInfoReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/contactInfos.UpdateContactInfoResDto'
+      summary: Update contact info in admin panel
+      tags:
+      - contactInfo in admin pannel
+  /admin/update-info/{id}:
     put:
       consumes:
       - multipart/form-data
@@ -1919,38 +2006,6 @@ paths:
       summary: Update Admin
       tags:
       - admin authorization
-  /admin/update-contact-info/{id}:
-    put:
-      consumes:
-      - application/json
-      description: Update contact info in admin panel
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: contact info ID
-        in: path
-        name: id
-        required: true
-        type: string
-      - description: Update details of contact info
-        in: body
-        name: contactInfo
-        required: true
-        schema:
-          $ref: '#/definitions/contactInfos.UpdateContactInfoReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/contactInfos.UpdateContactInfoResDto'
-      summary: Update contact info in admin panel
-      tags:
-      - contactInfo in admin pannel
   /admin/update-recovery-home/{id}:
     put:
       consumes:
@@ -2419,6 +2474,48 @@ paths:
       summary: Signup customer
       tags:
       - customer authorization
+  /customer/social-login:
+    post:
+      consumes:
+      - application/json
+      description: Social Login customer
+      parameters:
+      - description: login customer
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/customerAuth.SocialLoginCustomerReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customerAuth.SocialLoginCustomerResDto'
+      summary: Social Login customer
+      tags:
+      - customer authorization
+  /customer/social-signup:
+    post:
+      description: Social SignupCustomer
+      parameters:
+      - description: send 6 digit otp to email for signup
+        in: body
+        name: signup
+        required: true
+        schema:
+          $ref: '#/definitions/customerAuth.SocialCustomerReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customerAuth.SocialCustomerResponseDto'
+      summary: Social Signup customer
+      tags:
+      - customer authorization
   /customer/update-customer-data/{id}:
     put:
       consumes:
@@ -2506,6 +2603,28 @@ paths:
           schema:
             $ref: '#/definitions/customerAuth.SignupVerifyOtpResDto'
       summary: Verify OTP for signup
+      tags:
+      - customer authorization
+  /customer/verify-otp-for-social-signup:
+    post:
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
+      parameters:
+      - description: Verify 6 digit OTP and insert data into database
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/customerAuth.SocialSignupVerifyOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customerAuth.SocialSignupVerifyOtpResDto'
+      summary: Verify OTP for social signup
       tags:
       - customer authorization
   /place-details:
@@ -2726,6 +2845,57 @@ paths:
       summary: Fetch contactInfo By ID
       tags:
       - contactInfo in subadmin pannel
+  /subadmin/get-counts:
+    get:
+      consumes:
+      - application/json
+      description: Count the number of documents in various collections
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: subadminId to fetch the recovery homes
+        in: query
+        name: subadminId
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dashboardHandler.GetAllCounts'
+      summary: Count All
+      tags:
+      - dashboard in subadmin pannel
+  /subadmin/get-info/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch subadmin By ID
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: subadmin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadminAuthorization.GetSubadminResDto'
+      summary: Fetch subadmin By ID
+      tags:
+      - subadmin authorization
   /subadmin/get-misc-data:
     get:
       consumes:
@@ -2809,32 +2979,6 @@ paths:
       summary: Get recovery homes With Pagination
       tags:
       - recovery homes in subadmin pannel
-  /subadmin/get-subadmin-data/{id}:
-    get:
-      consumes:
-      - application/json
-      description: Fetch subadmin By ID
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: subadmin ID
-        in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/subadminAuthorization.GetSubadminResDto'
-      summary: Fetch subadmin By ID
-      tags:
-      - subadmin authorization
   /subadmin/login:
     post:
       consumes:
@@ -2857,31 +3001,6 @@ paths:
       summary: send 6 digit otp for Login SubAdmin
       tags:
       - subadmin authorization
-  /subadmin/total-counts:
-    get:
-      consumes:
-      - application/json
-      description: Count the number of documents in various collections
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: subadminId to fetch the recovery homes
-        in: query
-        name: subadminId
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/dashboardHandler.GetAllCounts'
-      summary: Count All
-      tags:
-      - dashboard in subadmin pannel
   /subadmin/update-contact-info/{id}:
     put:
       consumes:
@@ -2914,6 +3033,45 @@ paths:
       summary: Update contact info in subadmin panel
       tags:
       - contactInfo in subadmin pannel
+  /subadmin/update-info/{id}:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update Subadmin
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Subadmin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - in: formData
+        name: email
+        type: string
+      - in: formData
+        name: image
+        type: string
+      - in: formData
+        name: name
+        type: string
+      - description: subadmin profile image
+        in: formData
+        name: newSubadminImage
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/subadminAuthorization.UpdateSubadminResDto'
+      summary: Update Subadmin
+      tags:
+      - subadmin authorization
   /subadmin/update-recovery-home/{id}:
     put:
       consumes:
@@ -2999,43 +3157,4 @@ paths:
       summary: Update recovery home
       tags:
       - recovery homes in subadmin pannel
-  /subadmin/update-subadmin-data/{id}:
-    put:
-      consumes:
-      - multipart/form-data
-      description: Update Subadmin
-      parameters:
-      - description: Authentication header
-        in: header
-        name: Authorization
-        required: true
-        type: string
-      - description: Subadmin ID
-        in: path
-        name: id
-        required: true
-        type: string
-      - in: formData
-        name: email
-        type: string
-      - in: formData
-        name: image
-        type: string
-      - in: formData
-        name: name
-        type: string
-      - description: subadmin profile image
-        in: formData
-        name: newSubadminImage
-        type: file
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/subadminAuthorization.UpdateSubadminResDto'
-      summary: Update Subadmin
-      tags:
-      - subadmin authorization
 swagger: "2.0"

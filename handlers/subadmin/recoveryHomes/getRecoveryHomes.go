@@ -4,6 +4,7 @@ import (
 	"math"
 	"recovery_homefinder_backend/database"
 	homeHandler "recovery_homefinder_backend/dto/subadmin/recoveryHome"
+	"recovery_homefinder_backend/entity"
 	"strconv"
 
 	"github.com/gofiber/fiber/v2"
@@ -27,6 +28,11 @@ import (
 // @Success 200 {object} homeHandler.GetRecoveryHomesResDto
 // @Router /subadmin/get-recovery-homes [get]
 func GetRecoveryHomes(c *fiber.Ctx) error {
+
+	var (
+		subadmin entity.SubadminEntity
+	)
+
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	perPage, _ := strconv.Atoi(c.Query("perPage", "15"))
 	guestHouseName := c.Query("guestHouseName", "")
@@ -44,6 +50,23 @@ func GetRecoveryHomes(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).JSON(homeHandler.GetRecoveryHomesResDto{
 			Status:  false,
 			Message: "Invalid subadmin ID",
+		})
+	}
+
+	subadminColl := database.GetCollection("subadmin")
+	err = subadminColl.FindOne(ctx, bson.M{"_id": objID}).Decode(&subadmin)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(homeHandler.GetRecoveryHomesResDto{
+			Status:  false,
+			Message: "Failed to fetch subadmin data: " + err.Error(),
+		})
+	}
+
+	// Check if subadmin is blocked
+	if subadmin.IsBlocked {
+		return c.Status(fiber.StatusUnauthorized).JSON(homeHandler.GetRecoveryHomesResDto{
+			Status:  false,
+			Message: "You are blocked by the administrator",
 		})
 	}
 

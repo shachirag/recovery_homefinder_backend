@@ -90,7 +90,7 @@ func SignupCustomer(c *fiber.Ctx) error {
 
 	_, err = otpColl.InsertOne(ctx, otpData)
 	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.CustomerForgotPasswordResDto{
+		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.CustomerResponseDto{
 			Status:  false,
 			Message: "failed to store OTP in the database: " + err.Error(),
 		})

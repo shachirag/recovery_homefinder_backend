@@ -35,6 +35,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 		otpColl      = database.GetCollection("otp")
 		data         adminAuth.LoginAdminReqDto
 		admin        entity.AdminEntity
+		subadmin     entity.SubadminEntity
 	)
 
 	// Parsing the request body
@@ -50,7 +51,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 	err = adminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&admin)
 	if err != nil {
 		// If not found in admin collection, check subadmin collection
-		err = subadminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&admin)
+		err = subadminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&subadmin)
 		if err != nil {
 			// Check if there is no documents found error in both collections
 			if err == mongo.ErrNoDocuments {
@@ -67,12 +68,42 @@ func LoginAdmin(c *fiber.Ctx) error {
 		}
 	}
 
-	// Checking if passwords match
-	err = bcrypt.CompareHashAndPassword([]byte(admin.Password), []byte(strings.TrimSpace(data.Password)))
-	if err != nil {
-		return c.Status(400).JSON(adminAuth.LoginAdminResDto{
+	if subadmin.Id != primitive.NilObjectID {
+		// Check if it's a subadmin account
+		if subadmin.IsBlocked {
+			return c.Status(fiber.StatusUnauthorized).JSON(adminAuth.LoginAdminResDto{
+				Status:  false,
+				Message: "You are blocked by the administrator",
+			})
+		}
+
+		// Checking if passwords match for subadmin
+		err = bcrypt.CompareHashAndPassword([]byte(subadmin.Password), []byte(strings.TrimSpace(data.Password)))
+		if err != nil {
+			return c.Status(400).JSON(adminAuth.LoginAdminResDto{
+				Status:  false,
+				Message: "Invalid credentials",
+			})
+		}
+
+		// Rest of the subadmin authentication logic...
+	} else if admin.Id != primitive.NilObjectID {
+		// Check if it's an admin account
+
+		// Checking if passwords match for admin
+		err = bcrypt.CompareHashAndPassword([]byte(admin.Password), []byte(strings.TrimSpace(data.Password)))
+		if err != nil {
+			return c.Status(400).JSON(adminAuth.LoginAdminResDto{
+				Status:  false,
+				Message: "Invalid credentials",
+			})
+		}
+
+	} else {
+		// Handle scenario where neither admin nor subadmin is found for provided email
+		return c.Status(404).JSON(adminAuth.LoginAdminResDto{
 			Status:  false,
-			Message: "Invalid credentials",
+			Message: "No admin or subadmin found with the provided email",
 		})
 	}
 

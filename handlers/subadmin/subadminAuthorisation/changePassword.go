@@ -25,9 +25,10 @@ import (
 // @Success 200 {object} subadminAuthorization.ChangeSubadminPasswordResDto
 // @Router /subadmin/change-password/{id} [put]
 func ChangeSubadminPassword(c *fiber.Ctx) error {
+
 	var (
 		subadminColl = database.GetCollection("subadmin")
-		data      subadminAuthorization.ChangeSubadminPasswordReqDto
+		data         subadminAuthorization.ChangeSubadminPasswordReqDto
 	)
 
 	// Parsing the request body
@@ -77,6 +78,14 @@ func ChangeSubadminPassword(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).JSON(subadminAuthorization.ChangeSubadminPasswordResDto{
 			Status:  false,
 			Message: "Failed to decode subadmin data: " + err.Error(),
+		})
+	}
+
+	// Check if the user is blocked
+	if subadmin.IsBlocked {
+		return c.Status(fiber.StatusForbidden).JSON(subadminAuthorization.ChangeSubadminPasswordResDto{
+			Status:  false,
+			Message: "You are blocked by the administrator",
 		})
 	}
 

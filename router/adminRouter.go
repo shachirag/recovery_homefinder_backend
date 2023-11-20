@@ -36,8 +36,8 @@ func AdminSetupsRoutes(app *fiber.App) {
 	// admin authentication
 	admin := app.Group("/admin")
 
-	admin.Get("/get-admin-data/:id", jwt, adminAuthentication.FetchAdminById)
-	admin.Put("/update-admin-data/:id", jwt, adminAuthentication.UpdateAdmin)
+	admin.Get("/get-info/:id", jwt, adminAuthentication.FetchAdminById)
+	admin.Put("/update-info/:id", jwt, adminAuthentication.UpdateAdmin)
 	admin.Put("/change-password/:id", jwt, adminAuthentication.ChangeAdminPassword)
 
 	// recovery Homes
@@ -68,6 +68,6 @@ func AdminSetupsRoutes(app *fiber.App) {
 	admin.Put("/update-contact-info/:id", jwt, contactInfoHandlers.UpdateContactInfo)
 
 	// Google APIs
-	app.Get("/placeId", jwt, googleApiHandlers.GooglePlacesAutocomplete)
-	app.Get("/place-details", jwt, googleApiHandlers.GooglePlaceAddressComponents)
+	app.Get("/placeId", googleApiHandlers.GooglePlacesAutocomplete)
+	app.Get("/place-details", googleApiHandlers.GooglePlaceAddressComponents)
 }

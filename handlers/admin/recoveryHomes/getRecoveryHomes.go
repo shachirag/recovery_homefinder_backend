@@ -25,6 +25,7 @@ import (
 // @Success 200 {object} recoveryHomes.GetRecoveryHomesResDto
 // @Router /admin/get-recovery-homes [get]
 func GetRecoveryHomes(c *fiber.Ctx) error {
+
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	perPage, _ := strconv.Atoi(c.Query("perPage", "15"))
 	guestHouseName := c.Query("guestHouseName", "")

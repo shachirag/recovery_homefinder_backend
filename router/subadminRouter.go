@@ -31,8 +31,8 @@ func SubadminSetupsRoutes(app *fiber.App) {
 	// subadmin.Post("/forgot-password", subadminAuth.ForgotPassword)
 	// subadmin.Post("/verify-otp", subadminAuth.VerifyOtp)
 	// subadmin.Put("/reset-password", subadminAuth.ResetPasswordAfterOtp)
-	subadmin.Get("/get-subadmin-data/:id", subadminAuth.FetchSubadminById)
-	subadmin.Put("/update-subadmin-data/:id", jwt, subadminAuth.UpdateSubadmin)
+	subadmin.Get("/get-info/:id", jwt, subadminAuth.FetchSubadminById)
+	subadmin.Put("/update-info/:id", jwt, subadminAuth.UpdateSubadmin)
 	subadmin.Put("/change-password/:id", jwt, subadminAuth.ChangeSubadminPassword)
 
 	// recovery homes

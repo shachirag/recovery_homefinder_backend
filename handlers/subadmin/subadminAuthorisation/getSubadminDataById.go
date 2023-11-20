@@ -21,7 +21,7 @@ import (
 // @Param id path string true "subadmin ID"
 // @Produce json
 // @Success 200 {object} subadminAuthorization.GetSubadminResDto
-// @Router /subadmin/get-subadmin-data/{id} [get]
+// @Router /subadmin/get-info/{id} [get]
 func FetchSubadminById(c *fiber.Ctx) error {
 	// Get the subadmin ID from the URL parameter
 	subadminId := c.Params("id")
@@ -65,9 +65,16 @@ func FetchSubadminById(c *fiber.Ctx) error {
 		UpdatedAt: subadmin.UpdatedAt,
 	}
 
+	if subadmin.IsBlocked {
+		return c.Status(fiber.StatusForbidden).JSON(subadminAuthorization.GetSubadminResDto{
+			Status:  false,
+			Message: "You are blocked by the administrator",
+		})
+	}
+
 	return c.Status(fiber.StatusOK).JSON(subadminAuthorization.GetSubadminResDto{
 		Status:   true,
 		Message:  "subadmin data retrieved successfully",
-		Subadmin: subadminRes,
+		Subadmin: &subadminRes,
 	})
 }

@@ -91,6 +91,14 @@ func AddRecoveryHomes(c *fiber.Ctx) error {
 		})
 	}
 
+	// Check if the subadmin is blocked
+	if subadmin.IsBlocked {
+		return c.Status(fiber.StatusUnauthorized).JSON(homeHandler.RecoveryHomesResDto{
+			Status:  false,
+			Message: "You are blocked by administrator",
+		})
+	}
+
 	// Create the Recovery Homes document to be inserted into MongoDB
 	recoveryHome = entity.RecoveryHomesEntity{
 		Id:             primitive.NewObjectID(),

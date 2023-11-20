@@ -27,6 +27,10 @@ type (
 		TotalBeds      int32              `json:"totalBeds" bson:"totalBeds"`
 		BedsAvailable  int32              `json:"bedsAvailable" bson:"bedsAvailable"`
 		FirstImage     string             `json:"firstImage,omitempty" bson:"-"`
+		CreatedBy      CreatedBy          `json:"createdBy" bson:"createdBy"`
+	}
+	CreatedBy struct {
+		Type string `json:"type" bson:"type"`
 	}
 	Location struct {
 		Coordinates []float64 `json:"coordinates" bson:"coordinates"`
