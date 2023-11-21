@@ -68,6 +68,6 @@ func AdminSetupsRoutes(app *fiber.App) {
 	admin.Put("/update-contact-info/:id", jwt, contactInfoHandlers.UpdateContactInfo)
 
 	// Google APIs
-	app.Get("/placeId", googleApiHandlers.GooglePlacesAutocomplete)
-	app.Get("/place-details", googleApiHandlers.GooglePlaceAddressComponents)
+	app.Get("/placeId", jwt, googleApiHandlers.GooglePlacesAutocomplete)
+	app.Get("/place-details", jwt, googleApiHandlers.GooglePlaceAddressComponents)
 }
