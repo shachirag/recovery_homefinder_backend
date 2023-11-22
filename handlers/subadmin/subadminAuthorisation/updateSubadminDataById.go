@@ -44,8 +44,8 @@ func UpdateSubadmin(c *fiber.Ctx) error {
 	}
 
 	// Check if the admin ID is provided in the request
-	adminID := c.Params("id")
-	if adminID == "" {
+	subadminID := c.Params("id")
+	if subadminID == "" {
 		return c.Status(fiber.StatusBadRequest).JSON(subadminAuthorization.UpdateSubadminResDto{
 			Status:  false,
 			Message: "subadmin ID is missing in the request",
@@ -53,7 +53,7 @@ func UpdateSubadmin(c *fiber.Ctx) error {
 	}
 
 	// Find the subadmin document in MongoDB based on the provided subadmin ID
-	objID, err := primitive.ObjectIDFromHex(adminID)
+	objID, err := primitive.ObjectIDFromHex(subadminID)
 	if err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(subadminAuthorization.UpdateSubadminResDto{
 			Status:  false,

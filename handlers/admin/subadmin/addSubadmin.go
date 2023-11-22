@@ -85,7 +85,7 @@ func AddSubAdmin(c *fiber.Ctx) error {
 
 	// Upload the image to S3 and get the S3 URL
 	var id = primitive.NewObjectID()
-	var fileName = fmt.Sprintf("subadmin/%v-profilepic", id.Hex())
+	var fileName = fmt.Sprintf("subadmin/%v-profilepic.jpg", id.Hex())
 
 	imageURL, err := utils.UploadToS3(fileName, file)
 	if err != nil {

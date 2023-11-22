@@ -83,8 +83,8 @@ func AddRecoveryHomes(c *fiber.Ctx) error {
 	}
 
 	var admin entity.AdminEntity
-	contactInfoFilter := bson.M{"_id": data.CreatedById}
-	err = adminColl.FindOne(ctx, contactInfoFilter).Decode(&admin)
+	adminFilter := bson.M{"_id": data.CreatedById}
+	err = adminColl.FindOne(ctx, adminFilter).Decode(&admin)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHomes.RecoveryHomesResDto{
 			Status:  false,
