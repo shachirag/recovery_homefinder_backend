@@ -5,6 +5,7 @@ import (
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
+	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -81,6 +82,26 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.SignupVerifyOtpResDto{
 			Status:  false,
 			Message: "Failed to hash the password: " + err.Error(),
+		})
+	}
+
+	// Check if email is not already used
+	filter := bson.M{
+		"email": strings.ToLower(data.Email),
+	}
+
+	exists, err := customerColl.CountDocuments(ctx, filter)
+	if err != nil {
+		return c.Status(500).JSON(customerAuth.SignupVerifyOtpResDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+
+	if exists > 0 {
+		return c.Status(400).JSON(customerAuth.SignupVerifyOtpResDto{
+			Status:  false,
+			Message: "Email is already in use",
 		})
 	}
 
