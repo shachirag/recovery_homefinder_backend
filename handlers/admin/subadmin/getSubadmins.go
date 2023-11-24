@@ -26,7 +26,7 @@ import (
 // @Router /admin/get-subadmins [get]
 func GetSubadmins(c *fiber.Ctx) error {
 	page, _ := strconv.Atoi(c.Query("page", "1"))
-	perPage, _ := strconv.Atoi(c.Query("perPage", "15"))
+	perPage, _ := strconv.Atoi(c.Query("perPage", "10"))
 	name := c.Query("name", "")
 
 	subadminColl := database.GetCollection("subadmin")

@@ -10,4 +10,5 @@ type UpdateAdminReqDto struct {
 type UpdateAdminResDto struct {
 	Status  bool   `json:"status"`
 	Message string `json:"message"`
+	Image   string `json:"image" bson:"image"`
 }

@@ -23,6 +23,7 @@ type GetRecoveryHomeResDto struct {
 	TypeOfStructure             string             `json:"typeOfStructure" bson:"typeOfStructure"`
 	Description                 string             `json:"description" bson:"description"`
 	Images                      []string           `json:"images" bson:"images"`
+	CreatedBy                   string             `json:"createdBy" bson:"createdBy"`
 }
 
 type GetRecoveryHomeRes struct {

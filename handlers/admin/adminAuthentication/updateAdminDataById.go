@@ -142,5 +142,6 @@ func UpdateAdmin(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(adminAuth.UpdateAdminResDto{
 		Status:  true,
 		Message: "Admin data updated successfully",
+		Image:   imageURL,
 	})
 }

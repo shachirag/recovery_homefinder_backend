@@ -39,7 +39,7 @@ var ctx = context.Background()
 // @Router /customer/recovery-homes [get]
 func GetAllRecoveryHomes(c *fiber.Ctx) error {
 	page, _ := strconv.Atoi(c.Query("page", "1"))
-	perPage, _ := strconv.Atoi(c.Query("perPage", "15"))
+	perPage, _ := strconv.Atoi(c.Query("perPage", "10"))
 	priceRangePerWeek := c.Query("priceRangePerWeek", "")
 	level := c.Query("level", "")
 	medicationAssistedTreatment := c.Query("medicationAssistedTreatment", "")

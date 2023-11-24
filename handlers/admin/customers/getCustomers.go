@@ -29,7 +29,7 @@ var ctx = context.Background()
 // @Router /admin/get-customers [get]
 func GetCustomers(c *fiber.Ctx) error {
 	page, _ := strconv.Atoi(c.Query("page", "1"))
-	perPage, _ := strconv.Atoi(c.Query("perPage", "15"))
+	perPage, _ := strconv.Atoi(c.Query("perPage", "10"))
 	name := c.Query("name", "")
 
 	customersColl := database.GetCollection("customers")

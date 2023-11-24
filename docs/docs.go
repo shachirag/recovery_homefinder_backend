@@ -2998,6 +2998,9 @@ const docTemplate = `{
         "adminAuth.UpdateAdminResDto": {
             "type": "object",
             "properties": {
+                "image": {
+                    "type": "string"
+                },
                 "message": {
                     "type": "string"
                 },
@@ -4341,6 +4344,9 @@ const docTemplate = `{
                 },
                 "bedsAvailable": {
                     "type": "integer"
+                },
+                "createdBy": {
+                    "type": "string"
                 },
                 "description": {
                     "type": "string"

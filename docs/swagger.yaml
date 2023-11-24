@@ -121,6 +121,8 @@ definitions:
     type: object
   adminAuth.UpdateAdminResDto:
     properties:
+      image:
+        type: string
       message:
         type: string
       status:
@@ -992,6 +994,8 @@ definitions:
         type: string
       bedsAvailable:
         type: integer
+      createdBy:
+        type: string
       description:
         type: string
       enrollmentFees:
