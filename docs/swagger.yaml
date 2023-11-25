@@ -103,6 +103,18 @@ definitions:
       token:
         type: string
     type: object
+  adminAuth.ResendOtpReqDto:
+    properties:
+      email:
+        type: string
+    type: object
+  adminAuth.ResendOtpResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
   adminAuth.ResetPasswordAfterOtpReqDto:
     properties:
       confirmPassword:
@@ -1682,7 +1694,7 @@ paths:
         in: query
         name: page
         type: integer
-      - description: 'Limit of customers to fetch (default: 15)'
+      - description: 'Limit of customers to fetch (default: 10)'
         in: query
         name: perPage
         type: integer
@@ -2665,6 +2677,28 @@ paths:
       summary: Fetch Google Places Autocomplete Results
       tags:
       - google APIs
+  /resend-otp:
+    post:
+      consumes:
+      - application/json
+      description: Resend 6 digit OTP to email
+      parameters:
+      - description: Resend 6 digit OTP to email
+        in: body
+        name: admin
+        required: true
+        schema:
+          $ref: '#/definitions/adminAuth.ResendOtpReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/adminAuth.ResendOtpResDto'
+      summary: Resend OTP
+      tags:
+      - admin authorization
   /subadmin/add-recovery-home:
     post:
       consumes:

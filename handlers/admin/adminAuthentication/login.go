@@ -57,7 +57,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 			if err == mongo.ErrNoDocuments {
 				return c.Status(404).JSON(adminAuth.LoginAdminResDto{
 					Status:  false,
-					Message: "No data found",
+					Message: "Email does not exists",
 				})
 			}
 

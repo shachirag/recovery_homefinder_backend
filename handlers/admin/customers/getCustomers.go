@@ -22,7 +22,7 @@ var ctx = context.Background()
 //	@Param Authorization header	string true	"Authentication header"
 //
 // @Param page query int false "Page no. to fetch the customers (default: 1)"
-// @Param perPage query int false "Limit of customers to fetch (default: 15)"
+// @Param perPage query int false "Limit of customers to fetch (default: 10)"
 // @Param name query string false "Search customers by name"
 // @Produce json
 // @Success 200 {object} customers.GetCustomerResDto

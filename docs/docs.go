@@ -580,7 +580,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "integer",
-                        "description": "Limit of customers to fetch (default: 15)",
+                        "description": "Limit of customers to fetch (default: 10)",
                         "name": "perPage",
                         "in": "query"
                     },
@@ -2064,6 +2064,40 @@ const docTemplate = `{
                 }
             }
         },
+        "/resend-otp": {
+            "post": {
+                "description": "Resend 6 digit OTP to email",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin authorization"
+                ],
+                "summary": "Resend OTP",
+                "parameters": [
+                    {
+                        "description": "Resend 6 digit OTP to email",
+                        "name": "admin",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.ResendOtpReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/adminAuth.ResendOtpResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/subadmin/add-recovery-home": {
             "post": {
                 "description": "Add Recovery Homes",
@@ -2933,6 +2967,25 @@ const docTemplate = `{
                 },
                 "token": {
                     "type": "string"
+                }
+            }
+        },
+        "adminAuth.ResendOtpReqDto": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "adminAuth.ResendOtpResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },
