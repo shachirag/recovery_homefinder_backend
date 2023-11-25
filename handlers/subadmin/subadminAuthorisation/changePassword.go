@@ -1,6 +1,7 @@
 package subadminAuth
 
 import (
+	"context"
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/subadmin/subadminAuthorization"
 	"recovery_homefinder_backend/entity"
@@ -11,6 +12,8 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 	"golang.org/x/crypto/bcrypt"
 )
+
+var ctx = context.Background()
 
 // @Summary Change subadmin Password
 // @Description change subadmin Password

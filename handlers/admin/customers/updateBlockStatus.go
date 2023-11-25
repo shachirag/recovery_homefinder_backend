@@ -63,18 +63,16 @@ func UpdateUserBlockedStatus(c *fiber.Ctx) error {
 		return c.Status(http.StatusInternalServerError).JSON(response)
 	}
 
-	// if result.ModifiedCount == 0 {
-	// 	log.Printf("Customer not found")
-	// 	response := customers.UpdateUserStatusResDto{
-	// 		Status:  false,
-	// 		Message: "customer not found ",
-	// 	}
-	// 	return c.Status(http.StatusBadRequest).JSON(response)
-	// }
-	log.Printf("User blocked status updated successfully")
+	var actionMessage string
+	if isBlocked {
+		actionMessage = "User blocked successfully"
+	} else {
+		actionMessage = "User unblocked successfully"
+	}
+
 	response := customers.UpdateUserStatusResDto{
 		Status:  true,
-		Message: "User blocked status updated successfully",
+		Message: actionMessage,
 	}
 
 	return c.Status(http.StatusOK).JSON(response)

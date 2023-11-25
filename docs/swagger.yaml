@@ -1145,20 +1145,6 @@ definitions:
       status:
         type: boolean
     type: object
-  subadminAuthorization.LoginSubadminReqDto:
-    properties:
-      email:
-        type: string
-      password:
-        type: string
-    type: object
-  subadminAuthorization.LoginSubadminResDto:
-    properties:
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
   subadminAuthorization.SubadminRes:
     properties:
       createdAt:
@@ -2983,28 +2969,6 @@ paths:
       summary: Get recovery homes With Pagination
       tags:
       - recovery homes in subadmin pannel
-  /subadmin/login:
-    post:
-      consumes:
-      - application/json
-      description: send 6 digit otp for Login SubAdmin
-      parameters:
-      - description: send 6 digit otp for Login SubAdmin
-        in: body
-        name: subadmin
-        required: true
-        schema:
-          $ref: '#/definitions/subadminAuthorization.LoginSubadminReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/subadminAuthorization.LoginSubadminResDto'
-      summary: send 6 digit otp for Login SubAdmin
-      tags:
-      - subadmin authorization
   /subadmin/update-contact-info/{id}:
     put:
       consumes:

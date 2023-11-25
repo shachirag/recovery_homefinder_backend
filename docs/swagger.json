@@ -2523,40 +2523,6 @@
                 }
             }
         },
-        "/subadmin/login": {
-            "post": {
-                "description": "send 6 digit otp for Login SubAdmin",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "subadmin authorization"
-                ],
-                "summary": "send 6 digit otp for Login SubAdmin",
-                "parameters": [
-                    {
-                        "description": "send 6 digit otp for Login SubAdmin",
-                        "name": "subadmin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.LoginSubadminReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/subadminAuthorization.LoginSubadminResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/subadmin/update-contact-info/{id}": {
             "put": {
                 "description": "Update contact info in subadmin panel",
@@ -4563,28 +4529,6 @@
                 "data": {
                     "$ref": "#/definitions/subadminAuthorization.SubadminRes"
                 },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "subadminAuthorization.LoginSubadminReqDto": {
-            "type": "object",
-            "properties": {
-                "email": {
-                    "type": "string"
-                },
-                "password": {
-                    "type": "string"
-                }
-            }
-        },
-        "subadminAuthorization.LoginSubadminResDto": {
-            "type": "object",
-            "properties": {
                 "message": {
                     "type": "string"
                 },
