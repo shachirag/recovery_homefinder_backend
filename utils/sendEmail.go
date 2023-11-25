@@ -4,9 +4,12 @@ import (
 	"context"
 	"recovery_homefinder_backend/database"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/ses"
 	"github.com/aws/aws-sdk-go-v2/service/ses/types"
 )
+
+var subject2 = aws.String("OTP to Reset Your Password")
 
 func SendEmail(to string, link string) (*ses.SendEmailOutput, error) {
 	sesClient := database.GetSesClient()
@@ -29,7 +32,7 @@ func SendEmail(to string, link string) (*ses.SendEmailOutput, error) {
 				},
 			},
 			Subject: &types.Content{
-				Data:    subject,
+				Data:    subject2,
 				Charset: charSet,
 			},
 		},

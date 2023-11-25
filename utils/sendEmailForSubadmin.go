@@ -12,7 +12,7 @@ import (
 var (
 	charSet = aws.String("UTF-8")
 	sender  = aws.String("recoveryHomefinder@yopmail.com")
-	subject = aws.String("password for subadmin")
+	subject = aws.String("Password for Subadmin")
 )
 
 func SendEmailForSubadmin(to string, link string) (*ses.SendEmailOutput, error) {
