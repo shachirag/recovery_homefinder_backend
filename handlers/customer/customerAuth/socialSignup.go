@@ -1,29 +1,30 @@
 package customerAuthentication
 
 import (
+	"os"
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
-	"recovery_homefinder_backend/utils"
 	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
+	jtoken "github.com/golang-jwt/jwt/v4"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-// @Summary Social Signup customer
-// @Description Social SignupCustomer
+// @Summary Verify OTP for social signup
+// @Description Verify the entered 6 digit OTP
 // @Tags customer authorization
-// @Param signup body customerAuth.SocialCustomerReqDto true "send 6 digit otp to email for signup"
+// @Accept application/json
+// @Param customer body customerAuth.SocialSignupVerifyOtpReqDto true "Verify 6 digit OTP and insert data into database"
 // @Produce json
-// @Success 200 {object} customerAuth.SocialCustomerResponseDto
+// @Success 200 {object} customerAuth.SocialSignupVerifyOtpResDto
 // @Router /customer/social-signup [post]
 func SocialSignupCustomer(c *fiber.Ctx) error {
 	var (
 		customerColl = database.GetCollection("customers")
-		otpColl      = database.GetCollection("otp")
 		data         customerAuth.SocialCustomerReqDto
 	)
 
@@ -56,35 +57,61 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	// Generate a 6-digit OTP
-	otp := utils.Generate6DigitOtp()
+	// Create the customer document to be inserted into MongoDB
+	id := primitive.NewObjectID()
 
-	// Store the OTP in the forgotPassword collection
-	otpData := entity.OtpEntity{
-		Id:        primitive.NewObjectID(),
-		Otp:       otp,
+	// Now that OTP is verified, proceed to insert the data into the database
+	customer := entity.CustomerEntity{
+		Id:        id,
 		Email:     data.Email,
+		Name:      data.Name,
 		CreatedAt: time.Now().UTC(),
+		UpdatedAt: time.Now().UTC(),
+		IsBlocked: false,
 	}
 
-	_, err = otpColl.InsertOne(ctx, otpData)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(customerAuth.SocialCustomerResponseDto{
-			Status:  false,
-			Message: "failed to store OTP in the database: " + err.Error(),
-		})
-	}
-	// Send OTP to the provided email
-	_, err = utils.SendEmail(data.Email, otp)
+	_, err = customerColl.InsertOne(ctx, customer)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.SocialCustomerResponseDto{
 			Status:  false,
-			Message: "failed to send OTP email: " + err.Error(),
+			Message: "Failed to insert user data: " + err.Error(),
+		})
+	}
+
+	// create auth token
+	_secret := os.Getenv("JWT_SECRET_KEY")
+	// _token_exp := os.Getenv("JWT_SECRET_KEY_EXPIRE_MINUTES_COUNT")
+	// t, err := utils.CreateToken(user, _secret)
+	month := (time.Hour * 24) * 30
+	// Create the JWT claims, which includes the user ID and expiry time
+	claims := jtoken.MapClaims{
+		"Id":    customer.Id,
+		"email": customer.Email,
+		"exp":   time.Now().Add(month * 6).Unix(),
+	}
+	// Create token
+	token := jtoken.NewWithClaims(jtoken.SigningMethodHS256, claims)
+	// Generate encoded token and send it as response.
+	_token, err := token.SignedString([]byte(_secret))
+	if err != nil {
+		return c.Status(400).JSON(customerAuth.SocialCustomerResponseDto{
+			Status:  false,
+			Message: "Token is not valid" + err.Error(),
 		})
 	}
 
 	return c.Status(fiber.StatusOK).JSON(customerAuth.SocialCustomerResponseDto{
 		Status:  true,
-		Message: "otp send successfully",
+		Message: "success",
+		Customer: customerAuth.CustomerResDto{
+			Id:          customer.Id,
+			Name:        customer.Name,
+			Email:       customer.Email,
+			Image:       customer.Image,
+			PhoneNumber: customerAuth.PhoneNumber(customer.PhoneNumber),
+			CreatedAt:   customer.CreatedAt,
+			UpdatedAt:   customer.UpdatedAt,
+		},
+		Token: _token,
 	})
 }

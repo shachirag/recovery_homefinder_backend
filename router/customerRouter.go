@@ -31,7 +31,6 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer.Post("/signup", customerAuthentication.SignupCustomer)
 	customer.Post("/social-signup", customerAuthentication.SocialSignupCustomer)
 	customer.Post("/verify-otp-for-signup", customerAuthentication.VerifyOtpForSignup)
-	customer.Post("/verify-otp-for-social-signup", customerAuthentication.SocialVerifyOtpForSignup)
 	customer.Put("/update-customer-data/:id", jwt, customerAuthentication.UpdateCustomer)
 	customer.Put("/change-password/:id", jwt, customerAuthentication.ChangeCustomerPassword)
 	customer.Get("/get-customer-data/:id", jwt, customerAuthentication.FetchCustomerById)
