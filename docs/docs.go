@@ -1791,18 +1791,21 @@ const docTemplate = `{
         },
         "/customer/social-signup": {
             "post": {
-                "description": "Social SignupCustomer",
+                "description": "Verify the entered 6 digit OTP",
+                "consumes": [
+                    "application/json"
+                ],
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
                     "customer authorization"
                 ],
-                "summary": "Social Signup customer",
+                "summary": "Verify OTP for social signup",
                 "parameters": [
                     {
-                        "description": "send 6 digit otp to email for signup",
-                        "name": "signup",
+                        "description": "Verify 6 digit OTP and insert data into database",
+                        "name": "customer",
                         "in": "body",
                         "required": true,
                         "schema": {
@@ -1953,40 +1956,6 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.SignupVerifyOtpResDto"
-                        }
-                    }
-                }
-            }
-        },
-        "/customer/verify-otp-for-social-signup": {
-            "post": {
-                "description": "Verify the entered 6 digit OTP",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "customer authorization"
-                ],
-                "summary": "Verify OTP for social signup",
-                "parameters": [
-                    {
-                        "description": "Verify 6 digit OTP and insert data into database",
-                        "name": "customer",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/customerAuth.SocialSignupVerifyOtpReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/customerAuth.SocialSignupVerifyOtpResDto"
                         }
                     }
                 }
@@ -3367,29 +3336,13 @@ const docTemplate = `{
             "properties": {
                 "email": {
                     "type": "string"
+                },
+                "name": {
+                    "type": "string"
                 }
             }
         },
         "customerAuth.SocialCustomerResponseDto": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "customerAuth.SocialLoginCustomerReqDto": {
-            "type": "object",
-            "properties": {
-                "email": {
-                    "type": "string"
-                }
-            }
-        },
-        "customerAuth.SocialLoginCustomerResDto": {
             "type": "object",
             "properties": {
                 "data": {
@@ -3406,21 +3359,15 @@ const docTemplate = `{
                 }
             }
         },
-        "customerAuth.SocialSignupVerifyOtpReqDto": {
+        "customerAuth.SocialLoginCustomerReqDto": {
             "type": "object",
             "properties": {
                 "email": {
                     "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "otp": {
-                    "type": "string"
                 }
             }
         },
-        "customerAuth.SocialSignupVerifyOtpResDto": {
+        "customerAuth.SocialLoginCustomerResDto": {
             "type": "object",
             "properties": {
                 "data": {

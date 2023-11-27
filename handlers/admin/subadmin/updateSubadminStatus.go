@@ -69,9 +69,16 @@ func UpdateSubadminBlockedStatus(c *fiber.Ctx) error {
 		return c.Status(http.StatusBadRequest).JSON(response)
 	}
 
+	var actionMessage string
+	if isBlocked {
+		actionMessage = "Subadmin blocked successfully"
+	} else {
+		actionMessage = "Subadmin unblocked successfully"
+	}
+
 	response := customers.UpdateUserStatusResDto{
 		Status:  true,
-		Message: "subadmin blocked status updated successfully",
+		Message: actionMessage,
 	}
 
 	return c.Status(http.StatusOK).JSON(response)

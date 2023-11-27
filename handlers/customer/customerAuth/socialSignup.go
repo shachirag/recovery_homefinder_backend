@@ -18,9 +18,9 @@ import (
 // @Description Verify the entered 6 digit OTP
 // @Tags customer authorization
 // @Accept application/json
-// @Param customer body customerAuth.SocialSignupVerifyOtpReqDto true "Verify 6 digit OTP and insert data into database"
+// @Param customer body customerAuth.SocialCustomerReqDto true "Verify 6 digit OTP and insert data into database"
 // @Produce json
-// @Success 200 {object} customerAuth.SocialSignupVerifyOtpResDto
+// @Success 200 {object} customerAuth.SocialCustomerResponseDto
 // @Router /customer/social-signup [post]
 func SocialSignupCustomer(c *fiber.Ctx) error {
 	var (

@@ -48,10 +48,10 @@ func AddSubAdmin(c *fiber.Ctx) error {
 		})
 	}
 
-	// Check if email is not already used
 	filter := bson.M{
-		"email": strings.ToLower(data.Email),
+		"email": primitive.Regex{Pattern: "^" + strings.ToLower(data.Email) + "$", Options: "i"},
 	}
+	
 	exists, err := subadminColl.CountDocuments(ctx, filter)
 	if err != nil {
 		return c.Status(500).JSON(subadmins.AddSubadminResDto{
@@ -62,7 +62,7 @@ func AddSubAdmin(c *fiber.Ctx) error {
 	if exists > 0 {
 		return c.Status(400).JSON(subadmins.AddSubadminResDto{
 			Status:  false,
-			Message: "Email is already in use",
+			Message: "Email already exists",
 		})
 	}
 

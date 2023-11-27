@@ -359,20 +359,10 @@ definitions:
     properties:
       email:
         type: string
+      name:
+        type: string
     type: object
   customerAuth.SocialCustomerResponseDto:
-    properties:
-      message:
-        type: string
-      status:
-        type: boolean
-    type: object
-  customerAuth.SocialLoginCustomerReqDto:
-    properties:
-      email:
-        type: string
-    type: object
-  customerAuth.SocialLoginCustomerResDto:
     properties:
       data:
         $ref: '#/definitions/customerAuth.CustomerResDto'
@@ -383,16 +373,12 @@ definitions:
       token:
         type: string
     type: object
-  customerAuth.SocialSignupVerifyOtpReqDto:
+  customerAuth.SocialLoginCustomerReqDto:
     properties:
       email:
         type: string
-      name:
-        type: string
-      otp:
-        type: string
     type: object
-  customerAuth.SocialSignupVerifyOtpResDto:
+  customerAuth.SocialLoginCustomerResDto:
     properties:
       data:
         $ref: '#/definitions/customerAuth.CustomerResDto'
@@ -2500,11 +2486,13 @@ paths:
       - customer authorization
   /customer/social-signup:
     post:
-      description: Social SignupCustomer
+      consumes:
+      - application/json
+      description: Verify the entered 6 digit OTP
       parameters:
-      - description: send 6 digit otp to email for signup
+      - description: Verify 6 digit OTP and insert data into database
         in: body
-        name: signup
+        name: customer
         required: true
         schema:
           $ref: '#/definitions/customerAuth.SocialCustomerReqDto'
@@ -2515,7 +2503,7 @@ paths:
           description: OK
           schema:
             $ref: '#/definitions/customerAuth.SocialCustomerResponseDto'
-      summary: Social Signup customer
+      summary: Verify OTP for social signup
       tags:
       - customer authorization
   /customer/update-customer-data/{id}:
@@ -2605,28 +2593,6 @@ paths:
           schema:
             $ref: '#/definitions/customerAuth.SignupVerifyOtpResDto'
       summary: Verify OTP for signup
-      tags:
-      - customer authorization
-  /customer/verify-otp-for-social-signup:
-    post:
-      consumes:
-      - application/json
-      description: Verify the entered 6 digit OTP
-      parameters:
-      - description: Verify 6 digit OTP and insert data into database
-        in: body
-        name: customer
-        required: true
-        schema:
-          $ref: '#/definitions/customerAuth.SocialSignupVerifyOtpReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/customerAuth.SocialSignupVerifyOtpResDto'
-      summary: Verify OTP for social signup
       tags:
       - customer authorization
   /place-details:
