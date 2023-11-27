@@ -110,7 +110,7 @@ func UpdateSubadmin(c *fiber.Ctx) error {
 		defer file.Close()
 
 		id := primitive.NewObjectID()
-		fileName := fmt.Sprintf("subadmin/%v-profilepic%s", id.Hex(),formFile.Filename)
+		fileName := fmt.Sprintf("subadmin/%v-profilepic%s", id.Hex(), formFile.Filename)
 
 		imageURL, err = utils.UploadToS3(fileName, file)
 		if err != nil {
@@ -160,5 +160,6 @@ func UpdateSubadmin(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(subadminAuthorization.UpdateSubadminResDto{
 		Status:  true,
 		Message: "subadmin data updated successfully",
+		Image:   imageURL,
 	})
 }

@@ -9,4 +9,5 @@ type UpdateSubadminReqDto struct {
 type UpdateSubadminResDto struct {
 	Status  bool   `json:"status"`
 	Message string `json:"message"`
+	Image   string `json:"image"`
 }

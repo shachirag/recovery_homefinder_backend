@@ -1162,6 +1162,8 @@ definitions:
     type: object
   subadminAuthorization.UpdateSubadminResDto:
     properties:
+      image:
+        type: string
       message:
         type: string
       status:

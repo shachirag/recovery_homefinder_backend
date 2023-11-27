@@ -4572,6 +4572,9 @@ const docTemplate = `{
         "subadminAuthorization.UpdateSubadminResDto": {
             "type": "object",
             "properties": {
+                "image": {
+                    "type": "string"
+                },
                 "message": {
                     "type": "string"
                 },
