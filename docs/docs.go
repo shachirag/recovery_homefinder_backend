@@ -3739,6 +3739,14 @@ const docTemplate = `{
                 }
             }
         },
+        "homeHandler.CreatedBy": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "homeHandler.DeletedRecoveryHomeResDto": {
             "type": "object",
             "properties": {
@@ -3868,6 +3876,9 @@ const docTemplate = `{
             "properties": {
                 "bedsAvailable": {
                     "type": "integer"
+                },
+                "createdBy": {
+                    "$ref": "#/definitions/homeHandler.CreatedBy"
                 },
                 "firstImage": {
                     "type": "string"

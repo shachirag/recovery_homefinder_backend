@@ -3733,6 +3733,14 @@
                 }
             }
         },
+        "homeHandler.CreatedBy": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
         "homeHandler.DeletedRecoveryHomeResDto": {
             "type": "object",
             "properties": {
@@ -3862,6 +3870,9 @@
             "properties": {
                 "bedsAvailable": {
                     "type": "integer"
+                },
+                "createdBy": {
+                    "$ref": "#/definitions/homeHandler.CreatedBy"
                 },
                 "firstImage": {
                     "type": "string"

@@ -619,6 +619,11 @@ definitions:
       place_id:
         type: string
     type: object
+  homeHandler.CreatedBy:
+    properties:
+      type:
+        type: string
+    type: object
   homeHandler.DeletedRecoveryHomeResDto:
     properties:
       message:
@@ -704,6 +709,8 @@ definitions:
     properties:
       bedsAvailable:
         type: integer
+      createdBy:
+        $ref: '#/definitions/homeHandler.CreatedBy'
       firstImage:
         type: string
       guestHouseName:
