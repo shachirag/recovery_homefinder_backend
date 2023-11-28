@@ -64,7 +64,6 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 			filter = bson.M{"email": data.Email}
 			err = customerColl.FindOne(ctx, filter).Decode(&customer)
 			if err != nil {
-				// Handle errors for email search
 				if err == mongo.ErrNoDocuments {
 					return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
 						Status:  false,
@@ -77,7 +76,6 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 				})
 			}
 		} else {
-			// If neither SocialId nor Email is provided
 			return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
 				Status:  false,
 				Message: "SocialId wrong",

@@ -15,7 +15,7 @@ type RecoveryHomeResDto struct {
 	EnrollmentFees              float64            `json:"enrollmentFees" bson:"enrollmentFees"`
 	TotalBeds                   int32              `json:"totalBeds" bson:"totalBeds"`
 	BedsAvailable               int32              `json:"bedsAvailable" bson:"bedsAvailable"`
-	AdditionalDetails           string             `json:"additionalDetails" bson:"additionalDetails"`
+	AdditionalDetails           []string           `json:"additionalDetails" bson:"additionalDetails"`
 	Description                 string             `json:"description" bson:"description"`
 	Images                      []string           `json:"images" bson:"images"`
 	IsLike                      bool               `json:"isLike" bson:"isLike"`
@@ -23,8 +23,8 @@ type RecoveryHomeResDto struct {
 	MedicationAssistedTreatment string             `json:"medicationAssistedTreatment" bson:"medicationAssistedTreatment"`
 	AdaComplaint                string             `json:"adaComplaint" bson:"adaComplaint"`
 	Gender                      string             `json:"gender" bson:"gender"`
-	PaymentType                 string             `json:"paymentType" bson:"paymentType"`
-	TransportOptions            string             `json:"transportOptions" bson:"transportOptions"`
+	PaymentType                 []string           `json:"paymentType" bson:"paymentType"`
+	TransportOptions            []string           `json:"transportOptions" bson:"transportOptions"`
 	NarrAccreditedOrCertified   string             `json:"narrAccreditedOrCertified" bson:"narrAccreditedOrCertified"`
 	TypeOfStructure             string             `json:"typeOfStructure" bson:"typeOfStructure"`
 	CreatedAt                   time.Time          `json:"createdAt" bson:"createdAt"`

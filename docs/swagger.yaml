@@ -674,7 +674,9 @@ definitions:
       adaComplaint:
         type: string
       additionalDetails:
-        type: string
+        items:
+          type: string
+        type: array
       bedsAvailable:
         type: integer
       description:
@@ -700,13 +702,17 @@ definitions:
       narrAccreditedOrCertified:
         type: string
       paymentType:
-        type: string
+        items:
+          type: string
+        type: array
       pricePerBedWeekly:
         type: number
       totalBeds:
         type: integer
       transportOptions:
-        type: string
+        items:
+          type: string
+        type: array
       typeOfStructure:
         type: string
     type: object
@@ -895,7 +901,9 @@ definitions:
       adaComplaint:
         type: string
       additionalDetails:
-        type: string
+        items:
+          type: string
+        type: array
       bedsAvailable:
         type: integer
       contactInfo:
@@ -927,13 +935,17 @@ definitions:
       narrAccreditedOrCertified:
         type: string
       paymentType:
-        type: string
+        items:
+          type: string
+        type: array
       pricePerBedWeekly:
         type: number
       totalBeds:
         type: integer
       transportOptions:
-        type: string
+        items:
+          type: string
+        type: array
       typeOfStructure:
         type: string
       updatedAt:
@@ -1010,7 +1022,9 @@ definitions:
       adaComplaint:
         type: string
       additionalDetails:
-        type: string
+        items:
+          type: string
+        type: array
       bedsAvailable:
         type: integer
       createdBy:
@@ -1038,13 +1052,17 @@ definitions:
       narrAccreditedOrCertified:
         type: string
       paymentType:
-        type: string
+        items:
+          type: string
+        type: array
       pricePerBedWeekly:
         type: number
       totalBeds:
         type: integer
       transportOptions:
-        type: string
+        items:
+          type: string
+        type: array
       typeOfStructure:
         type: string
     type: object
@@ -1472,9 +1490,12 @@ paths:
       - in: formData
         name: adaComplaint
         type: string
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: additionalDetails
-        type: string
+        type: array
       - in: formData
         name: address
         type: string
@@ -1511,18 +1532,24 @@ paths:
       - in: formData
         name: narrAccreditedOrCertified
         type: string
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: paymentType
-        type: string
+        type: array
       - in: formData
         name: pricePerBedWeekly
         type: number
       - in: formData
         name: totalBeds
         type: integer
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: transportOptions
-        type: string
+        type: array
       - in: formData
         name: typeOfStructure
         type: string
@@ -2027,9 +2054,12 @@ paths:
       - in: formData
         name: adaComplaint
         type: string
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: additionalDetails
-        type: string
+        type: array
       - in: formData
         name: address
         type: string
@@ -2069,18 +2099,24 @@ paths:
       - in: formData
         name: narrAccreditedOrCertified
         type: string
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: paymentType
-        type: string
+        type: array
       - in: formData
         name: pricePerBedWeekly
         type: number
       - in: formData
         name: totalBeds
         type: integer
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: transportOptions
-        type: string
+        type: array
       - in: formData
         name: typeOfStructure
         type: string
@@ -2698,9 +2734,12 @@ paths:
       - in: formData
         name: adaComplaint
         type: string
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: additionalDetails
-        type: string
+        type: array
       - in: formData
         name: address
         type: string
@@ -2737,18 +2776,24 @@ paths:
       - in: formData
         name: narrAccreditedOrCertified
         type: string
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: paymentType
-        type: string
+        type: array
       - in: formData
         name: pricePerBedWeekly
         type: number
       - in: formData
         name: totalBeds
         type: integer
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: transportOptions
-        type: string
+        type: array
       - in: formData
         name: typeOfStructure
         type: string
@@ -3070,9 +3115,12 @@ paths:
       - in: formData
         name: adaComplaint
         type: string
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: additionalDetails
-        type: string
+        type: array
       - in: formData
         name: address
         type: string
@@ -3112,18 +3160,24 @@ paths:
       - in: formData
         name: narrAccreditedOrCertified
         type: string
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: paymentType
-        type: string
+        type: array
       - in: formData
         name: pricePerBedWeekly
         type: number
       - in: formData
         name: totalBeds
         type: integer
-      - in: formData
+      - collectionFormat: csv
+        in: formData
+        items:
+          type: string
         name: transportOptions
-        type: string
+        type: array
       - in: formData
         name: typeOfStructure
         type: string

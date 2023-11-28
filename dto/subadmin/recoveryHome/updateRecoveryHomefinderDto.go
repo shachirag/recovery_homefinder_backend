@@ -13,10 +13,10 @@ type UpdateRecoveryHomesReqDto struct {
 	MedicationAssistedTreatment string   `json:"medicationAssistedTreatment" form:"medicationAssistedTreatment" bson:"medicationAssistedTreatment"`
 	AdaComplaint                string   `json:"adaComplaint" form:"adaComplaint" bson:"adaComplaint"`
 	Gender                      string   `json:"gender" form:"gender" bson:"gender"`
-	PaymentType                 string   `json:"paymentType" form:"paymentType" bson:"paymentType"`
-	TransportOptions            string   `json:"transportOptions" form:"transportOptions" bson:"transportOptions"`
+	PaymentType                 []string `json:"paymentType" form:"paymentType" bson:"paymentType"`
+	TransportOptions            []string `json:"transportOptions" form:"transportOptions" bson:"transportOptions"`
 	NarrAccreditedOrCertified   string   `json:"narrAccreditedOrCertified" form:"narrAccreditedOrCertified" bson:"narrAccreditedOrCertified"`
-	AdditionalDetails           string   `json:"additionalDetails" form:"additionalDetails" bson:"additionalDetails"`
+	AdditionalDetails           []string `json:"additionalDetails" form:"additionalDetails" bson:"additionalDetails"`
 	TypeOfStructure             string   `json:"typeOfStructure" form:"typeOfStructure" bson:"typeOfStructure"`
 	Description                 string   `json:"description" form:"description" bson:"description"`
 	Images                      []string `json:"images" bson:"images"`

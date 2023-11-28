@@ -217,7 +217,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "additionalDetails",
                         "in": "formData"
                     },
@@ -282,7 +286,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "paymentType",
                         "in": "formData"
                     },
@@ -297,7 +305,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "transportOptions",
                         "in": "formData"
                     },
@@ -1064,7 +1076,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "additionalDetails",
                         "in": "formData"
                     },
@@ -1133,7 +1149,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "paymentType",
                         "in": "formData"
                     },
@@ -1148,7 +1168,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "transportOptions",
                         "in": "formData"
                     },
@@ -2084,7 +2108,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "additionalDetails",
                         "in": "formData"
                     },
@@ -2149,7 +2177,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "paymentType",
                         "in": "formData"
                     },
@@ -2164,7 +2196,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "transportOptions",
                         "in": "formData"
                     },
@@ -2652,7 +2688,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "additionalDetails",
                         "in": "formData"
                     },
@@ -2721,7 +2761,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "paymentType",
                         "in": "formData"
                     },
@@ -2736,7 +2780,11 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "string",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "collectionFormat": "csv",
                         "name": "transportOptions",
                         "in": "formData"
                     },
@@ -3808,7 +3856,10 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "additionalDetails": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "bedsAvailable": {
                     "type": "integer"
@@ -3847,7 +3898,10 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "paymentType": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "pricePerBedWeekly": {
                     "type": "number"
@@ -3856,7 +3910,10 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "transportOptions": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "typeOfStructure": {
                     "type": "string"
@@ -4147,7 +4204,10 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "additionalDetails": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "bedsAvailable": {
                     "type": "integer"
@@ -4195,7 +4255,10 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "paymentType": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "pricePerBedWeekly": {
                     "type": "number"
@@ -4204,7 +4267,10 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "transportOptions": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "typeOfStructure": {
                     "type": "string"
@@ -4323,7 +4389,10 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "additionalDetails": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "bedsAvailable": {
                     "type": "integer"
@@ -4365,7 +4434,10 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "paymentType": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "pricePerBedWeekly": {
                     "type": "number"
@@ -4374,7 +4446,10 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "transportOptions": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "typeOfStructure": {
                     "type": "string"

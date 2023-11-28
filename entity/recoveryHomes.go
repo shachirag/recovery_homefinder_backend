@@ -19,10 +19,10 @@ type (
 		MedicationAssistedTreatment string             `json:"medicationAssistedTreatment" bson:"medicationAssistedTreatment"`
 		AdaComplaint                string             `json:"adaComplaint" bson:"adaComplaint"`
 		Gender                      string             `json:"gender" bson:"gender"`
-		PaymentType                 string             `json:"paymentType" bson:"paymentType"`
-		TransportOptions            string             `json:"transportOptions" bson:"transportOptions"`
+		PaymentType                 []string           `json:"paymentType" bson:"paymentType"`
+		TransportOptions            []string           `json:"transportOptions" bson:"transportOptions"`
 		NarrAccreditedOrCertified   string             `json:"narrAccreditedOrCertified" bson:"narrAccreditedOrCertified"`
-		AdditionalDetails           string             `json:"additionalDetails" bson:"additionalDetails"`
+		AdditionalDetails           []string           `json:"additionalDetails" bson:"additionalDetails"`
 		TypeOfStructure             string             `json:"typeOfStructure" bson:"typeOfStructure"`
 		Description                 string             `json:"description" bson:"description"`
 		IsDeleted                   bool               `json:"isDeleted" bson:"isDeleted"`
