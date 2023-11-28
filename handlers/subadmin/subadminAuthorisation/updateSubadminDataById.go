@@ -125,7 +125,6 @@ func UpdateSubadmin(c *fiber.Ctx) error {
 	update := bson.M{
 		"$set": bson.M{
 			"name":      data.Name,
-			"email":     data.Email,
 			"image":     imageURL,
 			"updatedAt": time.Now().UTC(),
 		},
@@ -161,5 +160,6 @@ func UpdateSubadmin(c *fiber.Ctx) error {
 		Status:  true,
 		Message: "subadmin data updated successfully",
 		Image:   imageURL,
+		Name:    data.Name,
 	})
 }

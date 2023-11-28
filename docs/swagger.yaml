@@ -137,6 +137,8 @@ definitions:
         type: string
       message:
         type: string
+      name:
+        type: string
       status:
         type: boolean
     type: object
@@ -1185,6 +1187,8 @@ definitions:
         type: string
       message:
         type: string
+      name:
+        type: string
       status:
         type: boolean
     type: object
@@ -1990,16 +1994,10 @@ paths:
         required: true
         type: string
       - in: formData
-        name: email
+        name: adminName
         type: string
       - in: formData
         name: image
-        type: string
-      - in: formData
-        name: name
-        type: string
-      - in: formData
-        name: password
         type: string
       - description: admin profile image
         in: formData
@@ -3039,13 +3037,10 @@ paths:
         required: true
         type: string
       - in: formData
-        name: email
-        type: string
-      - in: formData
         name: image
         type: string
       - in: formData
-        name: name
+        name: subadminName
         type: string
       - description: subadmin profile image
         in: formData

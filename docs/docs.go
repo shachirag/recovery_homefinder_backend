@@ -1012,22 +1012,12 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "name": "email",
+                        "name": "adminName",
                         "in": "formData"
                     },
                     {
                         "type": "string",
                         "name": "image",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "name",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
-                        "name": "password",
                         "in": "formData"
                     },
                     {
@@ -2610,17 +2600,12 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "name": "email",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "string",
                         "name": "image",
                         "in": "formData"
                     },
                     {
                         "type": "string",
-                        "name": "name",
+                        "name": "subadminName",
                         "in": "formData"
                     },
                     {
@@ -2990,6 +2975,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "message": {
+                    "type": "string"
+                },
+                "name": {
                     "type": "string"
                 },
                 "status": {
@@ -4605,6 +4593,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "message": {
+                    "type": "string"
+                },
+                "name": {
                     "type": "string"
                 },
                 "status": {
