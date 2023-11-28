@@ -51,7 +51,7 @@ func AddSubAdmin(c *fiber.Ctx) error {
 	filter := bson.M{
 		"email": primitive.Regex{Pattern: "^" + strings.ToLower(data.Email) + "$", Options: "i"},
 	}
-	
+
 	exists, err := subadminColl.CountDocuments(ctx, filter)
 	if err != nil {
 		return c.Status(500).JSON(subadmins.AddSubadminResDto{
@@ -103,8 +103,10 @@ func AddSubAdmin(c *fiber.Ctx) error {
 		password[i] = charset[rand.Intn(len(charset))]
 	}
 
+	websiteUrl := "https://5siu83srqm.us-east-1.awsapprunner.com"
+
 	// sending password om subAdmin email
-	_, err = utils.SendEmailForSubadmin(data.Email, string(password))
+	_, err = utils.SendEmailForSubadmin(data.Email, string(password), websiteUrl)
 	if err != nil {
 		return c.Status(500).JSON(subadmins.AddSubadminResDto{
 			Status:  false,

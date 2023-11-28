@@ -15,7 +15,7 @@ var (
 	subject = aws.String("Password for Subadmin")
 )
 
-func SendEmailForSubadmin(to string, link string) (*ses.SendEmailOutput, error) {
+func SendEmailForSubadmin(to string, link string, websiteUrl string) (*ses.SendEmailOutput, error) {
 	sesClient := database.GetSesClient()
 
 	input := &ses.SendEmailInput{
@@ -27,11 +27,11 @@ func SendEmailForSubadmin(to string, link string) (*ses.SendEmailOutput, error) 
 		Message: &types.Message{
 			Body: &types.Body{
 				Html: &types.Content{
-					Data:    PasswordEmailBodyHtml(link),
+					Data:    PasswordEmailBodyHtml(to, link, websiteUrl),
 					Charset: charSet,
 				},
 				Text: &types.Content{
-					Data:    PasswordEmailBodyText(link),
+					Data:    PasswordEmailBodyText(to, link, websiteUrl),
 					Charset: charSet,
 				},
 			},
