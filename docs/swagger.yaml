@@ -1994,10 +1994,10 @@ paths:
         required: true
         type: string
       - in: formData
-        name: adminName
+        name: image
         type: string
       - in: formData
-        name: image
+        name: name
         type: string
       - description: admin profile image
         in: formData
@@ -3040,7 +3040,7 @@ paths:
         name: image
         type: string
       - in: formData
-        name: subadminName
+        name: name
         type: string
       - description: subadmin profile image
         in: formData

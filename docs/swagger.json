@@ -1006,12 +1006,12 @@
                     },
                     {
                         "type": "string",
-                        "name": "adminName",
+                        "name": "image",
                         "in": "formData"
                     },
                     {
                         "type": "string",
-                        "name": "image",
+                        "name": "name",
                         "in": "formData"
                     },
                     {
@@ -2599,7 +2599,7 @@
                     },
                     {
                         "type": "string",
-                        "name": "subadminName",
+                        "name": "name",
                         "in": "formData"
                     },
                     {

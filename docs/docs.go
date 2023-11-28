@@ -1012,12 +1012,12 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "name": "adminName",
+                        "name": "image",
                         "in": "formData"
                     },
                     {
                         "type": "string",
-                        "name": "image",
+                        "name": "name",
                         "in": "formData"
                     },
                     {
@@ -2605,7 +2605,7 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "name": "subadminName",
+                        "name": "name",
                         "in": "formData"
                     },
                     {

@@ -1,7 +1,7 @@
 package subadminAuthorization
 
 type UpdateSubadminReqDto struct {
-	Name  string `json:"subadminName" form:"subadminName" bson:"name"`
+	Name  string `json:"name" form:"name" bson:"name"`
 	Image string `json:"image" form:"image" bson:"image"`
 }
 

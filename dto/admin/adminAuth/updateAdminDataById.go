@@ -1,7 +1,7 @@
 package adminAuth
 
 type UpdateAdminReqDto struct {
-	Name  string `json:"adminName" form:"adminName" bson:"name"`
+	Name  string `json:"name" form:"name" bson:"name"`
 	Image string `json:"image" form:"image" bson:"image"`
 }
 
