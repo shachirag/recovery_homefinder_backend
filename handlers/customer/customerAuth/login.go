@@ -116,6 +116,8 @@ func LoginCustomer(c *fiber.Ctx) error {
 			Name:        customer.Name,
 			Email:       customer.Email,
 			Image:       customer.Image,
+			SocialId:    customer.SocialId,
+			Type:        customer.Type,
 			PhoneNumber: customerAuth.PhoneNumber(customer.PhoneNumber),
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
