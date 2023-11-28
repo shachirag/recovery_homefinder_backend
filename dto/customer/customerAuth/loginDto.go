@@ -18,6 +18,7 @@ type LoginCustomerResDto struct {
 	Token    string          `json:"token"`
 }
 
+
 type CustomerResDto struct {
 	Id          primitive.ObjectID `json:"id" bson:"_id"`
 	Name        string             `json:"name" bson:"name"`
