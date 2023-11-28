@@ -269,6 +269,10 @@ definitions:
         type: string
       phoneNumber:
         $ref: '#/definitions/customerAuth.PhoneNumber'
+      socialId:
+        type: string
+      type:
+        type: string
       updatedAt:
         type: string
     type: object
@@ -361,6 +365,10 @@ definitions:
         type: string
       name:
         type: string
+      socialId:
+        type: string
+      type:
+        type: string
     type: object
   customerAuth.SocialCustomerResponseDto:
     properties:
@@ -376,6 +384,10 @@ definitions:
   customerAuth.SocialLoginCustomerReqDto:
     properties:
       email:
+        type: string
+      socialId:
+        type: string
+      type:
         type: string
     type: object
   customerAuth.SocialLoginCustomerResDto:

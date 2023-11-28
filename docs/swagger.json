@@ -3191,6 +3191,12 @@
                 "phoneNumber": {
                     "$ref": "#/definitions/customerAuth.PhoneNumber"
                 },
+                "socialId": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
                 "updatedAt": {
                     "type": "string"
                 }
@@ -3333,6 +3339,12 @@
                 },
                 "name": {
                     "type": "string"
+                },
+                "socialId": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -3357,6 +3369,12 @@
             "type": "object",
             "properties": {
                 "email": {
+                    "type": "string"
+                },
+                "socialId": {
+                    "type": "string"
+                },
+                "type": {
                     "type": "string"
                 }
             }

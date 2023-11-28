@@ -3197,6 +3197,12 @@ const docTemplate = `{
                 "phoneNumber": {
                     "$ref": "#/definitions/customerAuth.PhoneNumber"
                 },
+                "socialId": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
                 "updatedAt": {
                     "type": "string"
                 }
@@ -3339,6 +3345,12 @@ const docTemplate = `{
                 },
                 "name": {
                     "type": "string"
+                },
+                "socialId": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
                 }
             }
         },
@@ -3363,6 +3375,12 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "email": {
+                    "type": "string"
+                },
+                "socialId": {
+                    "type": "string"
+                },
+                "type": {
                     "type": "string"
                 }
             }

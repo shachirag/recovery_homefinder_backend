@@ -5,6 +5,7 @@ import (
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
+	"recovery_homefinder_backend/utils"
 	"time"
 
 	jtoken "github.com/golang-jwt/jwt/v4"
@@ -39,21 +40,49 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	// Find the user with email address from client
-	err = customerColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&customer)
+	// Error handling
+	err = utils.ValidateSocialId(&data)
 	if err != nil {
-		// Check if there is no documents found error
-		if err == mongo.ErrNoDocuments {
+		return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+
+	var filter = bson.M{}
+
+	// Check if SocialId is available
+	if data.SocialId != "" {
+		filter = bson.M{"socialId": data.SocialId}
+	}
+
+	// Find the user with email address from client
+	err = customerColl.FindOne(ctx, filter).Decode(&customer)
+	if err != nil {
+		// If SocialId doesn't match and Email is available
+		if data.Email != "" {
+			filter = bson.M{"email": data.Email}
+			err = customerColl.FindOne(ctx, filter).Decode(&customer)
+			if err != nil {
+				// Handle errors for email search
+				if err == mongo.ErrNoDocuments {
+					return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
+						Status:  false,
+						Message: "Email not found",
+					})
+				}
+				return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
+					Status:  false,
+					Message: "Internal server error, while getting the user: " + err.Error(),
+				})
+			}
+		} else {
+			// If neither SocialId nor Email is provided
 			return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
 				Status:  false,
-				Message: "email not found",
+				Message: "SocialId wrong",
 			})
 		}
-
-		return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
-			Status:  false,
-			Message: "Internal server error, while getting the user: " + err.Error(),
-		})
 	}
 
 	// Check if the customer is nil

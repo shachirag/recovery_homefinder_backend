@@ -24,6 +24,8 @@ type CustomerResDto struct {
 	Email       string             `json:"email" bson:"email"`
 	Image       string             `json:"image" bson:"image"`
 	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
+	SocialId    string             `json:"socialId" bson:"socialId"`
+	Type        string             `json:"type" bson:"type"`
 	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
 }
