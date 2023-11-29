@@ -3215,10 +3215,16 @@ const docTemplate = `{
         "customerAuth.CustomerResDto": {
             "type": "object",
             "properties": {
+                "appleId": {
+                    "type": "string"
+                },
                 "createdAt": {
                     "type": "string"
                 },
                 "email": {
+                    "type": "string"
+                },
+                "googleId": {
                     "type": "string"
                 },
                 "id": {
@@ -3232,12 +3238,6 @@ const docTemplate = `{
                 },
                 "phoneNumber": {
                     "$ref": "#/definitions/customerAuth.PhoneNumber"
-                },
-                "socialId": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
                 },
                 "updatedAt": {
                     "type": "string"

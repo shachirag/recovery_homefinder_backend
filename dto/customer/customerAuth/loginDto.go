@@ -18,15 +18,14 @@ type LoginCustomerResDto struct {
 	Token    string          `json:"token"`
 }
 
-
 type CustomerResDto struct {
 	Id          primitive.ObjectID `json:"id" bson:"_id"`
 	Name        string             `json:"name" bson:"name"`
 	Email       string             `json:"email" bson:"email"`
 	Image       string             `json:"image" bson:"image"`
 	PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
-	SocialId    string             `json:"socialId" bson:"socialId"`
-	Type        string             `json:"type" bson:"type"`
+	AppleId     string             `json:"appleId" bson:"appleId"`
+	GoogleId    string             `json:"googleId" bson:"googleId"`
 	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
 }

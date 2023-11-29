@@ -259,9 +259,13 @@ definitions:
     type: object
   customerAuth.CustomerResDto:
     properties:
+      appleId:
+        type: string
       createdAt:
         type: string
       email:
+        type: string
+      googleId:
         type: string
       id:
         type: string
@@ -271,10 +275,6 @@ definitions:
         type: string
       phoneNumber:
         $ref: '#/definitions/customerAuth.PhoneNumber'
-      socialId:
-        type: string
-      type:
-        type: string
       updatedAt:
         type: string
     type: object

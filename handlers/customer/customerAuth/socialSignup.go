@@ -65,11 +65,21 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		Id:        id,
 		Email:     data.Email,
 		Name:      data.Name,
-		SocialId:  data.SocialId,
-		Type:      data.Type,
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),
 		IsBlocked: false,
+	}
+
+	// Check the social login type and set the respective field
+	if data.Type == "google" {
+		customer.GoogleId = data.SocialId
+	} else if data.Type == "apple" {
+		customer.AppleId = data.SocialId
+	} else {
+		return c.Status(400).JSON(customerAuth.SocialCustomerResponseDto{
+			Status:  false,
+			Message: "Invalid social login type",
+		})
 	}
 
 	_, err = customerColl.InsertOne(ctx, customer)
@@ -110,8 +120,8 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 			Name:        customer.Name,
 			Email:       customer.Email,
 			Image:       customer.Image,
-			SocialId:    customer.SocialId,
-			Type:        customer.Type,
+			GoogleId:    customer.GoogleId,
+			AppleId:     customer.AppleId,
 			PhoneNumber: customerAuth.PhoneNumber(customer.PhoneNumber),
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,

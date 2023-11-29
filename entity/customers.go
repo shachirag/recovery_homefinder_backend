@@ -17,8 +17,8 @@ type (
 		UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
 		PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
 		IsBlocked   bool               `bson:"isBlocked" json:"isBlocked"`
-		SocialId    string             `bson:"socialId" json:"socialId"`
-		Type        string             `bson:"type" json:"type"`
+		GoogleId    string             `bson:"googleId" json:"googleId"`
+		AppleId     string             `bson:"appleId" json:"appleId"`
 	}
 	PhoneNumber struct {
 		DialCode string `json:"dialCode" bson:"dialCode"`

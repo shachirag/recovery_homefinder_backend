@@ -28,7 +28,7 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 	var (
 		customerColl = database.GetCollection("customers")
 		data         customerAuth.SocialLoginCustomerReqDto
-		customer     entity.CustomerEntity
+		customer     *entity.CustomerEntity
 	)
 
 	// Parsing the request body
@@ -51,13 +51,20 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 
 	var filter = bson.M{}
 
-	// Check if SocialId is available
-	if data.SocialId != "" {
-		filter = bson.M{"socialId": data.SocialId}
+	// Check the social login type and set the filter accordingly
+	if data.Type == "apple" {
+		filter = bson.M{"appleId": data.SocialId}
+	} else if data.Type == "google" {
+		filter = bson.M{"googleId": data.SocialId}
+	} else {
+		return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
+			Status:  false,
+			Message: "Invalid social login type",
+		})
 	}
 
 	// Find the user with email address from client
-	err = customerColl.FindOne(ctx, filter).Decode(&customer)
+	err = customerColl.FindOne(ctx, filter).Decode(customer)
 	if err != nil {
 		// If SocialId doesn't match and Email is available
 		if data.Email != "" {
@@ -75,20 +82,32 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 					Message: "Internal server error, while getting the user: " + err.Error(),
 				})
 			}
+
+			// Update the socialId based on the social login type
+			if data.Type == "apple" {
+				_, err = customerColl.UpdateOne(ctx, bson.M{"email": data.Email}, bson.M{"$set": bson.M{"appleId": data.SocialId}})
+			} else if data.Type == "google" {
+				_, err = customerColl.UpdateOne(ctx, bson.M{"email": data.Email}, bson.M{"$set": bson.M{"googleId": data.SocialId}})
+			} else {
+				return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
+					Status:  false,
+					Message: "Invalid social login type",
+				})
+			}
+			if err != nil {
+				return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
+					Status:  false,
+					Message: "Error updating social ID: " + err.Error(),
+				})
+			}
+
+			// social loginid update.  type check
 		} else {
-			return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
+			return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
 				Status:  false,
-				Message: "SocialId wrong",
+				Message: "Customer not found",
 			})
 		}
-	}
-
-	// Check if the customer is nil
-	if &customer == nil {
-		return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
-			Status:  false,
-			Message: "Customer not found",
-		})
 	}
 
 	// Ensure customer is not nil before accessing IsBlocked
