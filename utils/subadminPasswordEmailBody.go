@@ -50,17 +50,17 @@ func PasswordEmailBodyHtml(email string, subadminName string, otp string, websit
                             <tbody>
                                 <tr>
                                     <td style="padding: 40px 0px 0px;">
-                                        <div style="padding-bottom: 20px;"><img src="%v/homeFinderLogo/recoveryHomefinderLogo.png" alt="recoveryHome" style="width: 100px;"></div>
+                                        <div style="padding-bottom: 20px;"><img src="%v/homeFinderLogo/recoveryHomefinderLogo.png" alt="recoveryHome" style="width: 100px;"><strong>Recovery Home Finder</strong></div>
                                         <div style="padding: 20px; background-color: rgb(237, 237, 237);">
                                             <div style="color: rgb(19, 17, 18);">
                                                 <h3>Welcome as Sub-admin in Recovery Homefinder</h3>
                                                 <p style="margin-bottom: 16px;">Dear %v,</p>
                                                 <p style="margin-bottom: 16px;">I hope this email finds you well. We are delighted to inform you that you have been appointed as a Sub-Admin for [Your organisation name]</p>
                                                 <p style="margin-bottom: 16px;"><strong>Login Credentials:</strong></p>
-                                                <ul style="list-style-type: none; padding-left: 0;">
-                                                    <li><strong>Email:</strong> %v</li>
-                                                    <li><strong>Temporary Password:</strong> %v</li>
-                                                </ul>
+                                                <ol style="padding-left: 20px;">
+                                                    <li>Email: %v</li>
+                                                    <li>Temporary Password: %v</li>
+                                                </ol>
                                                 <p style="margin-bottom: 16px;">URL: <a href="%v">%v</a></p>
                                                 <p style="margin-bottom: 16px;"><strong>First Steps:</strong></p>
                                                 <ol style="padding-left: 20px;">
