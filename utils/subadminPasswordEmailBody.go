@@ -55,7 +55,7 @@ func PasswordEmailBodyHtml(email string, subadminName string, otp string, websit
                                             <div style="color: rgb(19, 17, 18);">
                                                 <h3>Welcome as Sub-admin in Recovery Homefinder</h3>
                                                 <p style="margin-bottom: 16px;">Dear %v,</p>
-                                                <p style="margin-bottom: 16px;">I hope this email finds you well. We are delighted to inform you that you have been appointed as a Sub-Admin for [Your organisation name]</p>
+                                                <p style="margin-bottom: 16px;">I hope this email finds you well. We are delighted to inform you that you have been appointed as a Sub-Admin for Recovery Homefinder</p>
                                                 <p style="margin-bottom: 16px;"><strong>Login Credentials:</strong></p>
                                                 <ol style="padding-left: 20px;">
                                                     <li>Email: %v</li>
