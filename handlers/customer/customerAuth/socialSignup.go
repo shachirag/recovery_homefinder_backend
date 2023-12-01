@@ -5,12 +5,10 @@ import (
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
-	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
 	jtoken "github.com/golang-jwt/jwt/v4"
-	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
@@ -37,25 +35,25 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	// Check if email is not already used
-	filter := bson.M{
-		"email": strings.ToLower(data.Email),
-	}
+	// // Check if email is not already used
+	// filter := bson.M{
+	// 	"email": strings.ToLower(data.Email),
+	// }
 
-	exists, err := customerColl.CountDocuments(ctx, filter)
-	if err != nil {
-		return c.Status(500).JSON(customerAuth.SocialCustomerResponseDto{
-			Status:  false,
-			Message: err.Error(),
-		})
-	}
+	// exists, err := customerColl.CountDocuments(ctx, filter)
+	// if err != nil {
+	// 	return c.Status(500).JSON(customerAuth.SocialCustomerResponseDto{
+	// 		Status:  false,
+	// 		Message: err.Error(),
+	// 	})
+	// }
 
-	if exists > 0 {
-		return c.Status(400).JSON(customerAuth.SocialCustomerResponseDto{
-			Status:  false,
-			Message: "Email is already in use",
-		})
-	}
+	// if exists > 0 {
+	// 	return c.Status(400).JSON(customerAuth.SocialCustomerResponseDto{
+	// 		Status:  false,
+	// 		Message: "Email is already in use",
+	// 	})
+	// }
 
 	// Create the customer document to be inserted into MongoDB
 	id := primitive.NewObjectID()
