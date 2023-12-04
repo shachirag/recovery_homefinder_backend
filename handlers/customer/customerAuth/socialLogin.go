@@ -101,7 +101,6 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 				})
 			}
 
-			// social loginid update.  type check
 		} else {
 			return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
 				Status:  false,
@@ -148,6 +147,8 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 			Name:        customer.Name,
 			Email:       customer.Email,
 			Image:       customer.Image,
+			GoogleId:    customer.GoogleId,
+			AppleId:     customer.AppleId,
 			PhoneNumber: customerAuth.PhoneNumber(customer.PhoneNumber),
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
