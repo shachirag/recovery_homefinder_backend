@@ -42,7 +42,7 @@ func FetchCustomerById(c *fiber.Ctx) error {
 	customerColl := database.GetCollection("customers")
 
 	// Find the customer by ID
-	
+
 	err = customerColl.FindOne(ctx, bson.M{"_id": objId}).Decode(&customer)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
@@ -67,13 +67,6 @@ func FetchCustomerById(c *fiber.Ctx) error {
 		Password:    customer.Password,
 		CreatedAt:   customer.CreatedAt,
 		UpdatedAt:   customer.UpdatedAt,
-	}
-
-	if customer.IsBlocked {
-		return c.Status(fiber.StatusForbidden).JSON(customerAuth.GetCustomerResDto{
-			Status:  false,
-			Message: "You are blocked by the administrator",
-		})
 	}
 
 	return c.Status(fiber.StatusOK).JSON(customerAuth.GetCustomerResDto{

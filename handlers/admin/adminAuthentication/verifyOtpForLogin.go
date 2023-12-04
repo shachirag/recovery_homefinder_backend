@@ -103,16 +103,29 @@ func VerifyOtpForLogin(c *fiber.Ctx) error {
 		role = "admin"
 	}
 
+	// Create the JWT claims, which includes the user ID and expiry time
+	claims := jtoken.MapClaims{}
+	// Define month as a time.Duration
+	var month time.Duration = (time.Hour * 24 * 30)
+	if role == "admin" {
+		claims = jtoken.MapClaims{
+			"Id":    admin.Id,
+			"email": admin.Email,
+			"role":  role,
+			"exp":   time.Now().Add(month * 6).Unix(),
+		}
+	} else {
+		claims = jtoken.MapClaims{
+			"Id":    subadmin.Id,
+			"email": subadmin.Email,
+			"role":  role,
+			"exp":   time.Now().Add(month * 6).Unix(),
+		}
+
+	}
+
 	// Create auth token
 	_secret := os.Getenv("JWT_SECRET_KEY")
-	month := (time.Hour * 24) * 30
-
-	// Create the JWT claims, which includes the user ID and expiry time
-	claims := jtoken.MapClaims{
-		"Id":    admin.Id,
-		"email": admin.Email,
-		"exp":   time.Now().Add(month * 6).Unix(),
-	}
 
 	// Create token
 	token := jtoken.NewWithClaims(jtoken.SigningMethodHS256, claims)

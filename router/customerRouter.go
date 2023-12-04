@@ -31,14 +31,14 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer.Post("/signup", customerAuthentication.SignupCustomer)
 	customer.Post("/social-signup", customerAuthentication.SocialSignupCustomer)
 	customer.Post("/verify-otp-for-signup", customerAuthentication.VerifyOtpForSignup)
-	customer.Put("/update-customer-data/:id", jwt, customerAuthentication.UpdateCustomer)
-	customer.Put("/change-password/:id", jwt, customerAuthentication.ChangeCustomerPassword)
-	customer.Get("/get-customer-data/:id", jwt, customerAuthentication.FetchCustomerById)
+	customer.Put("/update-customer-data/:id", jwt, handlers.UserBlockMiddleware, customerAuthentication.UpdateCustomer)
+	customer.Put("/change-password/:id", jwt, handlers.UserBlockMiddleware, customerAuthentication.ChangeCustomerPassword)
+	customer.Get("/get-customer-data/:id", jwt, handlers.UserBlockMiddleware, customerAuthentication.FetchCustomerById)
 
 	// recovery homes
-	customer.Get("/recovery-homes", jwt, recoveryhomeHandlers.GetAllRecoveryHomes)
-	customer.Get("/liked-recovery-homes", jwt, recoveryhomeHandlers.GetLikedRecoveryHomes)
-	customer.Get("/recovery-home/:id", jwt, recoveryhomeHandlers.GetRecoverHomeByID)
-	customer.Put("/like-unlike-recovery-home/:id", jwt, recoveryhomeHandlers.LikeOrUnlikeRecoveryHome)
-	customer.Get("/misc-data", jwt, recoveryhomeHandlers.FetchAllMiscData)
+	customer.Get("/recovery-homes", jwt, handlers.UserBlockMiddleware, recoveryhomeHandlers.GetAllRecoveryHomes)
+	customer.Get("/liked-recovery-homes", jwt, handlers.UserBlockMiddleware, recoveryhomeHandlers.GetLikedRecoveryHomes)
+	customer.Get("/recovery-home/:id", jwt, handlers.UserBlockMiddleware, recoveryhomeHandlers.GetRecoverHomeByID)
+	customer.Put("/like-unlike-recovery-home/:id", jwt, handlers.UserBlockMiddleware, recoveryhomeHandlers.LikeOrUnlikeRecoveryHome)
+	customer.Get("/misc-data", jwt, handlers.UserBlockMiddleware, recoveryhomeHandlers.FetchAllMiscData)
 }

@@ -88,14 +88,6 @@ func UpdateCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	// Check if the user is blocked
-	if customer.IsBlocked {
-		return c.Status(fiber.StatusForbidden).JSON(customerAuth.UpdateCustomerResDto{
-			Status:  false,
-			Message: "You are blocked by the administrator",
-		})
-	}
-
 	formFile, err := c.FormFile("newCustomerImage")
 	var imageURL string
 	if err != nil {
@@ -112,7 +104,7 @@ func UpdateCustomer(c *fiber.Ctx) error {
 		defer file.Close()
 
 		id := primitive.NewObjectID()
-		fileName := fmt.Sprintf("customer/%v-profilepic%s", id.Hex(),formFile.Filename)
+		fileName := fmt.Sprintf("customer/%v-profilepic%s", id.Hex(), formFile.Filename)
 
 		imageURL, err = utils.UploadToS3(fileName, file)
 		if err != nil {

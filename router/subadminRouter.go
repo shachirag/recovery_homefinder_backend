@@ -26,22 +26,22 @@ func SubadminSetupsRoutes(app *fiber.App) {
 	subadmin := app.Group("/subadmin")
 
 	//Authorization
-	subadmin.Get("/get-info/:id", jwt, subadminAuth.FetchSubadminById)
-	subadmin.Put("/update-info/:id", jwt, subadminAuth.UpdateSubadmin)
-	subadmin.Put("/change-password/:id", jwt, subadminAuth.ChangeSubadminPassword)
+	subadmin.Get("/get-info/:id", jwt, handlers.UserBlockMiddleware, subadminAuth.FetchSubadminById)
+	subadmin.Put("/update-info/:id", jwt, handlers.UserBlockMiddleware, subadminAuth.UpdateSubadmin)
+	subadmin.Put("/change-password/:id", jwt, handlers.UserBlockMiddleware, subadminAuth.ChangeSubadminPassword)
 
 	// recovery homes
-	subadmin.Post("/add-recovery-home", jwt, home.AddRecoveryHomes)
-	subadmin.Put("/update-recovery-home/:id", jwt, home.UpdateRecoveryHome)
-	subadmin.Get("/get-recovery-homes", jwt, home.GetRecoveryHomes)
-	subadmin.Get("/get-recovery-home/:id", jwt, home.GetRecoveryHomeByID)
-	subadmin.Put("/delete-recovery-home/:id", jwt, home.DeletedRecoveryHome)
-	subadmin.Get("/get-misc-data", jwt, home.FetchAllMiscData)
+	subadmin.Post("/add-recovery-home", jwt, handlers.UserBlockMiddleware, home.AddRecoveryHomes)
+	subadmin.Put("/update-recovery-home/:id", jwt, handlers.UserBlockMiddleware, home.UpdateRecoveryHome)
+	subadmin.Get("/get-recovery-homes", jwt, handlers.UserBlockMiddleware, handlers.UserBlockMiddleware, home.GetRecoveryHomes)
+	subadmin.Get("/get-recovery-home/:id", jwt, handlers.UserBlockMiddleware, home.GetRecoveryHomeByID)
+	subadmin.Put("/delete-recovery-home/:id", jwt, handlers.UserBlockMiddleware, home.DeletedRecoveryHome)
+	subadmin.Get("/get-misc-data", jwt, handlers.UserBlockMiddleware, home.FetchAllMiscData)
 
 	//contactInfo
-	subadmin.Put("/update-contact-info/:id", jwt, contactInfo.UpdateContactInfo)
-	subadmin.Get("/get-contact-info/:id", jwt, contactInfo.FetchContactInfoById)
+	subadmin.Put("/update-contact-info/:id", jwt, handlers.UserBlockMiddleware, contactInfo.UpdateContactInfo)
+	subadmin.Get("/get-contact-info/:id", jwt, handlers.UserBlockMiddleware, contactInfo.FetchContactInfoById)
 
 	//dashboard
-	subadmin.Get("/get-counts", jwt, dashboard.CountAll)
+	subadmin.Get("/get-counts", jwt, handlers.UserBlockMiddleware, dashboard.CountAll)
 }
