@@ -34,7 +34,7 @@ func UserBlockMiddleware(c *fiber.Ctx) error {
 	if isBlocked {
 		return c.Status(statusCode).JSON(ResponseDto{
 			Status:  false,
-			Message: "you are blocked by the administrator",
+			Message: "You are blocked by the administrator",
 		})
 	}
 
@@ -77,7 +77,7 @@ func IsUserBlocked(c *fiber.Ctx) (bool, int, error) {
 			if err == mongo.ErrNoDocuments {
 				return false, fiber.StatusNotFound, fmt.Errorf("no subadmin found")
 			}
-			return false, fiber.StatusInternalServerError, fmt.Errorf("Error getting subadmin: %v\n", err.Error())
+			return false, fiber.StatusInternalServerError, fmt.Errorf("error getting subadmin: %v\n", err.Error())
 		}
 
 		// Check if the subadmin is blocked

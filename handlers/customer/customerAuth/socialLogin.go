@@ -74,7 +74,7 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 				if err == mongo.ErrNoDocuments {
 					return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
 						Status:  false,
-						Message: "Email not found",
+						Message: "email not found",
 					})
 				}
 				return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
