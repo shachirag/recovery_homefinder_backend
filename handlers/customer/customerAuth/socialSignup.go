@@ -5,6 +5,7 @@ import (
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
+	"recovery_homefinder_backend/utils"
 	"strings"
 	"time"
 
@@ -37,6 +38,14 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	err = utils.ValidateEmailCustomerData(&data)
+	if err != nil {
+		return c.Status(400).JSON(customerAuth.SocialCustomerResponseDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+
 	// Check if email is not already used
 	filter := bson.M{
 		"email": strings.ToLower(data.Email),
@@ -53,7 +62,7 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 	if exists > 0 {
 		return c.Status(400).JSON(customerAuth.SocialCustomerResponseDto{
 			Status:  false,
-			Message: "Email is already in use",
+			Message: "email is already in use",
 		})
 	}
 
