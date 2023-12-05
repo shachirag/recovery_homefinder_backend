@@ -141,6 +141,7 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 	claims := jtoken.MapClaims{
 		"Id":    customer.Id,
 		"email": customer.Email,
+		"role":  "user",
 		"exp":   time.Now().Add(month * 6).Unix(),
 	}
 	// Create token
