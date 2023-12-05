@@ -1,7 +1,6 @@
 package customersHandlers
 
 import (
-	"log"
 	"net/http"
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/admin/customers"
@@ -55,7 +54,6 @@ func UpdateUserBlockedStatus(c *fiber.Ctx) error {
 
 	_, err = customerColl.UpdateOne(ctx, filter, update)
 	if err != nil {
-		log.Printf("Failed to update customer blocked status: %v", err)
 		response := customers.UpdateUserStatusResDto{
 			Status:  false,
 			Message: "Failed to update customer blocked status: " + err.Error(),
