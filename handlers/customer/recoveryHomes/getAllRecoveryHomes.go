@@ -101,7 +101,7 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 
 	if paymentType != "" {
 		paymentTypeFilter := strings.Split(paymentType, ",")
-		filter["gender"] = bson.M{"$in": paymentTypeFilter}
+		filter["paymentType"] = bson.M{"$in": paymentTypeFilter}
 	}
 
 	if typeOfStructure != "" {
