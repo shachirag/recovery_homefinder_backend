@@ -57,6 +57,13 @@ func FetchCustomerById(c *fiber.Ctx) error {
 		})
 	}
 
+	var hasPassword bool
+	if customer.Password == "" {
+		hasPassword = false
+	} else {
+		hasPassword = true
+	}
+
 	// Convert customer to the response model (customerRes)
 	customerRes := customerAuth.CustomerData{
 		Id:          customer.Id,
@@ -67,6 +74,7 @@ func FetchCustomerById(c *fiber.Ctx) error {
 		Password:    customer.Password,
 		CreatedAt:   customer.CreatedAt,
 		UpdatedAt:   customer.UpdatedAt,
+		HasPassword: hasPassword,
 	}
 
 	return c.Status(fiber.StatusOK).JSON(customerAuth.GetCustomerResDto{

@@ -1,6 +1,7 @@
 package customerAuthentication
 
 import (
+	"fmt"
 	"os"
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/customer/customerAuth"
@@ -36,6 +37,8 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
+
+	fmt.Println("social signup ",data)
 
 	if data.Email != "" {
 		// Check if email is not already used

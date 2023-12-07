@@ -7,8 +7,8 @@ import (
 )
 
 type GetCustomerResDto struct {
-	Status   bool         `json:"status"`
-	Message  string       `json:"message"`
+	Status   bool          `json:"status"`
+	Message  string        `json:"message"`
 	Customer *CustomerData `json:"data"`
 }
 
@@ -21,4 +21,5 @@ type CustomerData struct {
 	Password    string             `json:"password" bson:"password"`
 	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
+	HasPassword bool               `json:"hasPassword" bson:"hasPassword"`
 }

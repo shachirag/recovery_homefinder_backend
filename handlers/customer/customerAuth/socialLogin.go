@@ -128,14 +128,15 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 	_secret := os.Getenv("JWT_SECRET_KEY")
 	// _token_exp := os.Getenv("JWT_SECRET_KEY_EXPIRE_MINUTES_COUNT")
 	// t, err := utils.CreateToken(user, _secret)
-	month := time.Minute
+	month := (time.Hour * 24) * 30
 	// Create the JWT claims, which includes the user ID and expiry time
 	claims := jtoken.MapClaims{
 		"Id":    customer.Id,
 		"email": customer.Email,
 		"role":  "user",
-		"exp":   time.Now().Add(month * 1).Unix(),
+		"exp":   time.Now().Add(month * 6).Unix(),
 	}
+
 	// Create token
 	token := jtoken.NewWithClaims(jtoken.SigningMethodHS256, claims)
 	// Generate encoded token and send it as response.

@@ -3159,6 +3159,9 @@ const docTemplate = `{
                 "email": {
                     "type": "string"
                 },
+                "hasPassword": {
+                    "type": "boolean"
+                },
                 "id": {
                     "type": "string"
                 },

@@ -69,6 +69,14 @@ func LoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	// Check if the customer has logged in using social media IDs
+	if (customer.GoogleId != "" || customer.AppleId != "") && customer.Password == "" {
+		return c.Status(fiber.StatusBadRequest).JSON(customerAuth.LoginCustomerResDto{
+			Status:  false,
+			Message: "You have previously logged in using a social ID. Please use the respective social ID for login.",
+		})
+	}
+
 	// Ensure customer is not nil before accessing IsBlocked
 	if customer.IsBlocked {
 		return c.Status(fiber.StatusForbidden).JSON(customerAuth.LoginCustomerResDto{
