@@ -94,6 +94,13 @@ func LoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	var hasPassword bool
+	if customer.Password == "" {
+		hasPassword = false
+	} else {
+		hasPassword = true
+	}
+
 	// create auth token
 	_secret := os.Getenv("JWT_SECRET_KEY")
 	// _token_exp := os.Getenv("JWT_SECRET_KEY_EXPIRE_MINUTES_COUNT")
@@ -130,6 +137,7 @@ func LoginCustomer(c *fiber.Ctx) error {
 			PhoneNumber: customerAuth.PhoneNumber(customer.PhoneNumber),
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
+			HasPassword: hasPassword,
 		},
 		Token: _token,
 	})

@@ -269,6 +269,8 @@ definitions:
         type: string
       googleId:
         type: string
+      hasPassword:
+        type: boolean
       id:
         type: string
       image:

@@ -3230,6 +3230,9 @@ const docTemplate = `{
                 "googleId": {
                     "type": "string"
                 },
+                "hasPassword": {
+                    "type": "boolean"
+                },
                 "id": {
                     "type": "string"
                 },

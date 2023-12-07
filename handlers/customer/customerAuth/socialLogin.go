@@ -117,6 +117,13 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	var hasPassword bool
+	if customer.Password == "" {
+		hasPassword = false
+	} else {
+		hasPassword = true
+	}
+
 	// if customer != nil && customer.IsBlocked {
 	// 	return c.Status(fiber.StatusForbidden).JSON(customerAuth.SocialLoginCustomerResDto{
 	// 		Status:  false,
@@ -161,6 +168,7 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 			PhoneNumber: customerAuth.PhoneNumber(customer.PhoneNumber),
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
+			HasPassword: hasPassword,
 		},
 		Token: _token,
 	})

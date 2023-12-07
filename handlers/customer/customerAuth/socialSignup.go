@@ -1,7 +1,6 @@
 package customerAuthentication
 
 import (
-	"fmt"
 	"os"
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/customer/customerAuth"
@@ -37,8 +36,6 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
-
-	fmt.Println("social signup ",data)
 
 	if data.Email != "" {
 		// Check if email is not already used
@@ -95,6 +92,13 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	var hasPassword bool
+	if customer.Password == "" {
+		hasPassword = false
+	} else {
+		hasPassword = true
+	}
+
 	// create auth token
 	_secret := os.Getenv("JWT_SECRET_KEY")
 	// _token_exp := os.Getenv("JWT_SECRET_KEY_EXPIRE_MINUTES_COUNT")
@@ -131,6 +135,7 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 			PhoneNumber: customerAuth.PhoneNumber(customer.PhoneNumber),
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
+			HasPassword: hasPassword,
 		},
 		Token: _token,
 	})

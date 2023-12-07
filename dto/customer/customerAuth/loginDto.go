@@ -28,6 +28,7 @@ type CustomerResDto struct {
 	GoogleId    string             `json:"googleId" bson:"googleId"`
 	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
+	HasPassword bool               `json:"hasPassword" bson:"hasPassword"`
 }
 
 type PhoneNumber struct {

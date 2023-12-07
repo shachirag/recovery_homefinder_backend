@@ -81,13 +81,15 @@ func ChangeCustomerPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	// Validate the current password
-	err = bcrypt.CompareHashAndPassword([]byte(customer.Password), []byte(data.CurrentPassword))
-	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(customerAuth.ChangeCustomerPasswordResDto{
-			Status:  false,
-			Message: "Current password is incorrect",
-		})
+	if data.CurrentPassword != "" {
+		// Validate the current password
+		err = bcrypt.CompareHashAndPassword([]byte(customer.Password), []byte(data.CurrentPassword))
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(customerAuth.ChangeCustomerPasswordResDto{
+				Status:  false,
+				Message: "Current password is incorrect",
+			})
+		}
 	}
 
 	// Hash the new password
