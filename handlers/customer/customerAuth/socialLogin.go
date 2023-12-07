@@ -64,7 +64,7 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 	}
 
 	// Find the user with email address from client
-	err = customerColl.FindOne(ctx, filter).Decode(customer)
+	err = customerColl.FindOne(ctx, filter).Decode(&customer)
 	if err != nil {
 		// If SocialId doesn't match and Email is available
 		if data.Email != "" {
@@ -117,17 +117,24 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	// if customer != nil && customer.IsBlocked {
+	// 	return c.Status(fiber.StatusForbidden).JSON(customerAuth.SocialLoginCustomerResDto{
+	// 		Status:  false,
+	// 		Message: "You are blocked by the administrator",
+	// 	})
+	// }
+
 	// create auth token
 	_secret := os.Getenv("JWT_SECRET_KEY")
 	// _token_exp := os.Getenv("JWT_SECRET_KEY_EXPIRE_MINUTES_COUNT")
 	// t, err := utils.CreateToken(user, _secret)
-	month := (time.Hour * 24) * 30
+	month := time.Minute
 	// Create the JWT claims, which includes the user ID and expiry time
 	claims := jtoken.MapClaims{
 		"Id":    customer.Id,
 		"email": customer.Email,
 		"role":  "user",
-		"exp":   time.Now().Add(month * 6).Unix(),
+		"exp":   time.Now().Add(month * 1).Unix(),
 	}
 	// Create token
 	token := jtoken.NewWithClaims(jtoken.SigningMethodHS256, claims)

@@ -11,7 +11,7 @@ import (
 
 var (
 	charSet = aws.String("UTF-8")
-	sender  = aws.String("recoveryHomefinder@yopmail.com")
+	sender  = aws.String("Director@lighthouse.house")
 	subject = aws.String("Password for Subadmin")
 )
 
