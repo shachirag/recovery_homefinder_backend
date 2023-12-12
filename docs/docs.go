@@ -3870,6 +3870,9 @@ const docTemplate = `{
                 "bedsAvailable": {
                     "type": "integer"
                 },
+                "createdBy": {
+                    "type": "string"
+                },
                 "description": {
                     "type": "string"
                 },

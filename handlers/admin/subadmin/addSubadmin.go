@@ -106,7 +106,7 @@ func AddSubAdmin(c *fiber.Ctx) error {
 	websiteUrl := "https://5siu83srqm.us-east-1.awsapprunner.com"
 
 	// sending password om subAdmin email
-	_, err = utils.SendEmailForSubadmin(data.Email, data.Name, string(password), websiteUrl)
+	err = utils.SendPasswordTransactionalEmail(data.Email, data.Name, string(password), websiteUrl)
 	if err != nil {
 		return c.Status(500).JSON(subadmins.AddSubadminResDto{
 			Status:  false,

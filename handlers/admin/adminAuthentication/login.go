@@ -127,11 +127,20 @@ func LoginAdmin(c *fiber.Ctx) error {
 	}
 
 	// Send OTP to the provided email
-	_, err = utils.SendEmailForLogin(data.Email, otp)
+	// _, err = utils.SendEmailForLogin(data.Email, otp)
+	// if err != nil {
+	// 	return c.Status(500).JSON(adminAuth.LoginAdminResDto{
+	// 		Status:  false,
+	// 		Message: "Internal server error while sending OTP via email: " + err.Error(),
+	// 	})
+	// }
+
+	// Sending email to the recipient with the OTP
+	err = utils.SendTransactionalLoginEmail(data.Email, otp)
 	if err != nil {
-		return c.Status(500).JSON(adminAuth.LoginAdminResDto{
+		return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
 			Status:  false,
-			Message: "Internal server error while sending OTP via email: " + err.Error(),
+			Message: "Internal server error, while sending email: " + err.Error(),
 		})
 	}
 

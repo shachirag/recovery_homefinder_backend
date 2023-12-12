@@ -71,6 +71,7 @@ func GetRecoveryHomeByID(c *fiber.Ctx) error {
 			Description:                 recoveryHome.Description,
 			TypeOfStructure:             recoveryHome.TypeOfStructure,
 			Images:                      recoveryHome.Images,
+			CreatedBy:                   recoveryHome.CreatedBy.Type,
 			// Images:                      []string{},
 		},
 	}
