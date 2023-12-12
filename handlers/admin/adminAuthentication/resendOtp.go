@@ -2,8 +2,8 @@ package adminAuthentication
 
 import (
 	"recovery_homefinder_backend/database"
-	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/dto/admin/adminAuth"
+	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
 	"time"
 
@@ -69,7 +69,7 @@ func ResendOTP(c *fiber.Ctx) error {
 	}
 
 	// Resending email to the recipient with the new OTP
-	_, err = utils.SendEmail(data.Email, newOTP)
+	err = utils.SendTransactionalEmail(data.Email, newOTP)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ResendOtpResDto{
 			Status:  false,
