@@ -45,12 +45,12 @@ func LoginAdmin(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
-
+	email := strings.ToLower(data.Email)
 	// Find the user with email address in admin collection
-	err = adminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&admin)
+	err = adminColl.FindOne(ctx, bson.M{"email": email}).Decode(&admin)
 	if err != nil {
 		// If not found in admin collection, check subadmin collection
-		err = subadminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&subadmin)
+		err = subadminColl.FindOne(ctx, bson.M{"email": email}).Decode(&subadmin)
 		if err != nil {
 			// Check if there is no documents found error in both collections
 			if err == mongo.ErrNoDocuments {
@@ -134,7 +134,7 @@ func LoginAdmin(c *fiber.Ctx) error {
 	// }
 
 	// Sending email to the recipient with the OTP
-	err = utils.SendTransactionalLoginEmail(data.Email, otp)
+	err = utils.SendTransactionalLoginEmail(email, otp)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
 			Status:  false,
