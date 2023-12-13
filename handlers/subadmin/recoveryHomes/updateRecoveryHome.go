@@ -74,7 +74,7 @@ func UpdateRecoveryHome(c *fiber.Ctx) error {
 
 		// Generate a unique filename for each image
 		id := primitive.NewObjectID()
-		fileName := fmt.Sprintf("recoveryHome/%v-pic-%s", id.Hex(), formFile.Filename)
+		fileName := fmt.Sprintf("recovery_home/%v-pic-%s", id.Hex(), formFile.Filename)
 
 		// Upload the image to S3 and get the S3 URL
 		imageURL, err := utils.UploadToS3(fileName, file)

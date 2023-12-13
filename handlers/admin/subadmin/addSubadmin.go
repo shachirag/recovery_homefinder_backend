@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math/rand"
+	"os"
 	"recovery_homefinder_backend/database"
 	subadmins "recovery_homefinder_backend/dto/admin/subadmin"
 	"recovery_homefinder_backend/entity"
@@ -103,10 +104,10 @@ func AddSubAdmin(c *fiber.Ctx) error {
 		password[i] = charset[rand.Intn(len(charset))]
 	}
 
-	websiteUrl := "https://5siu83srqm.us-east-1.awsapprunner.com"
+	adminPanelUrl := os.Getenv("ADMIN_PANEL_URL")
 
 	// sending password om subAdmin email
-	err = utils.SendPasswordTransactionalEmail(data.Email, data.Name, string(password), websiteUrl)
+	err = utils.SendPasswordTransactionalEmail(data.Email, data.Name, string(password), adminPanelUrl)
 	if err != nil {
 		return c.Status(500).JSON(subadmins.AddSubadminResDto{
 			Status:  false,
