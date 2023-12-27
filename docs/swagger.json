@@ -3063,6 +3063,9 @@
                 },
                 "updatedAt": {
                     "type": "string"
+                },
+                "url": {
+                    "type": "string"
                 }
             }
         },
@@ -3104,6 +3107,9 @@
                     "type": "string"
                 },
                 "phoneNumber": {
+                    "type": "string"
+                },
+                "url": {
                     "type": "string"
                 }
             }
@@ -4076,6 +4082,9 @@
                     "$ref": "#/definitions/customers.PhoneNumber"
                 },
                 "updatedAt": {
+                    "type": "string"
+                },
+                "url": {
                     "type": "string"
                 }
             }

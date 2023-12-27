@@ -97,6 +97,7 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 						"dialCode": data.DialCode,
 						"number":   data.PhoneNumber,
 					},
+					"url": data.Url,
 					"updatedAt": time.Now().UTC(),
 				},
 			},
@@ -122,6 +123,7 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 					"dialCode": data.DialCode,
 					"number":   data.PhoneNumber,
 				},
+				"createdBy.contactInfo.url": data.Url,
 				"createdBy.contactInfo.updatedAt": time.Now().UTC(),
 			},
 		}

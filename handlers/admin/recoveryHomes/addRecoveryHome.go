@@ -127,6 +127,7 @@ func AddRecoveryHomes(c *fiber.Ctx) error {
 				Name:        admin.ContactInfo.Name,
 				Email:       admin.ContactInfo.Email,
 				PhoneNumber: admin.ContactInfo.PhoneNumber,
+				Url: admin.ContactInfo.Url,
 				UpdatedAt:   admin.ContactInfo.UpdatedAt,
 			},
 		},

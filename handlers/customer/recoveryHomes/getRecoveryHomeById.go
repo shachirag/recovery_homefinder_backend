@@ -80,6 +80,7 @@ func GetRecoverHomeByID(c *fiber.Ctx) error {
 				Name:        recoverHome.CreatedBy.ContactInfo.Name,
 				Email:       recoverHome.CreatedBy.ContactInfo.Email,
 				PhoneNumber: customers.PhoneNumber(recoverHome.CreatedBy.ContactInfo.PhoneNumber),
+				Url:   recoverHome.CreatedBy.ContactInfo.Url,
 				UpdatedAt:   recoverHome.CreatedBy.ContactInfo.UpdatedAt,
 			},
 		},

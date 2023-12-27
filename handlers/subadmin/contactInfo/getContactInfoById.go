@@ -69,6 +69,7 @@ func FetchContactInfoById(c *fiber.Ctx) error {
 		Name:        subadminEntity.ContactInfo.Name,
 		Email:       subadminEntity.ContactInfo.Email,
 		PhoneNumber: contactInfo.PhoneNumber(subadminEntity.ContactInfo.PhoneNumber),
+		Url:   subadminEntity.ContactInfo.Url,
 		UpdatedAt:   subadminEntity.ContactInfo.UpdatedAt,
 	}
 

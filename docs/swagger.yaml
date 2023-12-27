@@ -166,6 +166,8 @@ definitions:
         $ref: '#/definitions/contactInfos.PhoneNumber'
       updatedAt:
         type: string
+      url:
+        type: string
     type: object
   contactInfos.GetContactInfosResDto:
     properties:
@@ -192,6 +194,8 @@ definitions:
       name:
         type: string
       phoneNumber:
+        type: string
+      url:
         type: string
     type: object
   contactInfos.UpdateContactInfoResDto:
@@ -822,6 +826,8 @@ definitions:
       phoneNumber:
         $ref: '#/definitions/customers.PhoneNumber'
       updatedAt:
+        type: string
+      url:
         type: string
     type: object
   recoveryHome.LikeUnlikeRecoveryHomeResDto:

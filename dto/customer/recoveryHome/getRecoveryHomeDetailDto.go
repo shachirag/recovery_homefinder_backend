@@ -36,6 +36,7 @@ type ContactInfo struct {
 	Name        string                `json:"name" bson:"name"`
 	Email       string                `json:"email" bson:"email"`
 	PhoneNumber customers.PhoneNumber `json:"phoneNumber" bson:"phoneNumber"`
+	Url string `json:"url" bson:"url"`
 	UpdatedAt   time.Time             `json:"updatedAt" bson:"updatedAt"`
 }
 
