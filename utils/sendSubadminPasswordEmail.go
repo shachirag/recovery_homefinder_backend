@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 
 	"github.com/sendgrid/sendgrid-go"
 	"github.com/sendgrid/sendgrid-go/helpers/mail"
@@ -36,61 +37,91 @@ func SendPasswordTransactionalEmail(to string, subadminName string, link string,
 
 // GeneratePasswordResetEmail generates an HTML email body for password reset with CSS
 func GeneratePasswordSubadminBodyEmail(email string, subadminName string, otp string, websiteUrl string) string {
-	htmlContent := fmt.Sprintf(`
-	<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Recovery Home Finder - Subadmin Welcome</title>
-        <!--[if mso]><style type="text/css">body, table, td, a { font-family: Arial, Helvetica, sans-serif !important; }</style><![endif]-->
-    </head>
-    <body style="font-family: Helvetica, Arial, sans-serif; margin: 0px; padding: 0px; background-color: #ffffff;">
-        <table role="presentation"
-            style="width: 100%%; border-collapse: collapse; border: 0px; border-spacing: 0px; font-family: Arial, Helvetica, sans-serif; background-color: rgb(255, 255, 255);">
-            <tbody>
-                <tr>
-                    <td align="left" style="padding: 1rem 2rem; vertical-align: top; width: 100%%;">
-                        <table role="presentation" style="max-width: 600px; border-collapse: collapse; border: 0px; border-spacing: 0px; text-align: left; margin: 0 auto;">
-                            <tbody>
-                                <tr>
-                                    <td style="padding: 40px 0px 0px;">
-                                        <div style="padding-bottom: 20px;"><img src="%v/homeFinderLogo/recoveryHomefinderLogo.png" alt="recoveryHome" style="width: 100px;"><strong>Recovery Home Finder</strong></div>
-                                        <div style="padding: 20px; background-color: rgb(237, 237, 237);">
-                                            <div style="color: rgb(19, 17, 18);">
-                                                <h3>Welcome as Sub-admin in Recovery Homefinder</h3>
-                                                <p style="margin-bottom: 16px;">Dear %v,</p>
-                                                <p style="margin-bottom: 16px;">I hope this email finds you well. We are delighted to inform you that you have been appointed as a Sub-Admin for Recovery Homefinder</p>
-                                                <p style="margin-bottom: 16px;"><strong>Login Credentials:</strong></p>
-                                                <ol style="padding-left: 20px;">
-                                                    <li>Email: %v</li>
-                                                    <li>Temporary Password: %v</li>
-                                                </ol>
-                                                <p style="margin-bottom: 16px;">URL: <a href="%v">%v</a></p>
-                                                <p style="margin-bottom: 16px;"><strong>First Steps:</strong></p>
-                                                <ol style="padding-left: 20px;">
-                                                    <li>Login using the provided credentials.</li>
-                                                    <li>Change your password to something secure immediately.</li>
-                                                    <li>Familiarize yourself with your responsibilities and team members.</li>
-                                                </ol>
-                                                <p style="margin-bottom: 16px;">Best regards,</p>
-                                                <p style="margin-bottom: 16px;">ADMIN</p>
-                                            </div>
-                                        </div>
-                                        <div style="color: rgb(254, 98, 98); text-align: center;">
-                                            <p style="margin-bottom: 16px;">Made with ♥ in UK</p>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </body>
+	htmlContent := `
+	<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        table {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <tr>
+        <th colspan="2" style="text-align: left; padding: 15px; background-color: #fff; color: white;">
+        <a href="#" style="display: flex; font-size: 16px; color: #333; text-decoration:none;"><img src="[App_Url]/homeFinderLogo/recoveryHomefinderLogo.png" alt="recoveryHome" style="width:100px;"><span style="dislay:Inline-block; padding-top:20px;">recoveryHome</span></a>
+    </th>
+        </tr>
+        <tr>
+            <td style="border: none;">
+                <h2>Welcome as Sub-admin in Recovery Homefinder</h2>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="padding: 15px;">
+                <p>Dear [Subadmin_Name],</p>
+                <p>I hope this email finds you well. We are delighted to inform you that you have been appointed as a
+                    Sub-Admin for Recovery Homefinder
+                </p>
+                <p><B>Login Credentials:</B></p>
+                <p>1 Email:
+                    <a href="">[Email]</a>
+                </p>
+                <p>2 Temporary Password: <b>[Password]</b></p>
+                <p>URL:
+                    <a href="[Website_Url]">[Website_Url]</a></p>
+                <p>First Steps:<br>
+                    1 Login using the provided credentials.<br>
+                    2 Change your password to something secure immediately.<br>
+                    3 Familiarize yourself with your responsibilities and team members.<br>
+                </p>
+                <p>Best Regards,<br> <b>Admin</b></p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center; padding: 15px; background-color: #f4f4f4;">
+                <p>This is a notification email from <b>Recovery Home Finder Team</b>. Please do not reply to this
+                    email.</p>
+            </td>
+        </tr>
+    </table>
+</body>
+
 </html>
-	`, os.Getenv("S3_BUCKET_URL"), subadminName, email, otp, websiteUrl, websiteUrl)
+	`
+	htmlContent = strings.ReplaceAll(htmlContent, "[Subadmin_Name]", subadminName)
+	htmlContent = strings.ReplaceAll(htmlContent, "[App_Url]", os.Getenv("S3_BUCKET_URL"))
+	htmlContent = strings.ReplaceAll(htmlContent, "[Email]", email)
+	htmlContent = strings.ReplaceAll(htmlContent, "[Password]", otp)
+	htmlContent = strings.ReplaceAll(htmlContent, "[Website_Url]", websiteUrl)
 
 	return htmlContent
 }

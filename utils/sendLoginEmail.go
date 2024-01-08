@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 
 	"github.com/sendgrid/sendgrid-go"
 	"github.com/sendgrid/sendgrid-go/helpers/mail"
@@ -11,12 +12,12 @@ import (
 
 var subject5 = "OTP for Login"
 
-func SendTransactionalLoginEmail(to string, otp string) error {
+func SendTransactionalLoginEmail(to string, name, otp string) error {
 	from := mail.NewEmail("Recovery Homefinder", "mail@recoveryhomefinder.com ")
 	subject := subject5
 	toEmail := mail.NewEmail("Recipient", to)
 	plainTextContent := fmt.Sprintf("Use this OTP for Login: %s", otp)
-	htmlContent := GeneratePasswordBodyEmail(otp)
+	htmlContent := GenerateLoginPasswordBodyEmail(name, otp)
 
 	message := mail.NewSingleEmail(from, subject, toEmail, plainTextContent, htmlContent)
 	client := sendgrid.NewSendClient(os.Getenv("SENDGRID_API_KEY"))
@@ -35,54 +36,82 @@ func SendTransactionalLoginEmail(to string, otp string) error {
 }
 
 // GeneratePasswordResetEmail generates an HTML email body for password reset with CSS
-func GeneratePasswordBodyEmail(otp string) string {
-	htmlContent := fmt.Sprintf(`
-	<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+func GenerateLoginPasswordBodyEmail(name string, otp string) string {
+	htmlContent := `<!DOCTYPE html>
+	<html lang="en">
+	
 	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Reset your password and login</title>
-		<!--[if mso]><style type="text/css">body, table, td, a { font-family: Arial, Helvetica, sans-serif !important; }</style><![endif]-->
+		<title></title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				line-height: 1.6;
+				margin: 0;
+				padding: 0;
+			}
+	
+			table {
+				width: 100%;
+				max-width: 600px;
+				margin: 0 auto;
+			}
+	
+			th,
+			td {
+				padding: 10px;
+				text-align: left;
+				border-bottom: 1px solid #ddd;
+			}
+	
+			th {
+				background-color: #4CAF50;
+				color: white;
+			}
+		</style>
 	</head>
-	<body style="font-family: Helvetica, Arial, sans-serif; margin: 0px; padding: 0px; background-color: #ffffff;">
-		<table role="presentation"
-			style="width: 100%%; border-collapse: collapse; border: 0px; border-spacing: 0px; font-family: Arial, Helvetica, sans-serif; background-color: rgb(255, 255, 255);">
-			<tbody>
-				<tr>
-					<td align="center" style="padding: 1rem 2rem; vertical-align: top; width: 100%%;">
-						<table role="presentation" style="max-width: 600px; border-collapse: collapse; border: 0px; border-spacing: 0px; text-align: left;">
-							<tbody>
-								<tr>
-									<td style="padding: 40px 0px 0px;">
-										<div style="text-align: center;">
-											<div style="padding-bottom: 20px;"><img src="%v/homeFinderLogo/recoveryHomefinderLogo.png" alt="recoveryHome" style="width: 100px;"></div>
-										</div>
-										<div style="padding: 20px; background-color: rgb(237, 237, 237);">
-											<div style="color: rgb(19, 17, 18); text-align: center;">
-												<h3>OTP for Login</h3>
-												<p style="padding-bottom: 16px">Please use the 6-digit OTP below for login.</p>
-												<center style="padding-top: 8px; padding-bottom: 20px;"><strong style="font-size: 170%%;">%v</strong></center>
+	
+	<body>
+		<table>
+			<tr>
+			<th colspan="2" style="text-align: left; padding: 15px; background-color: #fff; color: white;">
+			<a href="#" style="display: flex; font-size: 16px; color: #333; text-decoration:none;"><img src="[App_Url]/homeFinderLogo/recoveryHomefinderLogo.png" alt="recoveryHome" style="width:100px;"><span style="dislay:Inline-block; padding-top:20px;">recoveryHome</span></a>
+		</th>
+			</tr>
+			<tr>
+				<td style="border: none;">
+					<h2>Subject: Admin Panel Access - One-Time Password (OTP) Request</h2>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" style="padding: 15px;">
+					<p>Dear [Admin's Name],</p>
 
-												<p style="padding-bottom: 16px">If you didn’t request this, you can ignore this email.</p>
-
-												<p style="padding-bottom: 16px">Thanks,<br><em><strong>Recovery Homefinder</strong></em></p>
-											</div>
-										</div>
-										<div style="padding-top: 20px; color: rgb(254, 98, 98); text-align: center;">
-											<p style="padding-bottom: 16px">Made with ♥ in UK</p>
-										</div>
-									</td>
-								</tr>
-							</tbody>
-						</table>
-					</td>
-				</tr>
-			</tbody>
+					<p><B>OTP: [Your OTP Code]</B></p>
+					<p>If you did not initiate this request or if you have any concerns about the security of your admin
+						access, please contact our support team immediately at at Support@recoveryhomefinder.com.
+					</p>
+					<p>Please be advised that the provided OTP is valid for a limited time and can only be used once. If you
+						do not use it within the specified timeframe, you will need to request a new OTP.</p>
+					<p>Thank you for your continued commitment to the security of Recovery Homefinder.<br>
+					</p>
+					<p>Best Regards,<br> <b>The Recovery Homefinder Admin Team</b></p>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" style="text-align: center; padding: 15px; background-color: #f4f4f4;">
+					<p>This is a notification email from <b>Recovery Home Finder Team</b>. Please do not reply to this
+						email.</p>
+				</td>
+			</tr>
 		</table>
 	</body>
-</html>
-	`, os.Getenv("S3_BUCKET_URL"), otp)
-
+	
+	</html>
+	`
+	htmlContent = strings.ReplaceAll(htmlContent, "[Your OTP Code]", otp)
+	htmlContent = strings.ReplaceAll(htmlContent, "[Admin's Name]", name)
+	htmlContent = strings.ReplaceAll(htmlContent, "[App_Url]", os.Getenv("S3_BUCKET_URL"))
 	return htmlContent
 }

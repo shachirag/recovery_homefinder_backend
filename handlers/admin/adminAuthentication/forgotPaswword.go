@@ -40,6 +40,8 @@ func ForgotPassword(c *fiber.Ctx) error {
 		})
 	}
 
+	var name string
+
 	// Find the admin with email address from client in admin collection
 	err = adminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&admin)
 	if err != nil {
@@ -58,11 +60,14 @@ func ForgotPassword(c *fiber.Ctx) error {
 					Message: "No admin or subadmin found with the provided email",
 				})
 			}
-			return c.Status(500).JSON(adminAuth.AdminForgotPasswordResDto{
-				Status:  false,
-				Message: "Internal server error, while getting the subadmin: " + err.Error(),
-			})
+				return c.Status(500).JSON(adminAuth.AdminForgotPasswordResDto{
+					Status:  false,
+					Message: "Internal server error, while getting the subadmin: " + err.Error(),
+				})
 		}
+		name = subadmin.Name
+	} else {
+		name = admin.Name
 	}
 
 	// Check if the subadmin is blocked
@@ -92,7 +97,7 @@ func ForgotPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	err = utils.SendTransactionalEmail(data.Email, otp)
+	err = utils.SendTransactionalEmail(data.Email, name, otp)
 	if err != nil {
 		return c.Status(500).JSON(adminAuth.AdminForgotPasswordResDto{
 			Status:  false,

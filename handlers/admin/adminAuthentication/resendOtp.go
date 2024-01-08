@@ -67,9 +67,9 @@ func ResendOTP(c *fiber.Ctx) error {
 			Message: "Failed to update OTP in the database: " + err.Error(),
 		})
 	}
-
+	// fmt.Print(newOTP)
 	// Resending email to the recipient with the new OTP
-	err = utils.SendTransactionalEmail(data.Email, newOTP)
+	err = utils.SendResendOtpTransactionalEmail(data.Email, newOTP)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ResendOtpResDto{
 			Status:  false,

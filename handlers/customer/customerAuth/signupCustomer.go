@@ -106,6 +106,6 @@ func SignupCustomer(c *fiber.Ctx) error {
 
 	return c.Status(fiber.StatusOK).JSON(customerAuth.CustomerResponseDto{
 		Status:  true,
-		Message: "otp send successfully",
+		Message: "OTP send successfully",
 	})
 }

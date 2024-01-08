@@ -125,17 +125,21 @@ func LoginAdmin(c *fiber.Ctx) error {
 		})
 	}
 
-	// Send OTP to the provided email
-	// _, err = utils.SendEmailForLogin(data.Email, otp)
-	// if err != nil {
-	// 	return c.Status(500).JSON(adminAuth.LoginAdminResDto{
-	// 		Status:  false,
-	// 		Message: "Internal server error while sending OTP via email: " + err.Error(),
-	// 	})
-	// }
+	var name string
+
+	if subadmin.Id != primitive.NilObjectID {
+		name = subadmin.Name
+	} else if admin.Id != primitive.NilObjectID {
+		name = admin.Name
+	} else {
+		return c.Status(404).JSON(adminAuth.LoginAdminResDto{
+			Status:  false,
+			Message: "No admin or subadmin found with the provided email",
+		})
+	}
 
 	// Sending email to the recipient with the OTP
-	err = utils.SendTransactionalLoginEmail(email, otp)
+	err = utils.SendTransactionalLoginEmail(email, name, otp)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
 			Status:  false,

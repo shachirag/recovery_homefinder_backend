@@ -56,7 +56,7 @@ func AdminSetupsRoutes(app *fiber.App) {
 	admin.Get("/get-customer/:id", jwt, customersHandlers.FetchCustomerById)
 
 	// subadmin
-	admin.Post("/add-subadmin", jwt, subadminHandlers.AddSubAdmin)
+	admin.Post("/add-subadmin",  subadminHandlers.AddSubAdmin)
 	admin.Get("/get-subadmins", jwt, subadminHandlers.GetSubadmins)
 	admin.Get("/get-subadmin/:id", jwt, subadminHandlers.FetchSubadminId)
 	admin.Put("/update-subadmin-status/:id", jwt, subadminHandlers.UpdateSubadminBlockedStatus)

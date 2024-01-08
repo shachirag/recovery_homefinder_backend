@@ -83,7 +83,7 @@ func ForgotPassword(c *fiber.Ctx) error {
 	}
 
 	// Sending email to the recipient with the OTP
-	err = utils.SendTransactionalEmail(data.Email, otp)
+	err = utils.SendTransactionalEmail(data.Email, customer.Name, otp)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
 			Status:  false,
