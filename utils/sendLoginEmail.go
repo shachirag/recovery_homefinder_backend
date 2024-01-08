@@ -81,7 +81,7 @@ func GenerateLoginPasswordBodyEmail(name string, otp string) string {
 			</tr>
 			<tr>
 				<td style="border: none;">
-					<h2>Subject: Admin Panel Access - One-Time Password (OTP) Request</h2>
+					<h2>Admin Panel Access - One-Time Password (OTP) Request</h2>
 				</td>
 			</tr>
 			<tr>
@@ -101,7 +101,7 @@ func GenerateLoginPasswordBodyEmail(name string, otp string) string {
 			</tr>
 			<tr>
 				<td colspan="2" style="text-align: center; padding: 15px; background-color: #f4f4f4;">
-					<p>This is a notification email from <b>Recovery Home Finder Team</b>. Please do not reply to this
+					<p>This is a notification email from <b>Recovery Homefinder Team</b>. Please do not reply to this
 						email.</p>
 				</td>
 			</tr>

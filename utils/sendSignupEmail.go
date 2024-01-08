@@ -109,7 +109,7 @@ func GeneratePasswordSignupBodyEmail(otp string) string {
 			</tr>
 			<tr>
 				<td colspan="2" style="text-align: center; padding: 15px; background-color: #f4f4f4;">
-					<p>This is a notification email from <b>Recovery Home Finder Team</b>. Please do not reply to this email.</p>
+					<p>This is a notification email from <b>Recovery Homefinder Team</b>. Please do not reply to this email.</p>
 				</td>
 			</tr>
 		</table>

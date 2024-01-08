@@ -77,12 +77,12 @@ func GeneratePasswordLoginBodyEmail(name string, otp string) string {
 		<table>
 			<tr>
 			<th colspan="2" style="text-align: left; padding: 15px; background-color: #fff; color: white;">
-			<a href="#" style="display: flex; font-size: 16px; color: #333; text-decoration:none;"><img src="[App_Url]/homeFinderLogo/recoveryHomefinderLogo.png" alt="recoveryHome" style="width:100px;"><span style="dislay:Inline-block; padding-top:20px;">recoveryHome</span></a>
+			<a href="#" style="display: flex; font-size: 16px; color: #333; text-decoration:none;"><img src="[App_Url]/homeFinderLogo/recoveryHomefinderLogo.png" alt="recoveryHome" style="width:100px;"></a>
 		</th>
 			</tr>
 			<tr>
 				<td style="border: none;">
-					<h2>Subject: Password Reset Request for Your Recovery Homefinder Account</h2>
+					<h2>Password Reset Request for Your Recovery Homefinder Account</h2>
 				</td>
 			</tr>
 			<tr>
@@ -103,7 +103,7 @@ func GeneratePasswordLoginBodyEmail(name string, otp string) string {
 			</tr>
 			<tr>
 				<td colspan="2" style="text-align: center; padding: 15px; background-color: #f4f4f4;">
-					<p>This is a notification email from <b>Recovery Home Finder Team</b>. Please do not reply to this
+					<p>This is a notification email from <b>Recovery Homefinder Team</b>. Please do not reply to this
 						email.</p>
 				</td>
 			</tr>
