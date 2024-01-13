@@ -36,7 +36,7 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 	}
 
 	// Find the user with email address from client
-	err = customerColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&customer)
+	err = customerColl.FindOne(ctx, bson.M{"email": data.Email, "isDeleted": false}).Decode(&customer)
 	if err != nil {
 		// Check if there is no documents found error
 		if err == mongo.ErrNoDocuments {
