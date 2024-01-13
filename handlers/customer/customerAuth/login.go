@@ -44,8 +44,10 @@ func LoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	filter := bson.M{"email": data.Email, "isDeleted": false}
+
 	// Find the user with email address from client
-	err = customerColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&customer)
+	err = customerColl.FindOne(ctx, filter).Decode(&customer)
 	if err != nil {
 		// Check if there is no documents found error
 		if err == mongo.ErrNoDocuments {

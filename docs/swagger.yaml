@@ -2240,6 +2240,32 @@ paths:
       summary: Change customer Password
       tags:
       - customer authorization
+  /customer/delete-account/{id}:
+    put:
+      consumes:
+      - application/json
+      description: delete account
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: customer ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/customers.UpdateUserStatusResDto'
+      summary: delete account
+      tags:
+      - customer authorization
   /customer/forgot-password:
     post:
       consumes:

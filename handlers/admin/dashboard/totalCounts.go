@@ -50,7 +50,7 @@ func CountAll(c *fiber.Ctx) error {
 	}
 
 	// Define filters for each collection
-	customerFilter := bson.M{"isBlocked": false}
+	customerFilter := bson.M{"isBlocked": false, "isDeleted": false}
 	recoveryHomeFilter := bson.M{"isDeleted": false, "createdBy.id": objadminID}
 	subadminFilter := bson.M{"isBlocked": false}
 

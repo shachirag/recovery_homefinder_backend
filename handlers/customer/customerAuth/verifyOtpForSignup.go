@@ -122,6 +122,7 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),
 		IsBlocked: false,
+		IsDeleted: false,
 	}
 
 	_, err = customerColl.InsertOne(ctx, customer)

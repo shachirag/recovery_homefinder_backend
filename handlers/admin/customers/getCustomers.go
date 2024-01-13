@@ -34,7 +34,7 @@ func GetCustomers(c *fiber.Ctx) error {
 
 	customersColl := database.GetCollection("customers")
 
-	filter := bson.M{}
+	filter := bson.M{"isDeleted": false}
 
 	if name != "" {
 		filter["name"] = bson.M{"$regex": name, "$options": "i"}

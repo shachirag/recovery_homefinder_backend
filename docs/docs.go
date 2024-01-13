@@ -1338,6 +1338,45 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/delete-account/{id}": {
+            "put": {
+                "description": "delete account",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "customer authorization"
+                ],
+                "summary": "delete account",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/customers.UpdateUserStatusResDto"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/forgot-password": {
             "post": {
                 "description": "Forgot Password",

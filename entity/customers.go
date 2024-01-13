@@ -17,6 +17,7 @@ type (
 		UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
 		PhoneNumber PhoneNumber        `json:"phoneNumber" bson:"phoneNumber"`
 		IsBlocked   bool               `bson:"isBlocked" json:"isBlocked"`
+		IsDeleted   bool               `bson:"isDeleted" json:"isDeleted"`
 		GoogleId    string             `bson:"googleId" json:"googleId"`
 		AppleId     string             `bson:"appleId" json:"appleId"`
 	}

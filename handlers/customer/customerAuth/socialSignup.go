@@ -70,6 +70,7 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),
 		IsBlocked: false,
+		IsDeleted: false,
 	}
 
 	// Check the social login type and set the respective field
