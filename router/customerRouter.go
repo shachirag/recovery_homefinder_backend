@@ -34,7 +34,7 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer.Put("/update-customer-data/:id", jwt, handlers.UserBlockMiddleware, customerAuthentication.UpdateCustomer)
 	customer.Put("/change-password/:id", jwt, handlers.UserBlockMiddleware, customerAuthentication.ChangeCustomerPassword)
 	customer.Get("/get-customer-data/:id", jwt, handlers.UserBlockMiddleware, customerAuthentication.FetchCustomerById)
-	customer.Put("/delete-account/:id", customerAuthentication.DeleteAccount)
+	customer.Put("/delete-account/:id", jwt, customerAuthentication.DeleteAccount)
 
 	// recovery homes
 	customer.Get("/recovery-homes", jwt, handlers.UserBlockMiddleware, recoveryhomeHandlers.GetAllRecoveryHomes)
