@@ -40,7 +40,8 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 	if data.Email != "" {
 		// Check if email is not already used
 		filter := bson.M{
-			"email": strings.ToLower(data.Email),
+			"email":     strings.ToLower(data.Email),
+			"isDeleted": false,
 		}
 
 		exists, err := customerColl.CountDocuments(ctx, filter)
