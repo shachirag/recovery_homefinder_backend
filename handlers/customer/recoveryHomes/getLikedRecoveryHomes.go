@@ -4,10 +4,12 @@ import (
 	"math"
 	"recovery_homefinder_backend/database"
 	recoveryHome "recovery_homefinder_backend/dto/customer/recoveryHome"
+	"recovery_homefinder_backend/entity"
 	"strconv"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
@@ -17,7 +19,7 @@ import (
 // @Accept json
 //
 //	@Param Authorization header	string true	"Authentication header"
-//
+// @Param userId path string true "user ID"
 // @Param page query int false "Page no. to fetch the liked recovery homes (default: 1)"
 // @Param perPage query int false "Limit of liked recovery homes to fetch (default: 15)"
 // @Produce json
@@ -27,10 +29,58 @@ func GetLikedRecoveryHomes(c *fiber.Ctx) error {
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	perPage, _ := strconv.Atoi(c.Query("perPage", "15"))
 
+	favouriteColl := database.GetCollection("favourite")
+
+	userId := c.Query("userId")
+	if userId == "" {
+		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomesResDto{
+			Status:  false,
+			Message: "Data is missing.",
+		})
+	}
+
+	userObjectId, err := primitive.ObjectIDFromHex(userId)
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
+			Status:  false,
+			Message: "failed to convert id to objectId: " + err.Error(),
+		})
+	}
+
+	filter := bson.M{"userId": userObjectId}
+
+	cursor1, err := favouriteColl.Find(ctx, filter)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomesResDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+	defer cursor1.Close(ctx)
+
+	var homeIds []primitive.ObjectID
+	for cursor1.Next(ctx) {
+		var favourite entity.FavouriteEntity
+		if err := cursor1.Decode(&favourite); err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomesResDto{
+				Status:  false,
+				Message: "Failed to decode user data: " + err.Error(),
+			})
+		}
+		homeIds = append(homeIds, favourite.RecoveryHomeId)
+	}
+
+	if len(homeIds) == 0 {
+		return c.Status(fiber.StatusOK).JSON(recoveryHome.RecoveryHomesResDto{
+			Status:  false,
+			Message: "No home found.",
+		})
+	}
+
 	recoveryHomesColl := database.GetCollection("recoveryHomes")
-	filter := bson.M{
+	filter = bson.M{
 		"isDeleted": false,
-		"isLike":    true,
+		"_id":       bson.M{"$in": homeIds},
 	}
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})

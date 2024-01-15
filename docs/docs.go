@@ -1290,6 +1290,59 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/add-favourite": {
+            "post": {
+                "description": "like dislike recover home",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in customer pannel"
+                ],
+                "summary": "like dislike recover home",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "name": "homeId",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "boolean",
+                        "name": "isLiked",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "name": "userId",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "recovery home images",
+                        "name": "images",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHome.ChangeFavouriteStatusRes"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/change-password/{id}": {
             "put": {
                 "description": "change customer Password",
@@ -1450,51 +1503,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/customer/like-unlike-recovery-home/{id}": {
-            "put": {
-                "description": "like or unlike recovery home",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "recovery homes in customer pannel"
-                ],
-                "summary": "like or unlike recovery home",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Authentication header",
-                        "name": "Authorization",
-                        "in": "header",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "recovery home ID",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    },
-                    {
-                        "type": "boolean",
-                        "description": "IsLike value (true or false)",
-                        "name": "isLike",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/recoveryHome.LikeUnlikeRecoveryHomeResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/customer/liked-recovery-homes": {
             "get": {
                 "consumes": [
@@ -1513,6 +1521,13 @@ const docTemplate = `{
                         "description": "Authentication header",
                         "name": "Authorization",
                         "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "user ID",
+                        "name": "userId",
+                        "in": "path",
                         "required": true
                     },
                     {
@@ -4114,6 +4129,17 @@ const docTemplate = `{
                 }
             }
         },
+        "recoveryHome.ChangeFavouriteStatusRes": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
         "recoveryHome.ContactInfo": {
             "type": "object",
             "properties": {
@@ -4131,17 +4157,6 @@ const docTemplate = `{
                 },
                 "url": {
                     "type": "string"
-                }
-            }
-        },
-        "recoveryHome.LikeUnlikeRecoveryHomeResDto": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
                 }
             }
         },

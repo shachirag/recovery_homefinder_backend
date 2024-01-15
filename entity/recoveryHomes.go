@@ -30,7 +30,6 @@ type (
 		CreatedAt                   time.Time          `json:"createdAt" bson:"createdAt"`
 		UpdatedAt                   time.Time          `json:"updatedAt" bson:"updatedAt"`
 		CreatedBy                   CreatedBy          `json:"createdBy" bson:"createdBy"`
-		IsLike                      bool               `json:"isLike" bson:"isLike"`
 	}
 	Location struct {
 		Coordinates []float64 `json:"coordinates" bson:"coordinates"`

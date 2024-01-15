@@ -3,75 +3,77 @@ package recoveryhomeHandlers
 import (
 	"recovery_homefinder_backend/database"
 	recoveryHome "recovery_homefinder_backend/dto/customer/recoveryHome"
-	"strconv"
+	"recovery_homefinder_backend/entity"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
-	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
-// @Summary like or unlike recovery home
+// @Summary like dislike recover home
 // @Tags recovery homes in customer pannel
-// @Description like or unlike recovery home
-// @Accept json
+// @Description like dislike recover home
+// @Accept multipart/form-data
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
-// @Param id path string true "recovery home ID"
-// @Param isLike query bool false "IsLike value (true or false)"
+// @Param recoveryHomes formData   recoveryHome.ChangeFavouriteStatusReq true "add details of recovery Homes"
+// @Param images formData file false "recovery home images"
 // @Produce json
-// @Success 200 {object} recoveryHome.LikeUnlikeRecoveryHomeResDto
-// @Router /customer/like-unlike-recovery-home/{id} [put]
+// @Success 200 {object} recoveryHome.ChangeFavouriteStatusRes
+// @Router /customer/add-favourite [post]
 func LikeOrUnlikeRecoveryHome(c *fiber.Ctx) error {
+	var (
+		favouriteColl = database.GetCollection("favourite")
+		data          recoveryHome.ChangeFavouriteStatusReq
+		favourite     entity.FavouriteEntity
+	)
 
-	recoveryHomeID := c.Params("id")
-	objId, err := primitive.ObjectIDFromHex(recoveryHomeID)
+	// Parsing the request body
+	err := c.BodyParser(&data)
 	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.LikeUnlikeRecoveryHomeResDto{
+		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.ChangeFavouriteStatusRes{
 			Status:  false,
-			Message: "failed to convert id to objectId: " + err.Error(),
+			Message: err.Error(),
 		})
 	}
 
-	// Parse the isLike query parameter as a boolean
-	isLikeParam := c.Query("isLike")
-	isLike, err := strconv.ParseBool(isLikeParam)
+	// Find the customer document in MongoDB based on the provided customer ID
+	homeObjID, err := primitive.ObjectIDFromHex(data.HomeId)
 	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.LikeUnlikeRecoveryHomeResDto{
+		return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.ChangeFavouriteStatusRes{
 			Status:  false,
-			Message: "Invalid value for isLike: " + err.Error(),
+			Message: "Invalid customer ID",
 		})
 	}
 
-	recoveryHomesColl := database.GetCollection("recoveryHomes")
-
-	// Create a filter to find the recovery home by ID
-	filter := bson.M{"_id": objId}
-
-	// Create an update to set the isDeleted field
-	update := bson.M{"$set": bson.M{"isLike": isLike}}
-
-	// Update the additional Item isDeleted field
-	result, err := recoveryHomesColl.UpdateOne(ctx, filter, update)
+	// Find the customer document in MongoDB based on the provided customer ID
+	userObjID, err := primitive.ObjectIDFromHex(data.UserId)
 	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.LikeUnlikeRecoveryHomeResDto{
+		return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.ChangeFavouriteStatusRes{
 			Status:  false,
-			Message: "Failed to update recovery home status: " + err.Error(),
+			Message: "Invalid customer ID",
 		})
 	}
 
-	if result.ModifiedCount == 0 {
-		// No documents were modified
-		return c.Status(fiber.StatusOK).JSON(recoveryHome.LikeUnlikeRecoveryHomeResDto{
+	favourite = entity.FavouriteEntity{
+		Id:             primitive.NewObjectID(),
+		RecoveryHomeId: homeObjID,
+		UserId:         userObjID,
+		CreatedAt:      time.Now().UTC(),
+	}
+
+	_, err = favouriteColl.InsertOne(ctx, favourite)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.ChangeFavouriteStatusRes{
 			Status:  false,
-			Message: "No documents were modified",
+			Message: "Failed to insert favourite data into MongoDB: " + err.Error(),
 		})
 	}
 
-	response := recoveryHome.LikeUnlikeRecoveryHomeResDto{
+	recoveryHomeRes := recoveryHome.ChangeFavouriteStatusRes{
 		Status:  true,
-		Message: "recovery home status updated successfully",
+		Message: "success",
 	}
-
-	return c.Status(fiber.StatusOK).JSON(response)
+	return c.Status(fiber.StatusOK).JSON(recoveryHomeRes)
 }
