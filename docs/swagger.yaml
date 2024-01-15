@@ -2223,15 +2223,8 @@ paths:
         name: homeId
         type: string
       - in: formData
-        name: isLiked
-        type: boolean
-      - in: formData
         name: userId
         type: string
-      - description: recovery home images
-        in: formData
-        name: images
-        type: file
       produces:
       - application/json
       responses:

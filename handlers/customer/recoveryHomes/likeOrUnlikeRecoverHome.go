@@ -18,7 +18,6 @@ import (
 //	@Param Authorization header	string true	"Authentication header"
 //
 // @Param recoveryHomes formData   recoveryHome.ChangeFavouriteStatusReq true "add details of recovery Homes"
-// @Param images formData file false "recovery home images"
 // @Produce json
 // @Success 200 {object} recoveryHome.ChangeFavouriteStatusRes
 // @Router /customer/add-favourite [post]

@@ -1317,19 +1317,8 @@ const docTemplate = `{
                         "in": "formData"
                     },
                     {
-                        "type": "boolean",
-                        "name": "isLiked",
-                        "in": "formData"
-                    },
-                    {
                         "type": "string",
                         "name": "userId",
-                        "in": "formData"
-                    },
-                    {
-                        "type": "file",
-                        "description": "recovery home images",
-                        "name": "images",
                         "in": "formData"
                     }
                 ],
