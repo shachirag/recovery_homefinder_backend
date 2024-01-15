@@ -83,24 +83,6 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 				})
 			}
 
-			// Update the socialId based on the social login type
-			if data.Type == "apple" {
-				_, err = customerColl.UpdateOne(ctx, bson.M{"email": data.Email}, bson.M{"$set": bson.M{"appleId": data.SocialId}})
-			} else if data.Type == "google" {
-				_, err = customerColl.UpdateOne(ctx, bson.M{"email": data.Email}, bson.M{"$set": bson.M{"googleId": data.SocialId}})
-			} else {
-				return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
-					Status:  false,
-					Message: "Invalid social login type",
-				})
-			}
-			if err != nil {
-				return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
-					Status:  false,
-					Message: "Error updating social ID: " + err.Error(),
-				})
-			}
-
 		} else {
 			return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
 				Status:  false,
@@ -115,6 +97,33 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 			Status:  false,
 			Message: "You are blocked by the administrator",
 		})
+	}
+
+	if customer != nil {
+		update:=bson.M{}
+		isUpdate := false
+		if customer.Email == "" && data.Email != "" {
+			update["email"] = data.Email
+			isUpdate = true
+		}
+		if customer.AppleId=="" &&  data.Type == "apple" {
+			update["appleId"] = data.SocialId
+			isUpdate = true
+		}
+		if customer.GoogleId=="" &&  data.Type == "google" {
+			update["googleId"] = data.SocialId
+			isUpdate = true
+		}
+
+		if isUpdate{
+		_, err = customerColl.UpdateOne(ctx, bson.M{"_id": customer.Id}, bson.M{"$set": update})
+		if err != nil {
+			return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
+				Status:  false,
+				Message: "Error updating data: " + err.Error(),
+			})
+		}
+	}
 	}
 
 	var hasPassword bool
