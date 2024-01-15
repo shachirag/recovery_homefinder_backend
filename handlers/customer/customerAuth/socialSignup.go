@@ -37,29 +37,29 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	if data.Email != "" {
-		// Check if email is not already used
-		filter := bson.M{
-			"email":     strings.ToLower(data.Email),
-			"isDeleted": false,
-		}
-
-		exists, err := customerColl.CountDocuments(ctx, filter)
-		if err != nil {
-			return c.Status(500).JSON(customerAuth.SocialCustomerResponseDto{
-				Status:  false,
-				Message: err.Error(),
-			})
-		}
-
-		if exists > 0 {
-			return c.Status(400).JSON(customerAuth.SocialCustomerResponseDto{
-				Status:  false,
-				Message: "email is already in use",
-			})
-		}
+	// if data.Email != "" {
+	// Check if email is not already used
+	filter := bson.M{
+		"email":     strings.ToLower(data.Email),
+		"isDeleted": false,
 	}
 
+	exists, err := customerColl.CountDocuments(ctx, filter)
+	if err != nil {
+		return c.Status(500).JSON(customerAuth.SocialCustomerResponseDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+
+	if exists > 0 {
+		return c.Status(400).JSON(customerAuth.SocialCustomerResponseDto{
+			Status:  false,
+			Message: "email is already in use",
+		})
+	}
+	// }
+	//
 	// Create the customer document to be inserted into MongoDB
 	id := primitive.NewObjectID()
 

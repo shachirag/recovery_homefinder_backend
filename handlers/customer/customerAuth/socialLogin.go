@@ -49,13 +49,13 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	var filter = bson.M{"isDeleted": false}
+	var filter = bson.M{}
 
 	// Check the social login type and set the filter accordingly
 	if data.Type == "apple" {
-		filter = bson.M{"appleId": data.SocialId}
+		filter = bson.M{"appleId": data.SocialId, "isDeleted": false}
 	} else if data.Type == "google" {
-		filter = bson.M{"googleId": data.SocialId}
+		filter = bson.M{"googleId": data.SocialId, "isDeleted": false}
 	} else {
 		return c.Status(400).JSON(customerAuth.SocialLoginCustomerResDto{
 			Status:  false,
