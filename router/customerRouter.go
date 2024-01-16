@@ -42,7 +42,8 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer.Get("/liked-recovery-homes", recoveryhomeHandlers.GetLikedRecoveryHomes)
 	customer.Get("/recovery-home/:id", jwt, recoveryhomeHandlers.GetRecoverHomeByID)
 	customer.Get("/get-recovery-home/:id", recoveryhomeHandlers.GetRecoverHomeByID)
-	customer.Post("/add-favourite", jwt, recoveryhomeHandlers.LikeOrUnlikeRecoveryHome)
+	customer.Post("/add-favourite", jwt, recoveryhomeHandlers.LikeRecoveryHome)
+	customer.Delete("/dislike-home", recoveryhomeHandlers.DislikeHome)
 	customer.Get("/misc-data", jwt, recoveryhomeHandlers.FetchAllMiscData)
 	customer.Get("/get-misc-data", recoveryhomeHandlers.FetchAllMiscData)
 

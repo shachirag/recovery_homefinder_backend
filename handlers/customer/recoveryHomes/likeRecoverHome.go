@@ -21,7 +21,7 @@ import (
 // @Produce json
 // @Success 200 {object} recoveryHome.ChangeFavouriteStatusRes
 // @Router /customer/add-favourite [post]
-func LikeOrUnlikeRecoveryHome(c *fiber.Ctx) error {
+func LikeRecoveryHome(c *fiber.Ctx) error {
 	var (
 		favouriteColl = database.GetCollection("favourite")
 		data          recoveryHome.ChangeFavouriteStatusReq

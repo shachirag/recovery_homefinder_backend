@@ -1419,6 +1419,52 @@ const docTemplate = `{
                 }
             }
         },
+        "/customer/dislike-home": {
+            "delete": {
+                "description": "dislike recovery home",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in customer pannel"
+                ],
+                "summary": "dislike recovery home",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "use ID",
+                        "name": "userId",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "home ID",
+                        "name": "homeId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHome.ChangeFavouriteStatusRes"
+                        }
+                    }
+                }
+            }
+        },
         "/customer/forgot-password": {
             "post": {
                 "description": "Forgot Password",

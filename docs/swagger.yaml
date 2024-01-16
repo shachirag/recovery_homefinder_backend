@@ -2293,6 +2293,37 @@ paths:
       summary: delete account
       tags:
       - customer authorization
+  /customer/dislike-home:
+    delete:
+      consumes:
+      - multipart/form-data
+      description: dislike recovery home
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: use ID
+        in: path
+        name: userId
+        required: true
+        type: string
+      - description: home ID
+        in: path
+        name: homeId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHome.ChangeFavouriteStatusRes'
+      summary: dislike recovery home
+      tags:
+      - recovery homes in customer pannel
   /customer/forgot-password:
     post:
       consumes:
