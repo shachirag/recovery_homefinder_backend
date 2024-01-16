@@ -17,8 +17,8 @@ import (
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
-// @Param userId path string true "use ID"
-// @Param homeId path string true "home ID"
+// @Param userId query string true "user ID"
+// @Param homeId query string true "home ID"
 // @Produce json
 // @Success 200 {object} recoveryHome.ChangeFavouriteStatusRes
 // @Router /customer/dislike-home [delete]

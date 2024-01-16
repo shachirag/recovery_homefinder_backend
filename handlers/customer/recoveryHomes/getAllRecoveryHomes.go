@@ -1,19 +1,20 @@
 package recoveryhomeHandlers
 
 import (
-	"context"
 	"math"
 	"recovery_homefinder_backend/database"
 	recoveryHome "recovery_homefinder_backend/dto/customer/recoveryHome"
+	"recovery_homefinder_backend/entity"
 	"strconv"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-var ctx = context.Background()
+// var ctx = context.Background()
 
 // @Summary Get recovery homes With Pagination
 // @Tags recovery homes in customer pannel
@@ -22,6 +23,7 @@ var ctx = context.Background()
 //
 //	@Param Authorization header	string true	"Authentication header"
 //
+// @Param userId query string false "user ID"
 // @Param page query int false "Page no. to fetch the recovery homes (default: 1)"
 // @Param perPage query int false "Limit of recovery homes to fetch (default: 15)"
 // @Param priceRangePerWeek query string false "Search recovery homes by priceRangePerWeek seperated by comma (100-200)"
@@ -39,6 +41,49 @@ var ctx = context.Background()
 // @Router /customer/recovery-homes [get]
 func GetAllRecoveryHomes(c *fiber.Ctx) error {
 
+	favouriteColl := database.GetCollection("favourite")
+
+	// Check if userId is provided in the query
+	userId := c.Query("userId")
+	var userObjectId primitive.ObjectID
+	if userId != "" {
+		var err error
+		userObjectId, err = primitive.ObjectIDFromHex(userId)
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
+				Status:  false,
+				Message: "Failed to convert id to objectId: " + err.Error(),
+			})
+		}
+	}
+
+	// Retrieve homeIds from favourite collection
+	var homeIds []primitive.ObjectID
+	filter := bson.M{"userId": userObjectId}
+	cursor1, err := favouriteColl.Find(ctx, filter)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomesResDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+	defer cursor1.Close(ctx)
+
+	for cursor1.Next(ctx) {
+		var favourite entity.FavouriteEntity
+		if err := cursor1.Decode(&favourite); err != nil {
+			return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomesResDto{
+				Status:  false,
+				Message: "Failed to decode user data: " + err.Error(),
+			})
+		}
+		homeIds = append(homeIds, favourite.RecoveryHomeId)
+	}
+
+	if len(homeIds) == 0 {
+		homeIds = []primitive.ObjectID{} 
+	}
+
 	page, _ := strconv.Atoi(c.Query("page", "1"))
 	perPage, _ := strconv.Atoi(c.Query("perPage", "10"))
 	priceRangePerWeek := c.Query("priceRangePerWeek", "")
@@ -54,7 +99,7 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 
 	recoveryHomesColl := database.GetCollection("recoveryHomes")
 
-	filter := bson.M{
+	filter = bson.M{
 		"isDeleted": false,
 	}
 
@@ -153,6 +198,17 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 				Message: "Failed to decode recovery homes data: " + err.Error(),
 			})
 		}
+
+		// Check if the RecoveryHomeId and UserId match in the favourite collection
+		isFavourite := false
+		for _, homeID := range homeIds {
+			if recoverHome.Id == homeID {
+				isFavourite = true
+				break
+			}
+		}
+
+		recoverHome.IsLike = isFavourite
 
 		if len(recoverHome.Images) > 0 {
 			recoverHome.FirstImage = recoverHome.Images[0]

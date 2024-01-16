@@ -1,6 +1,7 @@
 package recoveryhomeHandlers
 
 import (
+	"context"
 	"math"
 	"recovery_homefinder_backend/database"
 	recoveryHome "recovery_homefinder_backend/dto/customer/recoveryHome"
@@ -13,13 +14,16 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
+var ctx = context.Background()
+
 // @Summary Get liked recovery homes With Pagination
 // @Tags recovery homes in customer pannel
 // @Summary Get liked recovery homes With Pagination
 // @Accept json
 //
 //	@Param Authorization header	string true	"Authentication header"
-// @Param userId path string true "user ID"
+//
+// @Param userId query string true "user ID"
 // @Param page query int false "Page no. to fetch the liked recovery homes (default: 1)"
 // @Param perPage query int false "Limit of liked recovery homes to fetch (default: 15)"
 // @Produce json

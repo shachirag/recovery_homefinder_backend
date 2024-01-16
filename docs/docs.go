@@ -1442,16 +1442,16 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "use ID",
+                        "description": "user ID",
                         "name": "userId",
-                        "in": "path",
+                        "in": "query",
                         "required": true
                     },
                     {
                         "type": "string",
                         "description": "home ID",
                         "name": "homeId",
-                        "in": "path",
+                        "in": "query",
                         "required": true
                     }
                 ],
@@ -1562,7 +1562,7 @@ const docTemplate = `{
                         "type": "string",
                         "description": "user ID",
                         "name": "userId",
-                        "in": "path",
+                        "in": "query",
                         "required": true
                     },
                     {
@@ -1674,6 +1674,13 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
+                        "description": "user ID",
+                        "name": "userId",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
                         "description": "recovery home ID",
                         "name": "id",
                         "in": "path",
@@ -1709,6 +1716,12 @@ const docTemplate = `{
                         "name": "Authorization",
                         "in": "header",
                         "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "user ID",
+                        "name": "userId",
+                        "in": "query"
                     },
                     {
                         "type": "integer",
