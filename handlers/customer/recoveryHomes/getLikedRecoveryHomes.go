@@ -34,23 +34,21 @@ func GetLikedRecoveryHomes(c *fiber.Ctx) error {
 	perPage, _ := strconv.Atoi(c.Query("perPage", "15"))
 
 	favouriteColl := database.GetCollection("favourite")
-
 	userId := c.Query("userId")
-	if userId == "" {
-		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomesResDto{
-			Status:  false,
-			Message: "Data is missing.",
-		})
+	var userObjectId primitive.ObjectID
+	if userId != "" {
+		var err error
+		userObjectId, err = primitive.ObjectIDFromHex(userId)
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
+				Status:  false,
+				Message: "Failed to convert id to objectId: " + err.Error(),
+			})
+		}
 	}
 
-	userObjectId, err := primitive.ObjectIDFromHex(userId)
-	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
-			Status:  false,
-			Message: "failed to convert id to objectId: " + err.Error(),
-		})
-	}
-
+	// Retrieve homeIds from favourite collection
+	var homeIds []primitive.ObjectID
 	filter := bson.M{"userId": userObjectId}
 
 	cursor1, err := favouriteColl.Find(ctx, filter)
@@ -62,7 +60,7 @@ func GetLikedRecoveryHomes(c *fiber.Ctx) error {
 	}
 	defer cursor1.Close(ctx)
 
-	var homeIds []primitive.ObjectID
+	// var homeIds []primitive.ObjectID
 	for cursor1.Next(ctx) {
 		var favourite entity.FavouriteEntity
 		if err := cursor1.Decode(&favourite); err != nil {
@@ -75,10 +73,7 @@ func GetLikedRecoveryHomes(c *fiber.Ctx) error {
 	}
 
 	if len(homeIds) == 0 {
-		return c.Status(fiber.StatusOK).JSON(recoveryHome.RecoveryHomesResDto{
-			Status:  false,
-			Message: "No home found.",
-		})
+		homeIds = []primitive.ObjectID{}
 	}
 
 	recoveryHomesColl := database.GetCollection("recoveryHomes")
@@ -117,6 +112,16 @@ func GetLikedRecoveryHomes(c *fiber.Ctx) error {
 				Message: "Failed to decode recovery homes data: " + err.Error(),
 			})
 		}
+
+		isFavourite := false
+		for _, homeID := range homeIds {
+			if recoverHome.Id == homeID {
+				isFavourite = true
+				break
+			}
+		}
+
+		recoverHome.IsLike = isFavourite
 
 		if len(recoverHome.Images) > 0 {
 			recoverHome.FirstImage = recoverHome.Images[0]

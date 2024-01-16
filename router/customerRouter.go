@@ -46,5 +46,4 @@ func CustomerSetupsRoutes(app *fiber.App) {
 	customer.Delete("/dislike-home", jwt, recoveryhomeHandlers.DislikeHome)
 	customer.Get("/misc-data", jwt, recoveryhomeHandlers.FetchAllMiscData)
 	customer.Get("/get-misc-data", recoveryhomeHandlers.FetchAllMiscData)
-
 }
