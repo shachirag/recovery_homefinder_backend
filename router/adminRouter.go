@@ -29,8 +29,9 @@ func AdminSetupsRoutes(app *fiber.App) {
 	app.Post("/resend-otp", adminAuthentication.ResendOTP)
 
 	adminSubadmin := app.Group("/admin-subadmin")
-	adminSubadmin.Post("/login", adminAuthentication.LoginAdmin)
-	adminSubadmin.Post("/verify-otp-for-login", adminAuthentication.VerifyOtpForLogin)
+	// adminSubadmin.Post("/login", adminAuthentication.LoginAdmin)
+	adminSubadmin.Post("/login", adminAuthentication.LoginAdminSubadminNew)
+	// adminSubadmin.Post("/verify-otp-for-login", adminAuthentication.VerifyOtpForLogin)
 	adminSubadmin.Post("/forgot-password", adminAuthentication.ForgotPassword)
 	adminSubadmin.Post("/verify-otp", adminAuthentication.VerifyOtp)
 	adminSubadmin.Put("/reset-password", adminAuthentication.ResetPasswordAfterOtp)

@@ -156,40 +156,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/admin-subadmin/verify-otp-for-login": {
-            "post": {
-                "description": "Verify the entered 6 digit OTP",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "admin authorization"
-                ],
-                "summary": "Verify OTP for login",
-                "parameters": [
-                    {
-                        "description": "Verify 6 digit OTP and then login",
-                        "name": "admin",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.LoginVerifyOtpReqDto"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "$ref": "#/definitions/adminAuth.LoginVerifyOtpResDto"
-                        }
-                    }
-                }
-            }
-        },
         "/admin/add-recovery-home": {
             "post": {
                 "description": "Add Recovery Homes",
@@ -2984,32 +2950,6 @@ const docTemplate = `{
                 }
             }
         },
-        "adminAuth.GetAdminRes": {
-            "type": "object",
-            "properties": {
-                "createdAt": {
-                    "type": "string"
-                },
-                "email": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "image": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "role": {
-                    "type": "string"
-                },
-                "updatedAt": {
-                    "type": "string"
-                }
-            }
-        },
         "adminAuth.GetAdminResDto": {
             "type": "object",
             "properties": {
@@ -3043,34 +2983,6 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "boolean"
-                }
-            }
-        },
-        "adminAuth.LoginVerifyOtpReqDto": {
-            "type": "object",
-            "properties": {
-                "email": {
-                    "type": "string"
-                },
-                "otp": {
-                    "type": "string"
-                }
-            }
-        },
-        "adminAuth.LoginVerifyOtpResDto": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "$ref": "#/definitions/adminAuth.GetAdminRes"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "boolean"
-                },
-                "token": {
-                    "type": "string"
                 }
             }
         },

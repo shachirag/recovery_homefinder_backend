@@ -45,23 +45,6 @@ definitions:
       status:
         type: boolean
     type: object
-  adminAuth.GetAdminRes:
-    properties:
-      createdAt:
-        type: string
-      email:
-        type: string
-      id:
-        type: string
-      image:
-        type: string
-      name:
-        type: string
-      role:
-        type: string
-      updatedAt:
-        type: string
-    type: object
   adminAuth.GetAdminResDto:
     properties:
       admin:
@@ -84,24 +67,6 @@ definitions:
         type: string
       status:
         type: boolean
-    type: object
-  adminAuth.LoginVerifyOtpReqDto:
-    properties:
-      email:
-        type: string
-      otp:
-        type: string
-    type: object
-  adminAuth.LoginVerifyOtpResDto:
-    properties:
-      data:
-        $ref: '#/definitions/adminAuth.GetAdminRes'
-      message:
-        type: string
-      status:
-        type: boolean
-      token:
-        type: string
     type: object
   adminAuth.ResendOtpReqDto:
     properties:
@@ -1464,28 +1429,6 @@ paths:
           schema:
             $ref: '#/definitions/adminAuth.VerifyOtpResponse'
       summary: Verify admin OTP
-      tags:
-      - admin authorization
-  /admin-subadmin/verify-otp-for-login:
-    post:
-      consumes:
-      - application/json
-      description: Verify the entered 6 digit OTP
-      parameters:
-      - description: Verify 6 digit OTP and then login
-        in: body
-        name: admin
-        required: true
-        schema:
-          $ref: '#/definitions/adminAuth.LoginVerifyOtpReqDto'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/adminAuth.LoginVerifyOtpResDto'
-      summary: Verify OTP for login
       tags:
       - admin authorization
   /admin/add-recovery-home:
