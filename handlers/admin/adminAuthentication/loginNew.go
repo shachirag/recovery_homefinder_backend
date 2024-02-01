@@ -168,7 +168,7 @@ func LoginAdminSubadminNew(c *fiber.Ctx) error {
 	case "subadmin":
 		responseData = adminAuth.LoginVerifyOtpResDto{
 			Status:  true,
-			Message: "OTP verified successfully and successfully logged in",
+			Message: "Successfully logged in",
 			Data: &adminAuth.GetAdminRes{
 				Id:        subadmin.Id,
 				Name:      subadmin.Name,
