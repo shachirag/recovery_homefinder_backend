@@ -1760,6 +1760,18 @@ const docTemplate = `{
                         "description": "Search recovery homes by additionalDetails seperated by comma (,)",
                         "name": "additionalDetails",
                         "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Longitude for memories sorting (required for distance sorting)",
+                        "name": "long",
+                        "in": "query"
+                    },
+                    {
+                        "type": "number",
+                        "description": "Latitude for memories sorting (required for distance sorting)",
+                        "name": "lat",
+                        "in": "query"
                     }
                 ],
                 "responses": {

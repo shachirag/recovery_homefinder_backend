@@ -36,12 +36,28 @@ import (
 // @Param transportOptions query string false "Search recovery homes by transportOptions seperated by comma (,)"
 // @Param adaComplaint query string false "Search recovery homes by adaComplaint"
 // @Param additionalDetails query string false "Search recovery homes by additionalDetails seperated by comma (,)"
+// @Param long query float64 false "Longitude for memories sorting (required for distance sorting)"
+// @Param lat query float64 false "Latitude for memories sorting (required for distance sorting)"
 // @Produce json
 // @Success 200 {object} recoveryHome.RecoveryHomesResDto
 // @Router /customer/recovery-homes [get]
 func GetAllRecoveryHomes(c *fiber.Ctx) error {
 
 	favouriteColl := database.GetCollection("favourite")
+	page, _ := strconv.Atoi(c.Query("page", "1"))
+	perPage, _ := strconv.Atoi(c.Query("perPage", "10"))
+	priceRangePerWeek := c.Query("priceRangePerWeek", "")
+	level := c.Query("level", "")
+	medicationAssistedTreatment := c.Query("medicationAssistedTreatment", "")
+	narrAccreditedOrCertified := c.Query("narrAccreditedOrCertified", "")
+	gender := c.Query("gender", "")
+	paymentType := c.Query("paymentType", "")
+	typeOfStructure := c.Query("typeOfStructure", "")
+	transportOptions := c.Query("transportOptions", "")
+	adaComplaint := c.Query("adaComplaint", "")
+	additionalDetails := c.Query("additionalDetails", "")
+
+	recoveryHomesColl := database.GetCollection("recoveryHomes")
 
 	// Check if userId is provided in the query
 	userId := c.Query("userId")
@@ -57,9 +73,48 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 		}
 	}
 
+	var lat, long float64
+	latParam := c.Query("lat")
+	longParam := c.Query("long")
+	var err error
+
+	if latParam != "" && longParam != "" {
+		lat, err = strconv.ParseFloat(latParam, 64)
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
+				Status:  false,
+				Message: "Invalid latitude format",
+			})
+		}
+
+		long, err = strconv.ParseFloat(longParam, 64)
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
+				Status:  false,
+				Message: "Invalid longitude format",
+			})
+		}
+	}
+
+	filter := bson.M{
+		"isDeleted": false,
+	}
+
+	if latParam != "" && longParam != "" {
+		filter["location"] = bson.M{
+			"$nearSphere": bson.M{
+				"$geometry": bson.M{
+					"type":        "Point",
+					"coordinates": []float64{long, lat},
+				},
+				"$maxDistance": 80467.2,
+			},
+		}
+	}
+
 	// Retrieve homeIds from favourite collection
 	var homeIds []primitive.ObjectID
-	filter := bson.M{"userId": userObjectId}
+	filter = bson.M{"userId": userObjectId}
 	cursor1, err := favouriteColl.Find(ctx, filter)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomesResDto{
@@ -81,26 +136,7 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 	}
 
 	if len(homeIds) == 0 {
-		homeIds = []primitive.ObjectID{} 
-	}
-
-	page, _ := strconv.Atoi(c.Query("page", "1"))
-	perPage, _ := strconv.Atoi(c.Query("perPage", "10"))
-	priceRangePerWeek := c.Query("priceRangePerWeek", "")
-	level := c.Query("level", "")
-	medicationAssistedTreatment := c.Query("medicationAssistedTreatment", "")
-	narrAccreditedOrCertified := c.Query("narrAccreditedOrCertified", "")
-	gender := c.Query("gender", "")
-	paymentType := c.Query("paymentType", "")
-	typeOfStructure := c.Query("typeOfStructure", "")
-	transportOptions := c.Query("transportOptions", "")
-	adaComplaint := c.Query("adaComplaint", "")
-	additionalDetails := c.Query("additionalDetails", "")
-
-	recoveryHomesColl := database.GetCollection("recoveryHomes")
-
-	filter = bson.M{
-		"isDeleted": false,
+		homeIds = []primitive.ObjectID{}
 	}
 
 	if priceRangePerWeek != "" {

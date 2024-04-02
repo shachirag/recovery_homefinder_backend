@@ -2487,6 +2487,14 @@ paths:
         in: query
         name: additionalDetails
         type: string
+      - description: Longitude for memories sorting (required for distance sorting)
+        in: query
+        name: long
+        type: number
+      - description: Latitude for memories sorting (required for distance sorting)
+        in: query
+        name: lat
+        type: number
       produces:
       - application/json
       responses:
