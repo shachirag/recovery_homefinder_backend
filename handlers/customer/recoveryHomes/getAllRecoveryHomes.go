@@ -1,7 +1,6 @@
 package recoveryhomeHandlers
 
 import (
-	"math"
 	"recovery_homefinder_backend/database"
 	recoveryHome "recovery_homefinder_backend/dto/customer/recoveryHome"
 	"recovery_homefinder_backend/entity"
@@ -73,48 +72,8 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 		}
 	}
 
-	var lat, long float64
-	latParam := c.Query("lat")
-	longParam := c.Query("long")
-	var err error
-
-	if latParam != "" && longParam != "" {
-		lat, err = strconv.ParseFloat(latParam, 64)
-		if err != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
-				Status:  false,
-				Message: "Invalid latitude format",
-			})
-		}
-
-		long, err = strconv.ParseFloat(longParam, 64)
-		if err != nil {
-			return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
-				Status:  false,
-				Message: "Invalid longitude format",
-			})
-		}
-	}
-
-	filter := bson.M{
-		"isDeleted": false,
-	}
-
-	if latParam != "" && longParam != "" {
-		filter["location"] = bson.M{
-			"$nearSphere": bson.M{
-				"$geometry": bson.M{
-					"type":        "Point",
-					"coordinates": []float64{long, lat},
-				},
-				"$maxDistance": 80467.2,
-			},
-		}
-	}
-
-	// Retrieve homeIds from favourite collection
 	var homeIds []primitive.ObjectID
-	filter = bson.M{"userId": userObjectId}
+	filter := bson.M{"userId": userObjectId}
 	cursor1, err := favouriteColl.Find(ctx, filter)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomesResDto{
@@ -138,6 +97,47 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 	if len(homeIds) == 0 {
 		homeIds = []primitive.ObjectID{}
 	}
+
+	var lat, long float64
+	latParam := c.Query("lat")
+	longParam := c.Query("long")
+
+	if latParam != "" && longParam != "" {
+		lat, err = strconv.ParseFloat(latParam, 64)
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
+				Status:  false,
+				Message: "Invalid latitude format",
+			})
+		}
+
+		long, err = strconv.ParseFloat(longParam, 64)
+		if err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
+				Status:  false,
+				Message: "Invalid longitude format",
+			})
+		}
+	}
+
+	filter = bson.M{
+		"isDeleted": false,
+	}
+
+	if latParam != "0" && longParam != "0" {
+		filter["location"] = bson.M{
+			"$nearSphere": bson.M{
+				"$geometry": bson.M{
+					"type":        "Point",
+					"coordinates": []float64{long, lat},
+				},
+				"$maxDistance": 80467,
+			},
+		}
+	}
+
+	// abc, err := json.Marshal(filter)
+	// fmt.Println(string(abc))
 
 	if priceRangePerWeek != "" {
 		priceRangePerWeekFilter := strings.Split(priceRangePerWeek, "-")
@@ -218,8 +218,8 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 	defer cursor.Close(ctx)
 
 	response := recoveryHome.RecoveryHomePaginationResDto{
-		Total:         0,
-		PerPage:       perPage,
+		Total:         1,
+		PerPage:       1,
 		CurrentPage:   page,
 		TotalPages:    0,
 		RecoveryHomes: []recoveryHome.RecoveryHomesResponse{},
@@ -252,16 +252,8 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 		response.RecoveryHomes = append(response.RecoveryHomes, recoverHome)
 	}
 
-	totalCount, err := recoveryHomesColl.CountDocuments(ctx, filter)
-	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomesResDto{
-			Status:  false,
-			Message: "Failed to count recovery homes: " + err.Error(),
-		})
-	}
-
-	response.Total = int(totalCount)
-	response.TotalPages = int(math.Ceil(float64(response.Total) / float64(response.PerPage)))
+	response.Total = len(response.RecoveryHomes)
+	response.TotalPages = 0
 
 	return c.Status(fiber.StatusOK).JSON(recoveryHome.RecoveryHomesResDto{
 		Status:       true,
