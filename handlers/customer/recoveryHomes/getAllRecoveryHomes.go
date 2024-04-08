@@ -43,8 +43,8 @@ import (
 func GetAllRecoveryHomes(c *fiber.Ctx) error {
 
 	favouriteColl := database.GetCollection("favourite")
-	page, _ := strconv.Atoi(c.Query("page", "1"))
-	perPage, _ := strconv.Atoi(c.Query("perPage", "10"))
+	page, _ := strconv.Atoi(c.Query("page"))
+	perPage, _ := strconv.Atoi(c.Query("perPage"))
 	priceRangePerWeek := c.Query("priceRangePerWeek", "")
 	level := c.Query("level", "")
 	medicationAssistedTreatment := c.Query("medicationAssistedTreatment", "")
@@ -220,7 +220,7 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 	response := recoveryHome.RecoveryHomePaginationResDto{
 		Total:         1,
 		PerPage:       1,
-		CurrentPage:   page,
+		CurrentPage:   1,
 		TotalPages:    0,
 		RecoveryHomes: []recoveryHome.RecoveryHomesResponse{},
 	}
