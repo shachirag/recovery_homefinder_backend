@@ -43,8 +43,8 @@ import (
 func GetAllRecoveryHomes(c *fiber.Ctx) error {
 
 	favouriteColl := database.GetCollection("favourite")
-	page, _ := strconv.Atoi(c.Query("page"))
-	perPage, _ := strconv.Atoi(c.Query("perPage"))
+	// page, _ := strconv.Atoi(c.Query("page"))
+	// perPage, _ := strconv.Atoi(c.Query("perPage"))
 	priceRangePerWeek := c.Query("priceRangePerWeek", "")
 	level := c.Query("level", "")
 	medicationAssistedTreatment := c.Query("medicationAssistedTreatment", "")
@@ -206,9 +206,9 @@ func GetAllRecoveryHomes(c *fiber.Ctx) error {
 
 	sortOptions := options.Find().SetSort(bson.M{"updatedAt": -1})
 
-	skip := (page - 1) * perPage
+	// skip := (page - 1) * perPage
 
-	cursor, err := recoveryHomesColl.Find(ctx, filter, sortOptions.SetSkip(int64(skip)).SetLimit(int64(perPage)))
+	cursor, err := recoveryHomesColl.Find(ctx, filter, sortOptions)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomesResDto{
 			Status:  false,
