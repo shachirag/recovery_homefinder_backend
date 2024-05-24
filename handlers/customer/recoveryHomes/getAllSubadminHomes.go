@@ -157,24 +157,17 @@ func GetSubadminHomes(c *fiber.Ctx) error {
 			})
 		}
 
-		firstImage := home.Images[0]
-
-		isFavourite := false
-		// for _, homeID := range homeIds {
-		// 	if recoverHome.Id == homeID {
-		// 		isFavourite = true
-		// 		break
-		// 	}
-		// }
+		firstImage := ""
+		if len(home.Images) > 0 {
+			firstImage = home.Images[0]
+		}
 
 		homesData = append(homesData, recoveryHome.SubadminRecoveryHomesResponse{
-			Id:                home.Id,
-			GuestHouseName:    home.GuestHouseName,
-			Location:          recoveryHome.Location(home.Location),
-			PricePerBedWeekly: home.PricePerBedWeekly,
-			BedsAvailable:     home.BedsAvailable,
-			FirstImage:        firstImage,
-			IsLike:            isFavourite,
+			Id:             home.Id,
+			GuestHouseName: home.GuestHouseName,
+			Location:       recoveryHome.Location(home.Location),
+			BedsAvailable:  home.BedsAvailable,
+			FirstImage:     firstImage,
 		})
 	}
 
