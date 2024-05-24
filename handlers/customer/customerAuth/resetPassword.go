@@ -18,12 +18,15 @@ import (
 // @Param customer body customerAuth.ResetPasswordAfterOtpReqDto true "Reset customer password after OTP verification"
 // @Produce json
 // @Success 200 {object} customerAuth.ResetPasswordAfterOtpResDto
-// @Router /customer/reset-password [Put]
+// @Router /customer/reset-password [put]
 func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 	var (
 		customerColl = database.GetCollection("customers")
+		subadminColl = database.GetCollection("subadmin")
 		data         customerAuth.ResetPasswordAfterOtpReqDto
 		customer     entity.CustomerEntity
+		subadmin     entity.SubadminEntity
+		role         string
 	)
 
 	// Parsing the request body
@@ -35,21 +38,31 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 		})
 	}
 
-	// Find the user with email address from client
-	err = customerColl.FindOne(ctx, bson.M{"email": data.Email, "isDeleted": false}).Decode(&customer)
-	if err != nil {
-		// Check if there is no documents found error
+	customerFilter := bson.M{"email": data.Email, "isDeleted": false}
+
+	err = customerColl.FindOne(ctx, customerFilter).Decode(&customer)
+	if err == mongo.ErrNoDocuments {
+		subadminFilter := bson.M{"email": data.Email}
+		err = subadminColl.FindOne(ctx, subadminFilter).Decode(&subadmin)
 		if err == mongo.ErrNoDocuments {
-			return c.Status(404).JSON(customerAuth.ResetPasswordAfterOtpResDto{
+			return c.Status(404).JSON(customerAuth.CustomerForgotPasswordResDto{
 				Status:  false,
 				Message: "No customer found",
 			})
+		} else if err != nil {
+			return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the subadmin: " + err.Error(),
+			})
 		}
-
-		return c.Status(500).JSON(customerAuth.ResetPasswordAfterOtpResDto{
+		role = "subadmin"
+	} else if err != nil {
+		return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
 			Status:  false,
-			Message: "Internal server error, while getting the user: " + err.Error(),
+			Message: "Internal server error, while getting the customer: " + err.Error(),
 		})
+	} else {
+		role = "customer"
 	}
 
 	// Hash the new password
@@ -61,12 +74,25 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 		})
 	}
 
-	// Update the admin's password in the database
-	_, err = customerColl.UpdateOne(ctx, bson.M{"_id": customer.Id}, bson.M{"$set": bson.M{"password": hashedPassword}})
-	if err != nil {
+	var updateResult *mongo.UpdateResult
+	var updateErr error
+	if role == "customer" {
+		updateResult, updateErr = customerColl.UpdateOne(ctx, bson.M{"_id": customer.Id}, bson.M{"$set": bson.M{"password": hashedPassword}})
+	} else {
+		updateResult, updateErr = subadminColl.UpdateOne(ctx, bson.M{"_id": subadmin.Id}, bson.M{"$set": bson.M{"password": hashedPassword}})
+	}
+
+	if updateErr != nil {
 		return c.Status(500).JSON(customerAuth.ResetPasswordAfterOtpResDto{
 			Status:  false,
-			Message: "Failed to update password in the database: " + err.Error(),
+			Message: "Failed to update password in the database: " + updateErr.Error(),
+		})
+	}
+
+	if updateResult.ModifiedCount == 0 {
+		return c.Status(500).JSON(customerAuth.ResetPasswordAfterOtpResDto{
+			Status:  false,
+			Message: "Password update failed: No documents were modified.",
 		})
 	}
 

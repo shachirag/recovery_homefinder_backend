@@ -1556,7 +1556,7 @@ const docTemplate = `{
         },
         "/customer/login": {
             "post": {
-                "description": "Login customer",
+                "description": "Login customer or subadmin",
                 "consumes": [
                     "application/json"
                 ],
@@ -1566,10 +1566,10 @@ const docTemplate = `{
                 "tags": [
                     "customer authorization"
                 ],
-                "summary": "Login customer",
+                "summary": "Login customer or subadmin",
                 "parameters": [
                     {
-                        "description": "login customer",
+                        "description": "login customer or subadmin",
                         "name": "customer",
                         "in": "body",
                         "required": true,
@@ -1912,6 +1912,149 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/customerAuth.SocialCustomerResponseDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/subadmin-recovery-homes": {
+            "get": {
+                "description": "Get subadmin homes",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in customer pannel"
+                ],
+                "summary": "Get subadmin homes",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "subadmin ID",
+                        "name": "subadminId",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by priceRangePerWeek seperated by comma (100-200)",
+                        "name": "priceRangePerWeek",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by level seperated by comma (,)",
+                        "name": "level",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by medicationAssistedTreatment",
+                        "name": "medicationAssistedTreatment",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by narrAccreditedOrCertified",
+                        "name": "narrAccreditedOrCertified",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by gender seperated by comma (,)",
+                        "name": "gender",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by paymentType seperated by comma (,)",
+                        "name": "paymentType",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by typeOfStructure seperated by comma (,)",
+                        "name": "typeOfStructure",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by transportOptions seperated by comma (,)",
+                        "name": "transportOptions",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by adaComplaint",
+                        "name": "adaComplaint",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Search recovery homes by additionalDetails seperated by comma (,)",
+                        "name": "additionalDetails",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHome.SubadminRecoveryHomesResDto"
+                        }
+                    }
+                }
+            }
+        },
+        "/customer/update-beds": {
+            "put": {
+                "description": "Update bed",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "recovery homes in customer pannel"
+                ],
+                "summary": "Update bed",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Authentication header",
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "home ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update data of bed",
+                        "name": "home",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHome.UpdateBedReqDto"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/recoveryHome.UpdateBedResDto"
                         }
                     }
                 }
@@ -3277,6 +3420,9 @@ const docTemplate = `{
                 "phoneNumber": {
                     "$ref": "#/definitions/customerAuth.PhoneNumber"
                 },
+                "role": {
+                    "type": "string"
+                },
                 "updatedAt": {
                     "type": "string"
                 }
@@ -4367,6 +4513,68 @@ const docTemplate = `{
                 },
                 "pricePerBedWeekly": {
                     "type": "number"
+                }
+            }
+        },
+        "recoveryHome.SubadminRecoveryHomesResDto": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/recoveryHome.SubadminRecoveryHomesResponse"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "recoveryHome.SubadminRecoveryHomesResponse": {
+            "type": "object",
+            "properties": {
+                "bedsAvailable": {
+                    "type": "integer"
+                },
+                "firstImage": {
+                    "type": "string"
+                },
+                "guestHouseName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "isLike": {
+                    "type": "boolean"
+                },
+                "locationAddress": {
+                    "$ref": "#/definitions/recoveryHome.Location"
+                },
+                "pricePerBedWeekly": {
+                    "type": "number"
+                }
+            }
+        },
+        "recoveryHome.UpdateBedReqDto": {
+            "type": "object",
+            "properties": {
+                "beds": {
+                    "type": "integer"
+                }
+            }
+        },
+        "recoveryHome.UpdateBedResDto": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "boolean"
                 }
             }
         },

@@ -29,6 +29,7 @@ type CustomerResDto struct {
 	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
 	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
 	HasPassword bool               `json:"hasPassword" bson:"hasPassword"`
+	Role        string             `json:"role" bson:"role"`
 }
 
 type PhoneNumber struct {

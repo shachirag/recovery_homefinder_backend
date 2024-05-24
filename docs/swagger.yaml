@@ -248,6 +248,8 @@ definitions:
         type: string
       phoneNumber:
         $ref: '#/definitions/customerAuth.PhoneNumber'
+      role:
+        type: string
       updatedAt:
         type: string
     type: object
@@ -957,6 +959,46 @@ definitions:
         $ref: '#/definitions/recoveryHome.Location'
       pricePerBedWeekly:
         type: number
+    type: object
+  recoveryHome.SubadminRecoveryHomesResDto:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/recoveryHome.SubadminRecoveryHomesResponse'
+        type: array
+      message:
+        type: string
+      status:
+        type: boolean
+    type: object
+  recoveryHome.SubadminRecoveryHomesResponse:
+    properties:
+      bedsAvailable:
+        type: integer
+      firstImage:
+        type: string
+      guestHouseName:
+        type: string
+      id:
+        type: string
+      isLike:
+        type: boolean
+      locationAddress:
+        $ref: '#/definitions/recoveryHome.Location'
+      pricePerBedWeekly:
+        type: number
+    type: object
+  recoveryHome.UpdateBedReqDto:
+    properties:
+      beds:
+        type: integer
+    type: object
+  recoveryHome.UpdateBedResDto:
+    properties:
+      message:
+        type: string
+      status:
+        type: boolean
     type: object
   recoveryHomes.CreatedBy:
     properties:
@@ -2352,9 +2394,9 @@ paths:
     post:
       consumes:
       - application/json
-      description: Login customer
+      description: Login customer or subadmin
       parameters:
-      - description: login customer
+      - description: login customer or subadmin
         in: body
         name: customer
         required: true
@@ -2367,7 +2409,7 @@ paths:
           description: OK
           schema:
             $ref: '#/definitions/customerAuth.LoginCustomerResDto'
-      summary: Login customer
+      summary: Login customer or subadmin
       tags:
       - customer authorization
   /customer/misc-data:
@@ -2592,6 +2634,104 @@ paths:
       summary: Verify OTP for social signup
       tags:
       - customer authorization
+  /customer/subadmin-recovery-homes:
+    get:
+      description: Get subadmin homes
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: subadmin ID
+        in: query
+        name: subadminId
+        type: string
+      - description: Search recovery homes by priceRangePerWeek seperated by comma
+          (100-200)
+        in: query
+        name: priceRangePerWeek
+        type: string
+      - description: Search recovery homes by level seperated by comma (,)
+        in: query
+        name: level
+        type: string
+      - description: Search recovery homes by medicationAssistedTreatment
+        in: query
+        name: medicationAssistedTreatment
+        type: string
+      - description: Search recovery homes by narrAccreditedOrCertified
+        in: query
+        name: narrAccreditedOrCertified
+        type: string
+      - description: Search recovery homes by gender seperated by comma (,)
+        in: query
+        name: gender
+        type: string
+      - description: Search recovery homes by paymentType seperated by comma (,)
+        in: query
+        name: paymentType
+        type: string
+      - description: Search recovery homes by typeOfStructure seperated by comma (,)
+        in: query
+        name: typeOfStructure
+        type: string
+      - description: Search recovery homes by transportOptions seperated by comma
+          (,)
+        in: query
+        name: transportOptions
+        type: string
+      - description: Search recovery homes by adaComplaint
+        in: query
+        name: adaComplaint
+        type: string
+      - description: Search recovery homes by additionalDetails seperated by comma
+          (,)
+        in: query
+        name: additionalDetails
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHome.SubadminRecoveryHomesResDto'
+      summary: Get subadmin homes
+      tags:
+      - recovery homes in customer pannel
+  /customer/update-beds:
+    put:
+      consumes:
+      - multipart/form-data
+      description: Update bed
+      parameters:
+      - description: Authentication header
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: home ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update data of bed
+        in: body
+        name: home
+        required: true
+        schema:
+          $ref: '#/definitions/recoveryHome.UpdateBedReqDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/recoveryHome.UpdateBedResDto'
+      summary: Update bed
+      tags:
+      - recovery homes in customer pannel
   /customer/update-customer-data/{id}:
     put:
       consumes:

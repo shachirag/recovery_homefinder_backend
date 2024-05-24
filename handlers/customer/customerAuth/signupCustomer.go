@@ -38,7 +38,7 @@ func SignupCustomer(c *fiber.Ctx) error {
 
 	// Check if email is not already used
 	filter := bson.M{
-		"email":    strings.ToLower(data.Email),
+		"email":     strings.ToLower(data.Email),
 		"isDeleted": false,
 	}
 
@@ -65,6 +65,45 @@ func SignupCustomer(c *fiber.Ctx) error {
 	}
 
 	exists, err = customerColl.CountDocuments(ctx, filter)
+	if err != nil {
+		return c.Status(500).JSON(customerAuth.CustomerResponseDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+
+	if exists > 0 {
+		return c.Status(400).JSON(customerAuth.CustomerResponseDto{
+			Status:  false,
+			Message: "phone number with dial code is already in use",
+		})
+	}
+
+	subadminFilter := bson.M{
+		"email": strings.ToLower(data.Email),
+	}
+
+	subadminExists, err := database.GetCollection("subadmin").CountDocuments(ctx, subadminFilter)
+	if err != nil {
+		return c.Status(500).JSON(customerAuth.CustomerResponseDto{
+			Status:  false,
+			Message: err.Error(),
+		})
+	}
+
+	if subadminExists > 0 {
+		return c.Status(400).JSON(customerAuth.CustomerResponseDto{
+			Status:  false,
+			Message: "Email is already in use",
+		})
+	}
+
+	subadminFilter = bson.M{
+		"phoneNumber.dialCode": data.DialCode,
+		"phoneNumber.number":   data.PhoneNumber,
+	}
+
+	exists, err = database.GetCollection("subadmin").CountDocuments(ctx, filter)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerResponseDto{
 			Status:  false,

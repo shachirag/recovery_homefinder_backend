@@ -24,12 +24,14 @@ import (
 func ForgotPassword(c *fiber.Ctx) error {
 	var (
 		customerColl = database.GetCollection("customers")
+		subadminColl = database.GetCollection("subadmin")
 		otpColl      = database.GetCollection("otp")
 		data         customerAuth.CustomerForgotPasswordReqDto
 		customer     entity.CustomerEntity
+		subadmin     entity.SubadminEntity
+		role         string
 	)
 
-	// Parsing the request body
 	err := c.BodyParser(&data)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
@@ -38,37 +40,42 @@ func ForgotPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	filter := bson.M{"email": data.Email, "isDeleted": false}
+	customerFilter := bson.M{"email": data.Email, "isDeleted": false}
 
-	// Find the user with email address from client
-	err = customerColl.FindOne(ctx, filter).Decode(&customer)
-	if err != nil {
-		// Check if there is no documents found error
+	err = customerColl.FindOne(ctx, customerFilter).Decode(&customer)
+	if err == mongo.ErrNoDocuments {
+		subadminFilter := bson.M{"email": data.Email}
+		err = subadminColl.FindOne(ctx, subadminFilter).Decode(&subadmin)
 		if err == mongo.ErrNoDocuments {
 			return c.Status(404).JSON(customerAuth.CustomerForgotPasswordResDto{
 				Status:  false,
 				Message: "No customer found",
 			})
+		} else if err != nil {
+			return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the subadmin: " + err.Error(),
+			})
 		}
-
+		role = "subadmin"
+	} else if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
 			Status:  false,
 			Message: "Internal server error, while getting the customer: " + err.Error(),
 		})
+	} else {
+		role = "customer"
 	}
 
-	// Check if the user is blocked
-	if customer.IsBlocked {
+	if (role == "customer" && customer.IsBlocked) || (role == "subadmin" && subadmin.IsBlocked) {
 		return c.Status(400).JSON(customerAuth.CustomerForgotPasswordResDto{
 			Status:  false,
-			Message: "User is blocked. Cannot send forgot password for email.",
+			Message: "User is blocked. Cannot send forgot password email.",
 		})
 	}
 
-	// Generate 6-digit OTP
 	otp := utils.Generate6DigitOtp()
 
-	// Store the OTP in the forgotPassword collection
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),
 		Otp:       otp,
@@ -84,8 +91,14 @@ func ForgotPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	// Sending email to the recipient with the OTP
-	err = utils.SendTransactionalEmail(data.Email, customer.Name, otp)
+	var name string
+	if role == "customer" {
+		name = customer.Name
+	} else {
+		name = subadmin.Name
+	}
+
+	err = utils.SendTransactionalEmail(data.Email, name, otp)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
 			Status:  false,
@@ -95,6 +108,6 @@ func ForgotPassword(c *fiber.Ctx) error {
 
 	return c.Status(200).JSON(customerAuth.CustomerForgotPasswordResDto{
 		Status:  true,
-		Message: "Successfully send 6 digit OTP.",
+		Message: "Successfully sent 6-digit OTP.",
 	})
 }
