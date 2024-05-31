@@ -1940,66 +1940,6 @@ const docTemplate = `{
                         "description": "subadmin ID",
                         "name": "subadminId",
                         "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Search recovery homes by priceRangePerWeek seperated by comma (100-200)",
-                        "name": "priceRangePerWeek",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Search recovery homes by level seperated by comma (,)",
-                        "name": "level",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Search recovery homes by medicationAssistedTreatment",
-                        "name": "medicationAssistedTreatment",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Search recovery homes by narrAccreditedOrCertified",
-                        "name": "narrAccreditedOrCertified",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Search recovery homes by gender seperated by comma (,)",
-                        "name": "gender",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Search recovery homes by paymentType seperated by comma (,)",
-                        "name": "paymentType",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Search recovery homes by typeOfStructure seperated by comma (,)",
-                        "name": "typeOfStructure",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Search recovery homes by transportOptions seperated by comma (,)",
-                        "name": "transportOptions",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Search recovery homes by adaComplaint",
-                        "name": "adaComplaint",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "description": "Search recovery homes by additionalDetails seperated by comma (,)",
-                        "name": "additionalDetails",
-                        "in": "query"
                     }
                 ],
                 "responses": {
@@ -4548,14 +4488,8 @@ const docTemplate = `{
                 "id": {
                     "type": "string"
                 },
-                "isLike": {
-                    "type": "boolean"
-                },
                 "locationAddress": {
                     "$ref": "#/definitions/recoveryHome.Location"
-                },
-                "pricePerBedWeekly": {
-                    "type": "number"
                 }
             }
         },
