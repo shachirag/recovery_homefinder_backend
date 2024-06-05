@@ -177,6 +177,7 @@ func VerifyOtpForSignup(c *fiber.Ctx) error {
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
 			HasPassword: hasPassword,
+			Role:        "customer",
 		},
 	})
 }

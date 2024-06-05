@@ -60,7 +60,7 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 	}
 
 	subadminFilter := bson.M{
-		"email":    strings.ToLower(data.Email),
+		"email": strings.ToLower(data.Email),
 	}
 
 	subadminExists, err := database.GetCollection("subadmin").CountDocuments(ctx, subadminFilter)
@@ -157,6 +157,7 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
 			HasPassword: hasPassword,
+			Role:        "customer",
 		},
 		Token: _token,
 	})

@@ -100,30 +100,30 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 	}
 
 	if customer != nil {
-		update:=bson.M{}
+		update := bson.M{}
 		isUpdate := false
 		if customer.Email == "" && data.Email != "" {
 			update["email"] = data.Email
 			isUpdate = true
 		}
-		if customer.AppleId=="" &&  data.Type == "apple" {
+		if customer.AppleId == "" && data.Type == "apple" {
 			update["appleId"] = data.SocialId
 			isUpdate = true
 		}
-		if customer.GoogleId=="" &&  data.Type == "google" {
+		if customer.GoogleId == "" && data.Type == "google" {
 			update["googleId"] = data.SocialId
 			isUpdate = true
 		}
 
-		if isUpdate{
-		_, err = customerColl.UpdateOne(ctx, bson.M{"_id": customer.Id}, bson.M{"$set": update})
-		if err != nil {
-			return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
-				Status:  false,
-				Message: "Error updating data: " + err.Error(),
-			})
+		if isUpdate {
+			_, err = customerColl.UpdateOne(ctx, bson.M{"_id": customer.Id}, bson.M{"$set": update})
+			if err != nil {
+				return c.Status(500).JSON(customerAuth.SocialLoginCustomerResDto{
+					Status:  false,
+					Message: "Error updating data: " + err.Error(),
+				})
+			}
 		}
-	}
 	}
 
 	var hasPassword bool
@@ -178,6 +178,7 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 			CreatedAt:   customer.CreatedAt,
 			UpdatedAt:   customer.UpdatedAt,
 			HasPassword: hasPassword,
+			Role:        "customer",
 		},
 		Token: _token,
 	})
