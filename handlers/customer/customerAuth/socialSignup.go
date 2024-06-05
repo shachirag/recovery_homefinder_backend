@@ -59,24 +59,6 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	subadminFilter := bson.M{
-		"email": strings.ToLower(data.Email),
-	}
-
-	subadminExists, err := database.GetCollection("subadmin").CountDocuments(ctx, subadminFilter)
-	if err != nil {
-		return c.Status(500).JSON(customerAuth.CustomerResponseDto{
-			Status:  false,
-			Message: err.Error(),
-		})
-	}
-
-	if subadminExists > 0 {
-		return c.Status(400).JSON(customerAuth.CustomerResponseDto{
-			Status:  false,
-			Message: "email is already in use",
-		})
-	}
 	// }
 	//
 	// Create the customer document to be inserted into MongoDB
