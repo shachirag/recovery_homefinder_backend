@@ -3,6 +3,7 @@ package recoveryhomeHandlers
 import (
 	"recovery_homefinder_backend/database"
 	recoveryHome "recovery_homefinder_backend/dto/customer/recoveryHome"
+	"recovery_homefinder_backend/entity"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -54,6 +55,22 @@ func UpdateBeds(c *fiber.Ctx) error {
 	}
 
 	filter := bson.M{"_id": objID}
+
+	var recoverHome entity.RecoveryHomesEntity
+	err = recoveryHomesColl.FindOne(ctx, filter).Decode(&recoverHome)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(recoveryHome.RecoveryHomeRes{
+			Status:  false,
+			Message: "Failed to fetch recover home data: " + err.Error(),
+		})
+	}
+
+	if data.Beds > recoverHome.TotalBeds {
+		return c.Status(fiber.StatusBadRequest).JSON(recoveryHome.RecoveryHomesResDto{
+			Status:  false,
+			Message: "Cannot exceed total beds",
+		})
+	}
 
 	update := bson.M{
 		"$set": bson.M{

@@ -104,6 +104,13 @@ func UpdateRecoveryHome(c *fiber.Ctx) error {
 		})
 	}
 
+	if data.BedsAvailable > data.TotalBeds {
+		return c.Status(fiber.StatusBadRequest).JSON(recoveryHomes.RecoveryHomesResDto{
+			Status:  false,
+			Message: "Cannot exceed total beds",
+		})
+	}
+
 	// Construct the update fields map
 	updateFields := bson.M{
 		"guestHouseName": data.GuestHouseName,

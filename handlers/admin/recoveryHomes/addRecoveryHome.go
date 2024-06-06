@@ -92,6 +92,13 @@ func AddRecoveryHomes(c *fiber.Ctx) error {
 		})
 	}
 
+	if data.BedsAvailable > data.TotalBeds {
+		return c.Status(fiber.StatusBadRequest).JSON(recoveryHomes.RecoveryHomesResDto{
+			Status:  false,
+			Message: "Cannot be exceeded total beds",
+		})
+	}
+
 	// Create the Recovery Homes document to be inserted into MongoDB
 	recoveryHome = entity.RecoveryHomesEntity{
 		Id:             primitive.NewObjectID(),
