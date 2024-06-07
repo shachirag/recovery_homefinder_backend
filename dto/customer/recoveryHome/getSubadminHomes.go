@@ -15,5 +15,6 @@ type SubadminRecoveryHomesResponse struct {
 	GuestHouseName string             `json:"guestHouseName" bson:"guestHouseName"`
 	Location       Location           `json:"locationAddress" bson:"location"`
 	BedsAvailable  int32              `json:"bedsAvailable" bson:"bedsAvailable"`
+	TotalBeds      int32              `json:"totalBeds" bson:"totalBeds"`
 	FirstImage     string             `json:"firstImage,omitempty" bson:"-"`
 }

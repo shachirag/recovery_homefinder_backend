@@ -983,6 +983,8 @@ definitions:
         type: string
       locationAddress:
         $ref: '#/definitions/recoveryHome.Location'
+      totalBeds:
+        type: integer
     type: object
   recoveryHome.UpdateBedReqDto:
     properties:

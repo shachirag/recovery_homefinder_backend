@@ -79,6 +79,7 @@ func GetSubadminHomes(c *fiber.Ctx) error {
 			GuestHouseName: home.GuestHouseName,
 			Location:       recoveryHome.Location(home.Location),
 			BedsAvailable:  home.BedsAvailable,
+			TotalBeds:      home.TotalBeds,
 			FirstImage:     firstImage,
 		})
 	}

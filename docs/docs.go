@@ -4490,6 +4490,9 @@ const docTemplate = `{
                 },
                 "locationAddress": {
                     "$ref": "#/definitions/recoveryHome.Location"
+                },
+                "totalBeds": {
+                    "type": "integer"
                 }
             }
         },

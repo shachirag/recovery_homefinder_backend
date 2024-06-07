@@ -4484,6 +4484,9 @@
                 },
                 "locationAddress": {
                     "$ref": "#/definitions/recoveryHome.Location"
+                },
+                "totalBeds": {
+                    "type": "integer"
                 }
             }
         },
