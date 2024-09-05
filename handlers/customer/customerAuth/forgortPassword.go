@@ -5,6 +5,7 @@ import (
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
+	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -40,11 +41,13 @@ func ForgotPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	customerFilter := bson.M{"email": data.Email, "isDeleted": false}
+	smallEmail := strings.ToLower(data.Email)
+
+	customerFilter := bson.M{"email": smallEmail, "isDeleted": false}
 
 	err = customerColl.FindOne(ctx, customerFilter).Decode(&customer)
 	if err == mongo.ErrNoDocuments {
-		subadminFilter := bson.M{"email": data.Email}
+		subadminFilter := bson.M{"email": smallEmail}
 		err = subadminColl.FindOne(ctx, subadminFilter).Decode(&subadmin)
 		if err == mongo.ErrNoDocuments {
 			return c.Status(404).JSON(customerAuth.CustomerForgotPasswordResDto{
@@ -79,7 +82,7 @@ func ForgotPassword(c *fiber.Ctx) error {
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),
 		Otp:       otp,
-		Email:     data.Email,
+		Email:     smallEmail,
 		CreatedAt: time.Now().UTC(),
 	}
 
@@ -98,7 +101,7 @@ func ForgotPassword(c *fiber.Ctx) error {
 		name = subadmin.Name
 	}
 
-	err = utils.SendTransactionalEmail(data.Email, name, otp)
+	err = utils.SendTransactionalEmail(smallEmail, name, otp)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerForgotPasswordResDto{
 			Status:  false,

@@ -5,6 +5,7 @@ import (
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
+	"strings"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -38,11 +39,13 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 		})
 	}
 
-	customerFilter := bson.M{"email": data.Email, "isDeleted": false}
+	smallEmail := strings.ToLower(data.Email)
+
+	customerFilter := bson.M{"email": smallEmail, "isDeleted": false}
 
 	err = customerColl.FindOne(ctx, customerFilter).Decode(&customer)
 	if err == mongo.ErrNoDocuments {
-		subadminFilter := bson.M{"email": data.Email}
+		subadminFilter := bson.M{"email": smallEmail}
 		err = subadminColl.FindOne(ctx, subadminFilter).Decode(&subadmin)
 		if err == mongo.ErrNoDocuments {
 			return c.Status(404).JSON(customerAuth.CustomerForgotPasswordResDto{

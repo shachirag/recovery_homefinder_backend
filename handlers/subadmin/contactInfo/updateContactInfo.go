@@ -5,6 +5,7 @@ import (
 	"recovery_homefinder_backend/database"
 	contactInfo "recovery_homefinder_backend/dto/subadmin/contactInfo"
 	"recovery_homefinder_backend/entity"
+	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -54,6 +55,8 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 		})
 	}
 
+	smallEmail := strings.ToLower(data.Email)
+
 	filter := bson.M{"_id": objId}
 
 	// Fetch the updated contactInfo from MongoDB
@@ -92,12 +95,12 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 			"$set": bson.M{
 				"contactInfo": bson.M{
 					"name":  data.Name,
-					"email": data.Email,
+					"email": smallEmail,
 					"phoneNumber": bson.M{
 						"dialCode": data.DialCode,
 						"number":   data.PhoneNumber,
 					},
-					"url": data.Url,
+					"url":       data.Url,
 					"updatedAt": time.Now().UTC(),
 				},
 			},
@@ -118,12 +121,12 @@ func UpdateContactInfo(c *fiber.Ctx) error {
 		contactInfoUpdate := bson.M{
 			"$set": bson.M{
 				"createdBy.contactInfo.name":  data.Name,
-				"createdBy.contactInfo.email": data.Email,
+				"createdBy.contactInfo.email": smallEmail,
 				"createdBy.contactInfo.phoneNumber": bson.M{
 					"dialCode": data.DialCode,
 					"number":   data.PhoneNumber,
 				},
-				"createdBy.contactInfo.url": data.Url,
+				"createdBy.contactInfo.url":       data.Url,
 				"createdBy.contactInfo.updatedAt": time.Now().UTC(),
 			},
 		}

@@ -44,8 +44,8 @@ func LoginAdminSubadminNew(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
-	// email := strings.ToLower(data.Email)
-	email := data.Email
+	email := strings.ToLower(data.Email)
+	// email := data.Email
 	// Find the user with email address in admin collection
 	err = adminColl.FindOne(ctx, bson.M{"email": email}).Decode(&admin)
 	role := ""

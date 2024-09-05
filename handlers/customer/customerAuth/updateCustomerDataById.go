@@ -6,6 +6,7 @@ import (
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
+	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -44,6 +45,8 @@ func UpdateCustomer(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
+
+	smallEmail := strings.ToLower(data.Email)
 
 	// Check if the customer ID is provided in the request
 	customerID := c.Params("id")
@@ -119,7 +122,7 @@ func UpdateCustomer(c *fiber.Ctx) error {
 	update := bson.M{
 		"$set": bson.M{
 			"name":  data.Name,
-			"email": data.Email,
+			"email": smallEmail,
 			"phoneNumber": bson.M{
 				"dialCode": data.DialCode,
 				"number":   data.PhoneNumber,

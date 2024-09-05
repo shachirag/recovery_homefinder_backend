@@ -37,10 +37,12 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	smallEmail := strings.ToLower(data.Email)
+
 	// if data.Email != "" {
 	// Check if email is not already used
 	filter := bson.M{
-		"email":     strings.ToLower(data.Email),
+		"email":     smallEmail,
 		"isDeleted": false,
 	}
 
@@ -60,7 +62,7 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 	}
 
 	subadminFilter := bson.M{
-		"email": strings.ToLower(data.Email),
+		"email": smallEmail,
 	}
 
 	subadminExists, err := database.GetCollection("subadmin").CountDocuments(ctx, subadminFilter)
@@ -85,7 +87,7 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 	// Now that OTP is verified, proceed to insert the data into the database
 	customer := entity.CustomerEntity{
 		Id:        id,
-		Email:     data.Email,
+		Email:     smallEmail,
 		Name:      data.Name,
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),

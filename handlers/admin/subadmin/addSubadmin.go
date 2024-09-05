@@ -105,8 +105,8 @@ func AddSubAdmin(c *fiber.Ctx) error {
 	}
 
 	adminPanelUrl := os.Getenv("ADMIN_PANEL_URL")
-	// email := strings.ToLower(data.Email)
-	email := data.Email
+	email := strings.ToLower(data.Email)
+	// email := data.Email
 	// sending password om subAdmin email
 	err = utils.SendPasswordTransactionalEmail(email, data.Name, string(password), adminPanelUrl)
 	if err != nil {
@@ -137,7 +137,7 @@ func AddSubAdmin(c *fiber.Ctx) error {
 		UpdatedAt:   time.Now().UTC(),
 		ContactInfo: entity.ContactInfo{
 			Name:  data.Name,
-			Email: data.Email,
+			Email: email,
 			PhoneNumber: entity.PhoneNumber{
 				DialCode: data.DialCode, Number: data.PhoneNumber,
 			},

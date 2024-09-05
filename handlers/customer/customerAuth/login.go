@@ -45,11 +45,13 @@ func LoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	customerFilter := bson.M{"email": data.Email, "isDeleted": false}
+	smallEmail := strings.ToLower(data.Email)
+
+	customerFilter := bson.M{"email": smallEmail, "isDeleted": false}
 
 	err = customerColl.FindOne(ctx, customerFilter).Decode(&customer)
 	if err == mongo.ErrNoDocuments {
-		subadminFilter := bson.M{"email": data.Email}
+		subadminFilter := bson.M{"email": smallEmail}
 		err = subadminColl.FindOne(ctx, subadminFilter).Decode(&subadmin)
 		if err == mongo.ErrNoDocuments {
 			return c.Status(400).JSON(customerAuth.LoginCustomerResDto{
@@ -128,10 +130,10 @@ func LoginCustomer(c *fiber.Ctx) error {
 	}
 
 	var hasPassword bool
-	if customer.Password==""{
-		hasPassword=false
+	if customer.Password == "" {
+		hasPassword = false
 	} else {
-		hasPassword=true
+		hasPassword = true
 	}
 	if role == "customer" {
 		return c.Status(200).JSON(customerAuth.LoginCustomerResDto{

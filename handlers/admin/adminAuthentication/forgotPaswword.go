@@ -5,6 +5,7 @@ import (
 	"recovery_homefinder_backend/dto/admin/adminAuth"
 	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
+	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -40,10 +41,12 @@ func ForgotPassword(c *fiber.Ctx) error {
 		})
 	}
 
+	smallEmail := strings.ToLower(data.Email)
+
 	var name string
 
 	// Find the admin with email address from client in admin collection
-	err = adminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&admin)
+	err = adminColl.FindOne(ctx, bson.M{"email": smallEmail}).Decode(&admin)
 	if err != nil {
 		if err != mongo.ErrNoDocuments {
 			return c.Status(500).JSON(adminAuth.AdminForgotPasswordResDto{
@@ -52,7 +55,7 @@ func ForgotPassword(c *fiber.Ctx) error {
 			})
 		}
 		// If not found in admin collection, search in subadmin collection
-		err = subadminColl.FindOne(ctx, bson.M{"email": data.Email}).Decode(&subadmin)
+		err = subadminColl.FindOne(ctx, bson.M{"email": smallEmail}).Decode(&subadmin)
 		if err != nil {
 			if err == mongo.ErrNoDocuments {
 				return c.Status(404).JSON(adminAuth.AdminForgotPasswordResDto{
@@ -60,10 +63,10 @@ func ForgotPassword(c *fiber.Ctx) error {
 					Message: "No admin or subadmin found with the provided email",
 				})
 			}
-				return c.Status(500).JSON(adminAuth.AdminForgotPasswordResDto{
-					Status:  false,
-					Message: "Internal server error, while getting the subadmin: " + err.Error(),
-				})
+			return c.Status(500).JSON(adminAuth.AdminForgotPasswordResDto{
+				Status:  false,
+				Message: "Internal server error, while getting the subadmin: " + err.Error(),
+			})
 		}
 		name = subadmin.Name
 	} else {
@@ -85,7 +88,7 @@ func ForgotPassword(c *fiber.Ctx) error {
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),
 		Otp:       otp,
-		Email:     data.Email,
+		Email:     smallEmail,
 		CreatedAt: time.Now().UTC(),
 	}
 
@@ -97,7 +100,7 @@ func ForgotPassword(c *fiber.Ctx) error {
 		})
 	}
 
-	err = utils.SendTransactionalEmail(data.Email, name, otp)
+	err = utils.SendTransactionalEmail(smallEmail, name, otp)
 	if err != nil {
 		return c.Status(500).JSON(adminAuth.AdminForgotPasswordResDto{
 			Status:  false,

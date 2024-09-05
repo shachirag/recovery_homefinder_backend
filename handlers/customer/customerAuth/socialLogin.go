@@ -6,6 +6,7 @@ import (
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
+	"strings"
 	"time"
 
 	jtoken "github.com/golang-jwt/jwt/v4"
@@ -49,6 +50,8 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
+	smallEmail := strings.ToLower(data.Email)
+
 	var filter = bson.M{}
 
 	// Check the social login type and set the filter accordingly
@@ -68,7 +71,7 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 	if err != nil {
 		// If SocialId doesn't match and Email is available
 		if data.Email != "" {
-			filter = bson.M{"email": data.Email, "isDeleted": false}
+			filter = bson.M{"email": smallEmail, "isDeleted": false}
 			err = customerColl.FindOne(ctx, filter).Decode(&customer)
 			if err != nil {
 				if err == mongo.ErrNoDocuments {
@@ -103,7 +106,7 @@ func SocialLoginCustomer(c *fiber.Ctx) error {
 		update := bson.M{}
 		isUpdate := false
 		if customer.Email == "" && data.Email != "" {
-			update["email"] = data.Email
+			update["email"] = smallEmail
 			isUpdate = true
 		}
 		if customer.AppleId == "" && data.Type == "apple" {
