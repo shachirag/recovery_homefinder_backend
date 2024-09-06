@@ -5,7 +5,6 @@ import (
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
-	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -36,11 +35,9 @@ func SignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	smallEmail := strings.ToLower(data.Email)
-
 	// Check if email is not already used
 	filter := bson.M{
-		"email":     smallEmail,
+		"email":     bson.M{"$regex": data.Email, "$options": "i"},
 		"isDeleted": false,
 	}
 
@@ -81,10 +78,7 @@ func SignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	subadminFilter := bson.M{
-		"email": smallEmail,
-	}
-
+	subadminFilter := bson.M{"email": bson.M{"$regex": data.Email, "$options": "i"}}
 	subadminExists, err := database.GetCollection("subadmin").CountDocuments(ctx, subadminFilter)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerResponseDto{
@@ -127,7 +121,7 @@ func SignupCustomer(c *fiber.Ctx) error {
 	otpData := entity.OtpEntity{
 		Id:        primitive.NewObjectID(),
 		Otp:       otp,
-		Email:     smallEmail,
+		Email:     data.Email,
 		CreatedAt: time.Now().UTC(),
 	}
 
@@ -139,7 +133,7 @@ func SignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 	// Send OTP to the provided email
-	err = utils.SendSignupTransactionalEmail(smallEmail, otp)
+	err = utils.SendSignupTransactionalEmail(data.Email, otp)
 	if err != nil {
 		return c.Status(500).JSON(customerAuth.CustomerResponseDto{
 			Status:  false,

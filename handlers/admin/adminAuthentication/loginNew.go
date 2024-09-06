@@ -44,14 +44,13 @@ func LoginAdminSubadminNew(c *fiber.Ctx) error {
 			Message: err.Error(),
 		})
 	}
-	email := strings.ToLower(data.Email)
 	// email := data.Email
 	// Find the user with email address in admin collection
-	err = adminColl.FindOne(ctx, bson.M{"email": email}).Decode(&admin)
+	err = adminColl.FindOne(ctx, bson.M{"email": bson.M{"$regex": data.Email, "$options": "i"}}).Decode(&admin)
 	role := ""
 	if err != nil {
 		// If not found in admin collection, check subadmin collection
-		err = subadminColl.FindOne(ctx, bson.M{"email": email}).Decode(&subadmin)
+		err = subadminColl.FindOne(ctx, bson.M{"email": bson.M{"$regex": data.Email, "$options": "i"}}).Decode(&subadmin)
 		if err != nil {
 			// Check if there is no documents found error in both collections
 			if err == mongo.ErrNoDocuments {

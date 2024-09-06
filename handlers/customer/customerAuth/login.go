@@ -45,13 +45,11 @@ func LoginCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	smallEmail := strings.ToLower(data.Email)
-
-	customerFilter := bson.M{"email": smallEmail, "isDeleted": false}
+	customerFilter := bson.M{"email": bson.M{"$regex": data.Email, "$options": "i"}, "isDeleted": false}
 
 	err = customerColl.FindOne(ctx, customerFilter).Decode(&customer)
 	if err == mongo.ErrNoDocuments {
-		subadminFilter := bson.M{"email": smallEmail}
+		subadminFilter := bson.M{"email": bson.M{"$regex": data.Email, "$options": "i"}}
 		err = subadminColl.FindOne(ctx, subadminFilter).Decode(&subadmin)
 		if err == mongo.ErrNoDocuments {
 			return c.Status(400).JSON(customerAuth.LoginCustomerResDto{

@@ -5,7 +5,6 @@ import (
 	"recovery_homefinder_backend/database"
 	"recovery_homefinder_backend/dto/customer/customerAuth"
 	"recovery_homefinder_backend/entity"
-	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -37,12 +36,10 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	smallEmail := strings.ToLower(data.Email)
-
 	// if data.Email != "" {
 	// Check if email is not already used
 	filter := bson.M{
-		"email":     smallEmail,
+		"email":     bson.M{"$regex": data.Email, "$options": "i"},
 		"isDeleted": false,
 	}
 
@@ -61,9 +58,7 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 		})
 	}
 
-	subadminFilter := bson.M{
-		"email": smallEmail,
-	}
+	subadminFilter := bson.M{"email": bson.M{"$regex": data.Email, "$options": "i"}}
 
 	subadminExists, err := database.GetCollection("subadmin").CountDocuments(ctx, subadminFilter)
 	if err != nil {
@@ -87,7 +82,7 @@ func SocialSignupCustomer(c *fiber.Ctx) error {
 	// Now that OTP is verified, proceed to insert the data into the database
 	customer := entity.CustomerEntity{
 		Id:        id,
-		Email:     smallEmail,
+		Email:     data.Email,
 		Name:      data.Name,
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),

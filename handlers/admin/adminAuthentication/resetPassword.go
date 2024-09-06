@@ -5,7 +5,6 @@ import (
 	"recovery_homefinder_backend/dto/admin/adminAuth"
 	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
-	"strings"
 
 	"github.com/gofiber/fiber/v2"
 	"go.mongodb.org/mongo-driver/bson"
@@ -39,10 +38,8 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 	adminColl := database.GetCollection("admin")
 	subadminColl := database.GetCollection("subadmin")
 
-	smallEmail := strings.ToLower(data.Email)
-
 	// Search for email in admin collection
-	err = adminColl.FindOne(ctx, bson.M{"email": smallEmail}).Decode(&admin)
+	err = adminColl.FindOne(ctx, bson.M{"email": bson.M{"$regex": data.Email, "$options": "i"}}).Decode(&admin)
 	if err == nil {
 		// Email found in admin collection, update password
 		return updatePassword(c, adminColl, admin, data)
@@ -55,7 +52,7 @@ func ResetPasswordAfterOtp(c *fiber.Ctx) error {
 	}
 
 	// Search for email in subadmin collection
-	err = subadminColl.FindOne(ctx, bson.M{"email": smallEmail}).Decode(&admin)
+	err = subadminColl.FindOne(ctx, bson.M{"email": bson.M{"$regex": data.Email, "$options": "i"}}).Decode(&admin)
 	if err == nil {
 		// Email found in subadmin collection, update password
 		return updatePassword(c, subadminColl, admin, data)

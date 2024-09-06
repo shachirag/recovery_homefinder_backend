@@ -5,7 +5,6 @@ import (
 	"recovery_homefinder_backend/dto/admin/adminAuth"
 	"recovery_homefinder_backend/entity"
 	"recovery_homefinder_backend/utils"
-	"strings"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
@@ -37,10 +36,8 @@ func ResendOTP(c *fiber.Ctx) error {
 		})
 	}
 
-	smallEmail:=strings.ToLower(data.Email)
-
 	// Find the existing OTP data for the provided email
-	err = otpColl.FindOne(ctx, bson.M{"email": smallEmail}).Decode(&otpData)
+	err = otpColl.FindOne(ctx, bson.M{"email": bson.M{"$regex": data.Email, "$options": "i"}}).Decode(&otpData)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return c.Status(fiber.StatusNotFound).JSON(adminAuth.ResendOtpResDto{
@@ -63,7 +60,7 @@ func ResendOTP(c *fiber.Ctx) error {
 
 	update := bson.M{"$set": bson.M{"otp": newOTP, "createdAt": otpData.CreatedAt}}
 
-	_, err = otpColl.UpdateOne(ctx, bson.M{"email": smallEmail}, update)
+	_, err = otpColl.UpdateOne(ctx, bson.M{"email": bson.M{"$regex": data.Email, "$options": "i"}}, update)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ResendOtpResDto{
 			Status:  false,
@@ -72,7 +69,7 @@ func ResendOTP(c *fiber.Ctx) error {
 	}
 	// fmt.Print(newOTP)
 	// Resending email to the recipient with the new OTP
-	err = utils.SendResendOtpTransactionalEmail(smallEmail, newOTP)
+	err = utils.SendResendOtpTransactionalEmail(data.Email, newOTP)
 	if err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(adminAuth.ResendOtpResDto{
 			Status:  false,
